@@ -64,10 +64,6 @@ Formulon 算不对、又不是明显违背文档的 37 个用例写在 [issue #1
 
 ## 候选与选择
 
-选定 Formulon，交付形态 WASM（`candidates.yaml` 的部分“重算”）。第一轮在 352 个 Excel 存过的工作簿上原生跑了能跑的候选，没有一个全过：Formulon（C++）工作簿全对的最多（原生命令行 315/352），其次 IronCalc（Rust，268/352）、Univer（JavaScript，180/352）、formualizer（Rust，174/352）、Apache POI（Java，127/352）、excelize（Go，93/352）；LibreOffice 只能经 Office 转换服务逐个文件转换。各自差在哪写在每个候选的 `why`。
-
-Formulon 编成 WASM、补上两处、按平台选 profile 后，全部用例 12364 个过了 12327 个，没过的 37 个是 issue #1 的已知差距。用例全过的候选一个也没有，不做候选之间的比较；原生 Formulon 与 WASM 的结果逐字节相同，只是同一个候选的另一种交付形态。`bench/` 的部分“重算”只有 Formulon@wasm，在 352 个工作簿上单独量，是交付形态要有的读数。
-
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`；报“可以测了”之前跑 `gearbench -check <部分名>…`。`bench/` 的分工：
 
 - `bench/cases`：每个部分的用例，`Sources[<部分名>] = cases.Source{…}`：`File` 是 `tests/cases/` 下的文件，`Select` 从中挑；要靠程序生成的（太大不便提交，或由参数造出来）写 `Generate`，接在选出的之后，只用生成的时不写 `File`。
@@ -76,6 +72,19 @@ Formulon 编成 WASM、补上两处、按平台选 profile 后，全部用例 12
 - `bench/footprint/<程序>/main.go`：只有一行 `measure.Run(<部分名>, <候选>.Prepare, <候选>.Run)`，`baseline` 是 `measure.Run("", nil, nil)`；经 cgo 在 C 的堆上分配的候选用 `cheap.RunC`（`bench/footprint/measure/cheap`，把 glibc `mallinfo2` 量到的 C 堆的增长加进读数，只有它要 C 编译器；没有这种候选的 Gear 删掉 `cheap/`，别的不用改）。`measure` 带着每个程序共有的部分（Gear 的 `gen`、读用例），所以 `baseline` 不会比候选重；测试守着每个程序都从 `measure` 起。
 - `bench/load`：量加载（`gearbench -load`）：装上已发布的数据包，项目提供的表（`gear.yaml` 的 `provided`）从 `tests/data/<表>.csv` 的样例行建出来。
 - 别的语言按原生方式量的候选列在 `bench/native.yaml`。
+
+结论（`bench/results/2026-12-09-3b68742` 与 `candidates.yaml` 的部分“重算”，提交 3b68742，性能电源模式）：
+
+- 选定 Formulon，交付形态 WASM。第一轮在 352 个 Excel 存过的工作簿上原生跑了能跑的候选，没有一个全过：Formulon（C++）工作簿全对的最多（原生命令行 315/352），其次 IronCalc（Rust，268/352）、Univer（JavaScript，180/352）、formualizer（Rust，174/352）、Apache POI（Java，127/352）、excelize（Go，93/352）；LibreOffice 只能经 Office 转换服务逐个文件转换。各自差在哪写在每个候选的 `why`。
+- Formulon 编成 WASM、补上两处、按平台选 profile 后，全部用例 12364 个过了 12327 个，没过的 37 个是 issue #1 的已知差距（`knownGaps`）。用例全过的候选一个也没有，不做候选之间的比较；原生 Formulon 与 WASM 的结果逐字节相同，只是同一个候选的另一种交付形态。
+- 重算的读数（Formulon@wasm 单独量，是交付形态要有的读数，不与别的候选比）：在 352 个工作簿上每个工作簿平均 91.9 ms 与 89.1 ms（两轮），CPU 时间与它相当（单线程）；每个工作簿在 Go 这一侧分配约 0.95 MB；常驻内存比基线多 149 MB，是 wazero 编出的机器码与实例的线性内存（一个实例的内存超过 256 MiB 后不放回）。服务的需求是一个请求里重算用户交来的工作簿再交回结果：一个工作簿平均九十毫秒左右，在一次交互请求里可以接受；同时算的请求越多，实例越多（最多 `GOMAXPROCS` 个），每个实例按它算过的最大的工作簿占内存。
+- 加载：`formulon` 单位启动时编译 6 MB 的 `formulon.wasm`，约 1.92 s（CPU 1.99 s），Go 的堆多 10.7 MB；它是唯一的单位，全部一起加载也是 1.92 s（`candidates.yaml` 的 `load`）。启动时不需要重算的项目在配置里写 `{"lazy": ["formulon"]}`，这 1.9 s 推到第一次 calculate。省掉编译本身要用 wazero 的编译缓存（`wazero.NewCompilationCacheWithDir`），还没有哪个 Gear 用过这种写法（printcmd 的 `labelize.wasm` 与 barcode 的 `zxing.wasm` 也只靠懒加载），所以现在不做；要做时几个用 wazero 的 Gear 一起定缓存放在哪、怎样失效。
+
+波动：两轮之间重算相差约 3%；加载的五次读数在 1.91–2.01 s 之间（量加载的那一轮别的程序占用约 0.45 个核）。
+
+跟随的上游：引擎是 Formulon（https://github.com/libraz/formulon），钉在 v0.19.0；它每次发布时读发布说明，换上新版本按 `data/recipes.go` 重编 `formulon.wasm`、重新生成它的 oracle 用例、重跑测试，issue #1 里修好了的从 `knownGaps` 删掉；补丁 `data/formulon/fixes.patch` 照新版本重做或去掉。期望值来自 Excel 存过的工作簿与 Microsoft 的函数参考，换 IronCalc、POI 的测试工作簿版本时重新生成用例。
+
+什么时候复测：换 Formulon、wasi-sdk 或 wazero 的版本，改了 glue、补丁或 calculate 的路径，或者出现用例全过的另一个候选（那时才有候选之间的比较）。
 
 ## 版本
 

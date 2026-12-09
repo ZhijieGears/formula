@@ -1,5 +1,25 @@
 # formula
 
+照 Microsoft Excel 重算公式：Excel 工作簿（xlsx、xlsm、xltx、xltm）里的公式、请求里给的单元格，或把单元格叠在工作簿上再算；给出每个公式单元格的值、动态数组溢出的范围、循环引用，以及公式用到而本 Gear 算不了的函数，要时连同写回了新值的工作簿。公式按文件格式里的写法（英文函数名、逗号分隔参数，与区域设置无关）。它算的是工作簿里带来的表格公式，**不是业务规则的表达式引擎**：业务里的条件由 launchpad 的规则书定，Gear 的条件判断不写表达式（launchpad `docs/platform/gears.md` 1.1 节）。
+
+## 操作
+
+| 操作 | 路径 | 做什么 |
+| --- | --- | --- |
+| `calculate` | `/calculate` | 一批工作簿（文件、单元格或两者），每个重算全部公式，给出 `outputs` 要的单元格（默认全部公式单元格与溢出的单元格） |
+
+数字怎样写（15 位有效数字）、日期系统（1900 带 1900-02-29 的错，1904）、循环引用与迭代、动态数组与 `#SPILL!`、文件的限额写在契约的 `info.description`。
+
+**自己读 xlsx，不经 office 的 `needs`**：office 的 `readXlsx` 给的是单元格的值与公式文本，重算还要它不给的东西——`calcPr` 的迭代设置、数组公式与动态数组的范围和单元格元数据、表的定义（结构化引用）——写回新值也要拿着整个包改；而且中间结果没有业务含义、也没有要共用的已加载模型或进程（2.2 节用 `needs` 的理由），经契约传一遍 base64 只多一次编码与解析。读包的限额与 office 相同（`gear.yaml` 的 `limits`）。
+
+## 用例
+
+`tests/cases/calculate.json` 由 `go run ./tests/make tests` 生成，期望值都不来自实现：
+
+- **Excel 存过的工作簿**（`tests/sources/excel/`，352 个）：IronCalc 0.9.1 的测试工作簿（`ironcalc/`，MIT OR Apache-2.0）与 Apache POI 5.5.1 的测试工作簿（`poi/`，Apache-2.0），只收 `docProps/app.xml` 写着 Microsoft Excel（含 Mac、Online、Android 版）且不是手动计算的。Excel 存盘前算过全部公式，单元格里缓存的就是 Excel 的结果：生成器把它们（含数组范围里的）从送去的文件里去掉，写成期望值，每个用例的 `source` 是那个工作簿在上游的地址。依赖时间、随机、机器、外部服务、加载项、透视表与模拟运算表的函数（`tests/make/excel.go` 的 `excluded`）与引用外部工作簿的公式不测：它们换成存着 Excel 结果的常量，用到它们的公式照测。
+- **Microsoft 函数参考的例子**（`tests/sources/microsoft/`，`extract.py` 从各函数的参考页取出例子表）：每张表照页面说的贴在 A1，每行公式一个用例，期望值是页面印的结果；页面印的是格式化后的数，所以公式套上 `ROUND` 到印出的位数（百分数多两位）、日期套上 `INT`。读不回一个值的结果（几个值、时间、一段解释）不收；调用页面里别处定义的名字（LAMBDA 的名字、数据类型的方法）的不收；`tests/make/microsoft.go` 的 `skipped` 写明另外三行为什么不收。
+- **行为**（`tests/make/semantics.go`）：1900 与 1904 日期系统、循环引用与迭代、溢出与 `#SPILL!`、`outputs`、不能用的文件；出处是 Microsoft 讲这些行为的文章，只由契约定的写 `reference`。
+
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。改了契约后跑 `go generate ./gen/...`，再 `go mod tidy`：骨架没有操作，`gen/` 不引用 `github.com/go-faster/errors` 与 `github.com/go-faster/jx`，它们在 `go.mod` 里是 `// indirect`；第一个操作生成后 `gen/` 直接引用它们，`go mod tidy` 把它们改成直接依赖，不提交这一步 gearcheck 的整洁检查就失败。
 - 各语言的实现都要通过的用例：`tests/cases/<操作>.json`，一个操作一个文件（`operation`、`cases`）。每个用例是一批里的一项：`params` 是整批共用的参数，`gear_test.go` 的 `batch` 写明哪几个字段组成请求里的一项（`a_text:a` 把用例的 `a_text` 放进那一项的 `a`；只写一个不带 `:` 的字段时，那一项就是这个字段的值本身），其余字段是这一项的结果；`batch` 的字段为空时，用例的 `request` 是整个请求，其余字段是整个响应。`note` 是用例的说明，不参与比较。用例里的数读成 `json.Number`，保留原文（`1.10` 不变成 `1.1`）原样发出；结果与用例按数值精确比、不按写法（`1.1` 等于 `1.10`，超出 float64 精度的整数也分得开）——读与比只在 `internal/casejson`，`gear_test.go` 与 `bench/` 都用它。同一组 `params` 的用例合成一批发出，超过契约里那个字段的 `maxItems` 时分成几批。
 - Go：`github.com/ZhijieGears/formula`；`formula.New(数据目录, 配置)` 实现生成的 `gen.Handler`，`Open`、`Handler`、`Manifest` 与 `New` 的签名每个 Gear 都一样（没有数据的也收数据目录、不用它；gearcheck 核对），launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。操作的错误响应引用契约里的 `#/components/responses/Problem`，`Gear.NewError` 用 `gearkit.ProblemFor` 填它。
@@ -17,7 +37,15 @@
 
 每个功能做到了哪一步、依据哪些标准与法规、五类候选找到了什么、比过哪些、选了哪个：[`candidates.yaml`](candidates.yaml)（写法见 devkit 的 README）。
 
+## 没做的
+
+- 算，但不拿 Excel 存的值测：NOW、TODAY、RAND、RANDBETWEEN、RANDARRAY（请求的时刻与随机数，每次不同）。
+- 不算（单元格是 `#NAME?`，函数名列在 `unsupported`）：INFO、CELL（读机器、文件路径与列宽）；WEBSERVICE、FILTERXML、STOCKHISTORY、IMAGE、PY、COPILOT、TRANSLATE、DETECTLANGUAGE、RTD（外部服务）；CALL、REGISTER.ID、SQL.REQUEST、EUROCONVERT（加载项）；FIELDVALUE、ENTITY（链接数据类型）；CUBE 系列、GETPIVOTDATA、GROUPBY、PIVOTBY（数据模型与透视表）；PHONETIC；模拟运算表（TABLE）。这份清单就是 `tests/make/excel.go` 的 `excluded`。
+- 外部工作簿不打开，引用它们的公式是 `#REF!`。
+
 ## 候选与选择
+
+还在比（`candidates.yaml` 的部分“重算”）。第一轮在全部用例的输入上原生跑了五个能跑的候选，没有一个全过：IronCalc（Rust）工作簿全对的最多（268/352），其次 formualizer（Rust，174/352）、Apache POI（Java，127/352）、excelize（Go，93/352）；LibreOffice 只能经 Office 转换服务逐个文件转换。各自差在哪写在每个候选的 `why`。
 
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`；报“可以测了”之前跑 `gearbench -check <部分名>…`。`bench/` 的分工：
 

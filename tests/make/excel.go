@@ -1,0 +1,455 @@
+package main
+
+import (
+	"archive/zip"
+	"bytes"
+	"encoding/base64"
+	"encoding/xml"
+	"fmt"
+	"html"
+	"io"
+	"io/fs"
+	"os"
+	"path"
+	"path/filepath"
+	"regexp"
+	"slices"
+	"strconv"
+	"strings"
+	"time"
+)
+
+// The workbooks in tests/sources/excel were last saved by Microsoft Excel (docProps/app.xml), so the values cached
+// in their formula cells are Excel's results: every one becomes an expected value, with the workbook's address
+// upstream as the source. The case sends the workbook with those values taken out, so only recalculation can give
+// them back.
+//
+// Formulas whose result Excel itself cannot reproduce on another machine or day are not tested: they and the
+// cells of their array ranges become constants holding Excel's cached value, so the formulas that use them still
+// are (excluded below).
+var corpora = []struct{ dir, url string }{
+	{"ironcalc", "https://github.com/ironcalc/IronCalc/blob/v0.9.1/xlsx/tests/"},
+	{"poi", "https://github.com/apache/poi/blob/REL_5_5_1/test-data/spreadsheet/"},
+}
+
+// excluded are the functions whose result depends on the time, chance, the machine, files, services or Excel's
+// user interface, or on parts of a workbook this Gear does not calculate (README, what is not covered).
+var excluded = []string{
+	"NOW", "TODAY", "RAND", "RANDBETWEEN", "RANDARRAY", // time and chance
+	"INFO", "CELL", // the machine, the file's path, column widths
+	"WEBSERVICE", "FILTERXML", "STOCKHISTORY", "IMAGE", "PY", "COPILOT", "TRANSLATE", "DETECTLANGUAGE", "RTD",
+	"CALL", "REGISTER.ID", "SQL.REQUEST", "EUROCONVERT", "FIELDVALUE", "ENTITY", // services, add-ins, linked data types
+	"CUBEKPIMEMBER", "CUBEMEMBER", "CUBEMEMBERPROPERTY", "CUBERANKEDMEMBER", "CUBESET", "CUBESETCOUNT", "CUBEVALUE",
+	"GETPIVOTDATA", "PIVOTBY", "GROUPBY", "PHONETIC", // pivot caches, furigana
+	"TABLE", // what-if data tables
+}
+
+var (
+	reCell    = regexp.MustCompile(`(?s)<c\b[^>]*?(?:/>|>.*?</c>)`)
+	reAttr    = regexp.MustCompile(`([\w:]+)="([^"]*)"`)
+	reF       = regexp.MustCompile(`(?s)<f\b([^>]*?)(?:/>|>(.*?)</f>)`)
+	reV       = regexp.MustCompile(`(?s)<v\b[^>/]*>(.*?)</v>`)
+	reVEmpty  = regexp.MustCompile(`<v\b[^>]*/>`)
+	reExtRef  = regexp.MustCompile(`\[\d+\]`)
+	reXEscape = regexp.MustCompile(`_x([0-9A-Fa-f]{4})_`)
+	reExcl    *regexp.Regexp
+	// reExcelApp are the applications of Excel's own calculation engine; "Microsoft Excel Compatible / Openpyxl"
+	// is not one.
+	reExcelApp = regexp.MustCompile(`<Application>(Microsoft (Macintosh )?Excel( Online)?|Excel Android)</Application>`)
+)
+
+func init() {
+	var q []string
+	for _, f := range excluded {
+		q = append(q, regexp.QuoteMeta(f))
+	}
+	reExcl = regexp.MustCompile(`(?i)(^|[^A-Za-z0-9_.])(_xlfn\.|_xlws\.)?(` + strings.Join(q, "|") + `)\s*\(`)
+}
+
+type pkg struct {
+	names []string
+	parts map[string][]byte
+}
+
+func openPkg(b []byte) (*pkg, error) {
+	z, err := zip.NewReader(bytes.NewReader(b), int64(len(b)))
+	if err != nil {
+		return nil, err
+	}
+	p := &pkg{parts: map[string][]byte{}}
+	for _, f := range z.File {
+		r, err := f.Open()
+		if err != nil {
+			return nil, err
+		}
+		data, err := io.ReadAll(r)
+		r.Close()
+		if err != nil {
+			return nil, err
+		}
+		p.names = append(p.names, f.Name)
+		p.parts[f.Name] = data
+	}
+	return p, nil
+}
+
+func (p *pkg) bytes() []byte {
+	var b bytes.Buffer
+	w := zip.NewWriter(&b)
+	for _, n := range p.names {
+		h := &zip.FileHeader{Name: n, Method: zip.Deflate, Modified: time.Date(1980, 1, 1, 0, 0, 0, 0, time.UTC)}
+		f, err := w.CreateHeader(h)
+		if err == nil {
+			_, err = f.Write(p.parts[n])
+		}
+		if err != nil {
+			panic(err)
+		}
+	}
+	if err := w.Close(); err != nil {
+		panic(err)
+	}
+	return b.Bytes()
+}
+
+func attrs(s string) map[string]string {
+	m := map[string]string{}
+	for _, a := range reAttr.FindAllStringSubmatch(s, -1) {
+		m[a[1]] = a[2]
+	}
+	return m
+}
+
+// text decodes XML character data and the _xHHHH_ escapes of ISO/IEC 29500-1 22.9.2.19.
+func text(s string) string {
+	s = html.UnescapeString(s)
+	return reXEscape.ReplaceAllStringFunc(s, func(m string) string {
+		n, _ := strconv.ParseUint(m[2:6], 16, 32)
+		return string(rune(n))
+	})
+}
+
+func sharedStrings(b []byte) []string {
+	var out []string
+	d := xml.NewDecoder(bytes.NewReader(b))
+	var cur strings.Builder
+	in, rph := false, false
+	for {
+		t, err := d.Token()
+		if err != nil {
+			return out
+		}
+		switch e := t.(type) {
+		case xml.StartElement:
+			switch e.Name.Local {
+			case "si":
+				in = true
+				cur.Reset()
+			case "rPh":
+				rph = true
+			}
+		case xml.EndElement:
+			switch e.Name.Local {
+			case "si":
+				in = false
+				out = append(out, reXEscape.ReplaceAllStringFunc(cur.String(), func(m string) string {
+					n, _ := strconv.ParseUint(m[2:6], 16, 32)
+					return string(rune(n))
+				}))
+			case "rPh":
+				rph = false
+			}
+		case xml.CharData:
+			if in && !rph {
+				cur.Write(e)
+			}
+		}
+	}
+}
+
+type sheetPart struct{ name, part string }
+
+func sheets(p *pkg) []sheetPart {
+	rels := map[string]string{}
+	for _, m := range regexp.MustCompile(`<Relationship\b[^>]*>`).FindAllString(string(p.parts["xl/_rels/workbook.xml.rels"]), -1) {
+		a := attrs(m)
+		t := a["Target"]
+		if strings.HasPrefix(t, "/") {
+			t = t[1:]
+		} else {
+			t = path.Join("xl", t)
+		}
+		rels[a["Id"]] = t
+	}
+	var out []sheetPart
+	for _, m := range regexp.MustCompile(`<sheet\b[^>]*>`).FindAllString(string(p.parts["xl/workbook.xml"]), -1) {
+		a := attrs(m)
+		if part := rels[a["r:id"]]; part != "" {
+			if _, ok := p.parts[part]; ok && strings.Contains(part, "worksheets/") {
+				out = append(out, sheetPart{text(a["name"]), part})
+			}
+		}
+	}
+	return out
+}
+
+type rng struct{ r1, c1, r2, c2 int }
+
+func cellRC(ref string) (int, int) {
+	r, c := 0, 0
+	for _, ch := range strings.ToUpper(strings.ReplaceAll(ref, "$", "")) {
+		switch {
+		case ch >= 'A' && ch <= 'Z':
+			c = c*26 + int(ch-'A'+1)
+		case ch >= '0' && ch <= '9':
+			r = r*10 + int(ch-'0')
+		}
+	}
+	return r, c
+}
+
+func parseRange(s string) rng {
+	a, b, ok := strings.Cut(s, ":")
+	if !ok {
+		b = a
+	}
+	r1, c1 := cellRC(a)
+	r2, c2 := cellRC(b)
+	return rng{r1, c1, r2, c2}
+}
+
+func (g rng) has(r, c int) bool { return r >= g.r1 && r <= g.r2 && c >= g.c1 && c <= g.c2 }
+
+func colName(c int) string {
+	s := ""
+	for c > 0 {
+		c--
+		s = string(rune('A'+c%26)) + s
+		c /= 26
+	}
+	return s
+}
+
+type cellValue struct{ typ, value string }
+
+// cached reads the value a cell holds: its type and value in the contract's form.
+func cached(t, v string, isPresent bool, sst []string) cellValue {
+	switch t {
+	case "s":
+		i, err := strconv.Atoi(strings.TrimSpace(v))
+		if err != nil || i < 0 || i >= len(sst) {
+			return cellValue{"string", ""}
+		}
+		return cellValue{"string", sst[i]}
+	case "str":
+		return cellValue{"string", text(v)}
+	case "b":
+		if strings.TrimSpace(v) == "1" {
+			return cellValue{"boolean", "TRUE"}
+		}
+		return cellValue{"boolean", "FALSE"}
+	case "e":
+		return cellValue{"error", text(v)}
+	}
+	if !isPresent {
+		return cellValue{"empty", ""}
+	}
+	x, err := strconv.ParseFloat(strings.TrimSpace(v), 64)
+	if err != nil {
+		return cellValue{"empty", ""}
+	}
+	return cellValue{"number", number(x)}
+}
+
+type excelCase struct {
+	source, file, note string
+	date1904           bool
+	cells              []any
+}
+
+// corpusCases makes one case for every workbook of tests/sources/excel, in path order.
+func corpusCases(sources string) ([]excelCase, error) {
+	var out []excelCase
+	for _, c := range corpora {
+		dir := filepath.Join(sources, "excel", c.dir)
+		var files []string
+		err := filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
+			if err == nil && strings.HasSuffix(p, ".xlsx") {
+				files = append(files, p)
+			}
+			return err
+		})
+		if err != nil {
+			return nil, err
+		}
+		slices.Sort(files)
+		for _, f := range files {
+			rel, _ := filepath.Rel(dir, f)
+			rel = filepath.ToSlash(rel)
+			b, err := os.ReadFile(f)
+			if err != nil {
+				return nil, err
+			}
+			ec, err := corpusCase(b)
+			if err != nil {
+				return nil, fmt.Errorf("%s: %w", f, err)
+			}
+			if len(ec.cells) == 0 {
+				continue
+			}
+			ec.source = c.url + rel
+			ec.note = c.dir + "/" + rel + ": Excel's cached values"
+			out = append(out, ec)
+		}
+	}
+	return out, nil
+}
+
+func corpusCase(b []byte) (excelCase, error) {
+	p, err := openPkg(b)
+	if err != nil {
+		return excelCase{}, err
+	}
+	app := string(p.parts["docProps/app.xml"])
+	if !reExcelApp.MatchString(app) {
+		return excelCase{}, fmt.Errorf("not saved by Microsoft Excel")
+	}
+	wb := string(p.parts["xl/workbook.xml"])
+	if strings.Contains(wb, `calcMode="manual"`) {
+		return excelCase{}, fmt.Errorf("manual calculation: the cached values may be stale")
+	}
+	ec := excelCase{date1904: regexp.MustCompile(`date1904="(1|true)"`).MatchString(wb)}
+	sst := sharedStrings(p.parts["xl/sharedStrings.xml"])
+	dynamic := strings.Contains(string(p.parts["xl/metadata.xml"]), "fDynamic=\"1\"")
+	for _, sh := range sheets(p) {
+		xmlText := string(p.parts[sh.part])
+		cells := reCell.FindAllStringIndex(xmlText, -1)
+		// First pass: formulas, their shared groups and array ranges, and which are excluded.
+		type arr struct {
+			g        rng
+			excluded bool
+			dynamic  bool
+		}
+		var arrays []arr
+		exclShared := map[string]bool{}
+		for _, ix := range cells {
+			cell := xmlText[ix[0]:ix[1]]
+			fm := reF.FindStringSubmatch(cell)
+			if fm == nil {
+				continue
+			}
+			fa := attrs(fm[1])
+			ex := reExcl.MatchString(text(fm[2])) || reExtRef.MatchString(fm[2]) || fa["t"] == "dataTable"
+			if fa["t"] == "shared" && fm[2] != "" && ex {
+				exclShared[fa["si"]] = true
+			}
+			if fa["t"] == "array" && fa["ref"] != "" {
+				ca := attrs(cell[:strings.Index(cell, ">")])
+				arrays = append(arrays, arr{parseRange(fa["ref"]), ex, dynamic && ca["cm"] != ""})
+			}
+		}
+		inArray := func(r, c int) (arr, bool) {
+			for _, a := range arrays {
+				if a.g.has(r, c) {
+					return a, true
+				}
+			}
+			return arr{}, false
+		}
+		var nb strings.Builder
+		last := 0
+		for _, ix := range cells {
+			cell := xmlText[ix[0]:ix[1]]
+			nb.WriteString(xmlText[last:ix[0]])
+			last = ix[1]
+			end := strings.Index(cell, ">")
+			ca := attrs(cell[:end])
+			ref := ca["r"]
+			r, c := cellRC(ref)
+			fm := reF.FindStringSubmatch(cell)
+			a, isArr := inArray(r, c)
+			if fm == nil && !isArr {
+				nb.WriteString(cell)
+				continue
+			}
+			var fa map[string]string
+			ftext := ""
+			if fm != nil {
+				fa = attrs(fm[1])
+				ftext = text(fm[2])
+			}
+			ex := false
+			switch {
+			case fm != nil && fa["t"] == "array":
+				ex = a.excluded
+			case fm != nil:
+				ex = reExcl.MatchString(ftext) || reExtRef.MatchString(fm[2]) || fa["t"] == "dataTable" ||
+					(fa["t"] == "shared" && exclShared[fa["si"]])
+			default:
+				ex = a.excluded
+			}
+			vm := reV.FindStringSubmatch(cell)
+			v, hasV := "", vm != nil || reVEmpty.MatchString(cell)
+			if vm != nil {
+				v = vm[1]
+			}
+			if ex {
+				// Excel's result stays as a constant: drop the formula, a str result becomes an inline string.
+				out := cell
+				if fm != nil {
+					out = strings.Replace(out, fm[0], "", 1)
+				}
+				if ca["t"] == "str" {
+					out = strings.Replace(out, ` t="str"`, ` t="inlineStr"`, 1)
+					if vm != nil {
+						out = strings.Replace(out, vm[0], `<is><t xml:space="preserve">`+vm[1]+`</t></is>`, 1)
+					}
+				}
+				nb.WriteString(out)
+				continue
+			}
+			val := cached(ca["t"], v, hasV, sst)
+			res := m{"sheet": sh.name, "ref": ref, "type": val.typ}
+			if val.typ != "empty" {
+				res["value"] = val.value
+			}
+			if fm != nil {
+				f := ftext
+				if f == "" && fa["t"] == "shared" {
+					f = "" // the shared formula's text is derived; formula is an echo field
+				}
+				res["formula"] = f
+				if fa["t"] == "array" && a.dynamic && (a.g.r1 != a.g.r2 || a.g.c1 != a.g.c2) {
+					res["spill"] = fa["ref"]
+				}
+			}
+			ec.cells = append(ec.cells, res)
+			out := cell
+			if vm != nil {
+				out = strings.Replace(out, vm[0], "", 1)
+			}
+			out = reVEmpty.ReplaceAllString(out, "")
+			nb.WriteString(out)
+		}
+		nb.WriteString(xmlText[last:])
+		p.parts[sh.part] = []byte(nb.String())
+	}
+	ec.file = base64.StdEncoding.EncodeToString(p.bytes())
+	return ec, nil
+}
+
+// m keeps the generator's maps short.
+type m = map[string]any
+
+func (e excelCase) json() m {
+	c := m{
+		"note":     e.note,
+		"source":   e.source,
+		"file":     e.file,
+		"valid":    true,
+		"problems": []any{},
+		"date1904": e.date1904,
+		"cells":    e.cells,
+	}
+	return c
+}

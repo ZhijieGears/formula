@@ -1,0 +1,9252 @@
+[
+ {
+  "functions": [
+   "ABS"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/abs-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "-4",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ABS(2)",
+     "Absolute value of 2",
+     "2"
+    ],
+    [
+     "=ABS(-2)",
+     "Absolute value of -2",
+     "2"
+    ],
+    [
+     "=ABS(A2)",
+     "Absolute value of -4",
+     "4"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ACCRINT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/accrint-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "39508",
+     "Issue date",
+     ""
+    ],
+    [
+     "39691",
+     "First interest date",
+     ""
+    ],
+    [
+     "39569",
+     "Settlement date",
+     ""
+    ],
+    [
+     "0.1",
+     "Coupon rate",
+     ""
+    ],
+    [
+     "1000",
+     "Par value",
+     ""
+    ],
+    [
+     "2",
+     "Frequency is semiannual (see above)",
+     ""
+    ],
+    [
+     "0",
+     "30/360 basis (see above)",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ACCRINT(A2,A3,A4,A5,A6,A7,A8)",
+     "Accrued interest for a treasury bond with the terms above.",
+     "16.666667"
+    ],
+    [
+     "=ACCRINT(DATE(2008,3,5),A3,A4,A5,A6,A7,A8,FALSE)",
+     "Accrued interest with the terms above, except the issue date is March 5, 2008.",
+     "15.555556"
+    ],
+    [
+     "=ACCRINT(DATE(2008, 4, 5), A3, A4, A5, A6, A7, A8, TRUE)",
+     "Accrued interest with the terms above, except the issue date is April 5, 2008, and the accrued interest is calculated from the first_interest to settlement.",
+     "7.2222222"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ACCRINTM"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/accrintm-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "39539",
+     "Issue date",
+     ""
+    ],
+    [
+     "39614",
+     "Maturity date",
+     ""
+    ],
+    [
+     "0.1",
+     "Percent coupon",
+     ""
+    ],
+    [
+     "1000",
+     "Par value",
+     ""
+    ],
+    [
+     "3",
+     "Actual/365 basis (see above)",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ACCRINTM(A2,A3,A4,A5,A6)",
+     "The accrued interest for the terms above.",
+     "20.54794521"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ACOS"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/acos-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ACOS(-0.5)",
+     "Arccosine of -0.5 in radians, 2*pi/3",
+     "2.094395102"
+    ],
+    [
+     "=ACOS(-0.5)*180/PI()",
+     "Arccosine of -0.5 in degrees",
+     "120"
+    ],
+    [
+     "=DEGREES(ACOS(-0.5))",
+     "Arccosine of -0.5 in degrees",
+     "120"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ACOSH"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/acosh-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ACOSH(1)",
+     "Inverse hyperbolic cosine of 1",
+     "0"
+    ],
+    [
+     "=ACOSH(10)",
+     "Inverse hyperbolic cosine of 10",
+     "2.9932228"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ACOT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/acot-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ACOT(2)",
+     "Returns the arccotangent of 2, in radians (0.4636).",
+     "0.4636"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ACOTH"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/acoth-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ACOTH(6)",
+     "Returns the hyperbolic arccotangent of 6 (0.168).",
+     "0.168"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ADDRESS"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/address-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ADDRESS(2,3)",
+     "Absolute reference",
+     "$C$2"
+    ],
+    [
+     "=ADDRESS(2,3,2)",
+     "Absolute row; relative column",
+     "C$2"
+    ],
+    [
+     "=ADDRESS(2,3,2,FALSE)",
+     "Absolute row; relative column in R1C1 reference style",
+     "R2C[3]"
+    ],
+    [
+     "=ADDRESS(2,3,1,FALSE,\"[Book1]Sheet1\")",
+     "Absolute reference to another workbook and worksheet",
+     "'[Book1]Sheet1'!R2C3"
+    ],
+    [
+     "=ADDRESS(2,3,1,FALSE,\"EXCEL SHEET\")",
+     "Absolute reference to another worksheet",
+     "'EXCEL SHEET'!R2C3"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "AGGREGATE"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/aggregate-function",
+  "tables": [
+   [
+    [
+     "#DIV/0!",
+     "82",
+     ""
+    ],
+    [
+     "72",
+     "65",
+     ""
+    ],
+    [
+     "30",
+     "95",
+     ""
+    ],
+    [
+     "#NUM!",
+     "63",
+     ""
+    ],
+    [
+     "31",
+     "53",
+     ""
+    ],
+    [
+     "96",
+     "71",
+     ""
+    ],
+    [
+     "32",
+     "55",
+     ""
+    ],
+    [
+     "81",
+     "83",
+     ""
+    ],
+    [
+     "33",
+     "100",
+     ""
+    ],
+    [
+     "53",
+     "91",
+     ""
+    ],
+    [
+     "34",
+     "89",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=AGGREGATE(4, 6, A1:A11)",
+     "Calculates the maximum value while ignoring error values in the range",
+     "96"
+    ],
+    [
+     "=AGGREGATE(14, 6, A1:A11, 3)",
+     "Calculates the 3rd largest value while ignoring error values in the range",
+     "72"
+    ],
+    [
+     "=AGGREGATE(15, 6, A1:A11)",
+     "Will return #VALUE! error. This is because AGGREGATE is expecting a second ref argument, since the function (SMALL) requires one.",
+     "#VALUE!"
+    ],
+    [
+     "=AGGREGATE(12, 6, A1:A11, B1:B11)",
+     "Calculates the median while ignoring error values in the range",
+     "68"
+    ],
+    [
+     "=MAX(A1:A2)",
+     "Will return error value, since there are error values in the evaluation range.",
+     "#DIV/0!"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "AMORDEGRC"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/amordegrc-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "2400",
+     "Cost",
+     ""
+    ],
+    [
+     "39679",
+     "Date purchased",
+     ""
+    ],
+    [
+     "39813",
+     "End of the first period",
+     ""
+    ],
+    [
+     "300",
+     "Salvage value",
+     ""
+    ],
+    [
+     "1",
+     "Period",
+     ""
+    ],
+    [
+     "0.15",
+     "Depreciation rate",
+     ""
+    ],
+    [
+     "1",
+     "Actual basis (see above)",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=AMORDEGRC(A2,A3,A4,A5,A6,A7,A8)",
+     "First period depreciation",
+     "776"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "AMORLINC"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/amorlinc-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "2400",
+     "Cost",
+     ""
+    ],
+    [
+     "39679",
+     "Date purchased",
+     ""
+    ],
+    [
+     "39813",
+     "End of the first period",
+     ""
+    ],
+    [
+     "300",
+     "Salvage value",
+     ""
+    ],
+    [
+     "1",
+     "Period",
+     ""
+    ],
+    [
+     "0.15",
+     "Depreciation rate",
+     ""
+    ],
+    [
+     "1",
+     "Actual basis (see above)",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=AMORLINC(A2,A3,A4,A5,A6,A7,A7)",
+     "First period depreciation",
+     "360"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "AND"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/and-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description"
+    ],
+    [
+     "=AND(A2>1,A2<100)",
+     "Displays TRUE if A2 is greater than 1 AND less than 100, otherwise it displays FALSE."
+    ],
+    [
+     "=IF(AND(A2<A3,A2<100),A2,\"The value is out of range\")",
+     "Displays the value in cell A2 if it's less than A3 AND less than 100, otherwise it displays the message \"The value is out of range\"."
+    ],
+    [
+     "=IF(AND(A3>1,A3<100),A3,\"The value is out of range\")",
+     "Displays the value in cell A3 if it is greater than 1 AND less than 100, otherwise it displays a message. You can substitute any message of your choice."
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "AREAS"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/areas-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=AREAS(B2:D4)",
+     "Number of areas in the range",
+     "1"
+    ],
+    [
+     "=AREAS((B2:D4,E5,F6:I9))",
+     "Number of areas in the range",
+     "3"
+    ],
+    [
+     "=AREAS(B2:D4 B2)",
+     "Number of areas in the range",
+     "1"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ARRAYTOTEXT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/arraytotext-function",
+  "tables": [
+   [
+    [
+     "Data",
+     ""
+    ],
+    [
+     "TRUE",
+     "#VALUE!"
+    ],
+    [
+     "1234.01234",
+     "Seattle"
+    ],
+    [
+     "Hello",
+     "$1,123.00"
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=ARRAYTOTEXT(A2:B4,0)",
+     "TRUE, #VALUE!, 1234.01234, Seattle, Hello, 1,123"
+    ],
+    [
+     "=ARRAYTOTEXT(A2:B4,1)",
+     "{TRUE,#VALUE!;1234.01234,\"Seattle\";\"Hello\",\"1,123\"}"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ASIN"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/asin-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ASIN(-0.5)",
+     "Arcsine of -0.5 in radians, -pi/6",
+     "-0.523598776"
+    ],
+    [
+     "=ASIN(-0.5)*180/PI()",
+     "Arcsine of -0.5 in degrees",
+     "-30"
+    ],
+    [
+     "=DEGREES(ASIN(-0.5))",
+     "Arcsine of -0.5 in degrees",
+     "-30"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ASINH"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/asinh-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ASINH(-2.5)",
+     "Inverse hyperbolic sine of -2.5",
+     "-1.647231146"
+    ],
+    [
+     "=ASINH(10)",
+     "Inverse hyperbolic sine of 10",
+     "2.99822295"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ATAN"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/atan-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ATAN(1)",
+     "Arctangent of 1 in radians, pi/4",
+     "0.785398163"
+    ],
+    [
+     "=ATAN(1)*180/PI()",
+     "Arctangent of 1 in degrees",
+     "45"
+    ],
+    [
+     "=DEGREES(ATAN(1))",
+     "Arctangent of 1 in degrees",
+     "45"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ATAN2"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/atan2-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ATAN2(1, 1)",
+     "Arctangent of the point 1,1 in radians, pi/4",
+     "0.785398163"
+    ],
+    [
+     "=ATAN2(-1, -1)",
+     "Arctangent of the point -1,-1 in radians, -3*pi/4",
+     "-2.35619449"
+    ],
+    [
+     "=ATAN2(-1, -1)*180/PI()",
+     "Arctangent of the point 1,1 in degrees",
+     "-135"
+    ],
+    [
+     "=DEGREES(ATAN2(-1, -1))",
+     "Arctangent of the point 1,1 in degrees",
+     "-135"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ATANH"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/atanh-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ATANH(0.76159416)",
+     "Inverse hyperbolic tangent of 0.76159416",
+     "1.00000001"
+    ],
+    [
+     "=ATANH(-0.1)",
+     "",
+     "-0.100335348"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "AVEDEV"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/avedev-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description"
+    ],
+    [
+     "4",
+     "Average of the absolute deviations of the numbers in cells A2:A8 from their mean (1.020408)"
+    ],
+    [
+     "5",
+     ""
+    ],
+    [
+     "6",
+     ""
+    ],
+    [
+     "7",
+     ""
+    ],
+    [
+     "5",
+     ""
+    ],
+    [
+     "4",
+     ""
+    ],
+    [
+     "3",
+     ""
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=AVEDEV(A2:A8)",
+     "1.020408"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "AVERAGE"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/average-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "10",
+     "15",
+     "32"
+    ],
+    [
+     "7",
+     "",
+     ""
+    ],
+    [
+     "9",
+     "",
+     ""
+    ],
+    [
+     "27",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=AVERAGE(A2:A6)",
+     "Average of the numbers in cells A2 through A6.",
+     "11"
+    ],
+    [
+     "=AVERAGE(A2:A6, 5)",
+     "Average of the numbers in cells A2 through A6 and the number 5.",
+     "10"
+    ],
+    [
+     "=AVERAGE(A2:C2)",
+     "Average of the numbers in cells A2 through C2.",
+     "19"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "AVERAGEA"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/averagea-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "10",
+     "",
+     ""
+    ],
+    [
+     "7",
+     "",
+     ""
+    ],
+    [
+     "9",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "",
+     ""
+    ],
+    [
+     "Not available",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=AVERAGEA(A2:A6)",
+     "Average of the numbers above, and the text \"Not Available\". The cell with the text \"Not available\" is used in the calculation.",
+     "5.6"
+    ],
+    [
+     "=AVERAGEA(A2:A5,A7)",
+     "Average of the numbers above, and the empty cell.",
+     "5.6"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "AVERAGEIF"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/averageif-function",
+  "tables": [
+   [
+    [
+     "Property Value",
+     "Commission",
+     ""
+    ],
+    [
+     "100000",
+     "7000",
+     ""
+    ],
+    [
+     "200000",
+     "14000",
+     ""
+    ],
+    [
+     "300000",
+     "21000",
+     ""
+    ],
+    [
+     "400000",
+     "28000",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=AVERAGEIF(B2:B5,\"<23000\")",
+     "Average of all commissions less than 23000. Three of the four commissions meet this condition, and their total is 42000.",
+     "14000"
+    ],
+    [
+     "=AVERAGEIF(A2:A5,\"<250000\")",
+     "Average of all property values less than 250000. Two of the four property values meet this condition, and their total is 300000.",
+     "150000"
+    ],
+    [
+     "=AVERAGEIF(A2:A5,\"<95000\")",
+     "Average of all property values less than 95000. Because there are 0 property values that meet this condition, the AVERAGEIF function returns the #DIV/0! error because it tries to divide by 0.",
+     "#DIV/0!"
+    ],
+    [
+     "=AVERAGEIF(A2:A5,\">250000\",B2:B5)",
+     "Average of all commissions with a property value greater than 250000. Two commissions meet this condition, and their total is 49000.",
+     "24500"
+    ]
+   ],
+   [
+    [
+     "Region",
+     "Profits (Thousands)",
+     ""
+    ],
+    [
+     "East",
+     "45678",
+     ""
+    ],
+    [
+     "West",
+     "23789",
+     ""
+    ],
+    [
+     "North",
+     "-4789",
+     ""
+    ],
+    [
+     "South (New Office)",
+     "0",
+     ""
+    ],
+    [
+     "MidWest",
+     "9678",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=AVERAGEIF(A2:A6,\"=*West\",B2:B6)",
+     "Average of all profits for the West and MidWest regions.",
+     "16733.5"
+    ],
+    [
+     "=AVERAGEIF(A2:A6,\"<>*(New Office)\",B2:B6)",
+     "Average of all profits for all regions excluding new offices.",
+     "18589"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "AVERAGEIFS"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/averageifs-function",
+  "tables": [
+   [
+    [
+     "Student",
+     "First",
+     "Second",
+     "Final"
+    ],
+    [
+     "",
+     "Quiz",
+     "Quiz",
+     "Exam"
+    ],
+    [
+     "",
+     "Grade",
+     "Grade",
+     "Grade"
+    ],
+    [
+     "Emilio",
+     "75",
+     "85",
+     "87"
+    ],
+    [
+     "Julie",
+     "94",
+     "80",
+     "88"
+    ],
+    [
+     "Hans",
+     "86",
+     "93",
+     "Incomplete"
+    ],
+    [
+     "Frederique",
+     "Incomplete",
+     "75",
+     "75"
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result",
+     ""
+    ],
+    [
+     "=AVERAGEIFS(B2:B5, B2:B5, \">70\", B2:B5, \"<90\")",
+     "Average first quiz grade that falls between 70 and 90 for all students (80.5). The score marked \"Incomplete\" is not included in the calculation because it is not a numerical value.",
+     "75",
+     ""
+    ],
+    [
+     "=AVERAGEIFS(C2:C5, C2:C5, \">95\")",
+     "Average second quiz grade that is greater than 95 for all students. Because there are no scores greater than 95, #DIV0! is returned.",
+     "#DIV/0!",
+     ""
+    ],
+    [
+     "=AVERAGEIFS(D2:D5, D2:D5, \"<>Incomplete\", D2:D5, \">80\")",
+     "Average final exam grade that is greater than 80 for all students (87.5). The score marked \"Incomplete\" is not included in the calculation because it is not a numerical value.",
+     "87.5",
+     ""
+    ]
+   ],
+   [
+    [
+     "Type",
+     "Price",
+     "Town",
+     "Number of Bedrooms",
+     "Garage?"
+    ],
+    [
+     "Cozy Rambler",
+     "230000",
+     "Issaquah",
+     "3",
+     "No"
+    ],
+    [
+     "Snug Bungalow",
+     "197000",
+     "Bellevue",
+     "2",
+     "Yes"
+    ],
+    [
+     "Cool Cape Codder",
+     "345678",
+     "Bellevue",
+     "4",
+     "Yes"
+    ],
+    [
+     "Splendid Split Level",
+     "321900",
+     "Issaquah",
+     "2",
+     "Yes"
+    ],
+    [
+     "Exclusive Tudor",
+     "450000",
+     "Bellevue",
+     "5",
+     "Yes"
+    ],
+    [
+     "Classy Colonial",
+     "395000",
+     "Bellevue",
+     "4",
+     "No"
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result",
+     "",
+     ""
+    ],
+    [
+     "=AVERAGEIFS(B2:B7, C2:C7, \"Bellevue\", D2:D7, \">2\",E2:E7, \"Yes\")",
+     "Average price of a home in Bellevue that has at least 3 bedrooms and a garage",
+     "397839",
+     "",
+     ""
+    ],
+    [
+     "=AVERAGEIFS(B2:B7, C2:C7, \"Issaquah\", D2:D7, \"<=3\",E2:E7, \"No\")",
+     "Average price of a home in Issaquah that has up to 3 bedrooms and no garage",
+     "230000",
+     "",
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BAHTTEXT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/bahttext-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "1234",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BAHTTEXT(A2)",
+     "Displays the number in text. (One thousand two hundred thirty four Baht in Thai text)",
+     "หนึ่งพันสองร้อยสามสิบสี่บาทถ้วน"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BASE"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/base-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BASE(7,2)",
+     "Converts the decimal number 7 to base 2 (binary). Result is 111.",
+     "111"
+    ],
+    [
+     "=BASE(100,16)",
+     "Converts the decimal number 100 to base 16 (hexadecimal). The result is 64.",
+     "64"
+    ],
+    [
+     "=BASE(15,2,10)",
+     "Converts the decimal number 15 to base 2 (binary), with a minimum length of 10. The result is 0000001111, which is 1111 with 6 leading zeros to make the string 10 characters long.",
+     "0000001111"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BESSELI"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/besseli-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BESSELI(1.5, 1)",
+     "Modified Bessel function at 1.5 with an order of 1.",
+     "0.981666428"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BESSELJ"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/besselj-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BESSELJ(1.9, 2)",
+     "Bessel function at 1.9 with an order of 2.",
+     "0.329925829"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BESSELK"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/besselk-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BESSELK(1.5, 1)",
+     "Modified Bessel function at 1.5 with an order of 1.",
+     "0.277387804"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BESSELY"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/bessely-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BESSELY(2.5, 1)",
+     "Weber's Bessel function at 2.5 and an order of 1",
+     "0.145918138"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BETA.DIST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/beta-dist-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "2",
+     "Value at which to evaluate the function",
+     ""
+    ],
+    [
+     "8",
+     "Parameter of the distribution",
+     ""
+    ],
+    [
+     "10",
+     "Parameter of the distribution",
+     ""
+    ],
+    [
+     "1",
+     "Lower bound",
+     ""
+    ],
+    [
+     "3",
+     "Upper bound",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BETA.DIST(A2,A3,A4,TRUE,A5,A6)",
+     "Cumulative beta probability density function, for the above parameters",
+     "0.6854706"
+    ],
+    [
+     "=BETA.DIST(A2,A3,A4,FALSE,A5,A6)",
+     "Beta probability density function, for the above parameters",
+     "1.4837646"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BETA.INVn"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/beta-inv-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "0.685470581",
+     "Probability associated with the beta distribution",
+     ""
+    ],
+    [
+     "8",
+     "Parameter of the distribution",
+     ""
+    ],
+    [
+     "10",
+     "Parameter of the distribution",
+     ""
+    ],
+    [
+     "1",
+     "Lower bound",
+     ""
+    ],
+    [
+     "3",
+     "Upper bound",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BETA.INV(A2,A3,A4,A5,A6)",
+     "Inverse of the cumulative beta probability density function for the parameters above.",
+     "2"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BETADIST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/betadist-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "2",
+     "Value at which to evaluate the function",
+     ""
+    ],
+    [
+     "8",
+     "Parameter of the distribution",
+     ""
+    ],
+    [
+     "10",
+     "Parameter of the distribution",
+     ""
+    ],
+    [
+     "1",
+     "Lower bound",
+     ""
+    ],
+    [
+     "3",
+     "Upper bound",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BETADIST(A2,A3,A4,A5,A6)",
+     "Cumulative beta probability density function, for the above parameters",
+     "0.6854706"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BETAINV"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/betainv-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "0.685470581",
+     "Probability associated with the beta distribution",
+     ""
+    ],
+    [
+     "8",
+     "Parameter of the distribution",
+     ""
+    ],
+    [
+     "10",
+     "Parameter of the distribution",
+     ""
+    ],
+    [
+     "1",
+     "Lower bound",
+     ""
+    ],
+    [
+     "3",
+     "Upper bound",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BETAINV(A2,A3,A4,A5,A6)",
+     "Inverse of the cumulative beta probability density function for the parameters above",
+     "2"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BIN2DEC"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/bin2dec-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BIN2DEC(1100100)",
+     "Converts binary 1100100 to decimal",
+     "100"
+    ],
+    [
+     "=BIN2DEC(1111111111)",
+     "Converts binary 1111111111 to decimal",
+     "-1"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BIN2HEX"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/bin2hex-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BIN2HEX(11111011, 4)",
+     "Converts binary 11111011 to hexadecimal with 4 characters",
+     "00FB"
+    ],
+    [
+     "=BIN2HEX(1110)",
+     "Converts binary 1110 to hexadecimal",
+     "E"
+    ],
+    [
+     "=BIN2HEX(1111111111)",
+     "Converts binary 1111111111 to hexadecimal",
+     "FFFFFFFFFF"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BIN2OCT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/bin2oct-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BIN2OCT(1001, 3)",
+     "Converts binary 1001 to octal with 3 characters",
+     "011"
+    ],
+    [
+     "=BIN2OCT(1100100)",
+     "Converts binary 1100100 to octal",
+     "144"
+    ],
+    [
+     "=BIN2OCT(1111111111)",
+     "Converts binary 1111111111 to octal",
+     "7777777777"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BINOM.DIST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/binom-dist-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "6",
+     "Number of successes in trials",
+     ""
+    ],
+    [
+     "10",
+     "Number of independent trials",
+     ""
+    ],
+    [
+     "0.5",
+     "Probability of success on each trial",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BINOM.DIST(A2,A3,A4,FALSE)",
+     "Probability of exactly 6 of 10 trials being successful.",
+     "0.2050781"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BINOM.DIST.RANGE"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/binom-dist-range-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BINOM.DIST.RANGE(60,0.75,48)",
+     "Returns the binomial distribution based on the probability of 48 successes in 60 trials and a 75% probability of success (0.084, or 8.4%).",
+     "0.084"
+    ],
+    [
+     "=BINOM.DIST.RANGE(60,0.75,45,50)",
+     "Returns the binomial distribution based on the probability of between 45 and 50 successes (inclusive) in 60 trials and a 75% probability of success (0.524, or 52.4%).",
+     "0.524"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BINOM.INV"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/binom-inv-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "6",
+     "Number of Bernoulli trials",
+     ""
+    ],
+    [
+     "0.5",
+     "Probability of a success on each trial",
+     ""
+    ],
+    [
+     "0.75",
+     "Criterion value",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BINOM.INV(A2,A3,A4)",
+     "Smallest value for which the cumulative binomial distribution is greater than or equal to a criterion value.",
+     "4"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BINOMDIST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/binomdist-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "6",
+     "Number of successes in trials",
+     ""
+    ],
+    [
+     "10",
+     "Number of independent trials",
+     ""
+    ],
+    [
+     "0.5",
+     "Probability of success on each trial",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=BINOMDIST(A2,A3,A4,FALSE)",
+     "Probability of exactly 6 of 10 trials being successful.",
+     "0.2050781"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BITAND"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/bitand-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result",
+     "How it works"
+    ],
+    [
+     "=BITAND(1,5)",
+     "Compares the binary representations of 1 and 5.",
+     "1",
+     "The binary representation of 1 is 1, and the binary representation of 5 is 101. Their bits match only at the rightmost position. This is returned as 2^0, or 1."
+    ],
+    [
+     "=BITAND(13,25)",
+     "Compares the binary representations of 13 and 25.",
+     "9",
+     "The binary representation of 13 is 1101, and the binary representation of 25 is 11001. Their bits match at the rightmost position and at the position fourth from the right. This is returned as (2^0)+ (2^3), or 9."
+    ],
+    [
+     "",
+     "",
+     "Decimal number",
+     "Binary representation"
+    ],
+    [
+     "",
+     "",
+     "13",
+     "1101"
+    ],
+    [
+     "",
+     "",
+     "25",
+     "11001"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BITLSHIFT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/bitlshift-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result",
+     "How it works"
+    ],
+    [
+     "=BITLSHIFT(4,2)",
+     "Shifts bits left for the number by adding zeros (0) to the right of the number represented in binary. The number returned is represented in decimal.",
+     "16",
+     "4 is represented as 100 in binary. Adding two 0 digits to the right results in 10000, which is 16 in decimal."
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BITOR"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/bitor-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result",
+     "How it works"
+    ],
+    [
+     "=BITOR(23,10)",
+     "Compares the bit positions for the binary representations of the two numbers, and if either position contains 1, returns 2 raised to a power, depending on bit position. Then, those numbers are summed.",
+     "31",
+     "The number 23 is 10111 in binary, and 10 is 1010. The value 1 is found in either position at all 5 positions of either of the two numbers. You can express 1010 as 01010 so that both numbers have the same number of digits. The numbers 2^0, 2^1, 2^2, 2^3, and 2^4 are summed, for a total of 31."
+    ],
+    [
+     "",
+     "",
+     "",
+     "23 = 10111"
+    ],
+    [
+     "",
+     "",
+     "",
+     "10 = 01010"
+    ],
+    [
+     "",
+     "",
+     "",
+     "Test: Is 1 found at any of the 5 positions?"
+    ],
+    [
+     "",
+     "",
+     "",
+     "yyyyy"
+    ],
+    [
+     "",
+     "",
+     "",
+     "1+2+4+8+16=31"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BITRSHIFT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/bitrshift-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result",
+     "How it works"
+    ],
+    [
+     "=BITRSHIFT(13,2)",
+     "Shifts bits right for the number by stripping the specified rightmost digits of the number represented in binary. The number returned is represented in decimal.",
+     "3",
+     "13 is represented as 1101 in binary. Stripping the rightmost two digits results in 11, which is 3 in decimal."
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "BITXOR"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/bitxor-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result",
+     "How it works"
+    ],
+    [
+     "=BITXOR(5,3)",
+     "Returns the total of the bitwise \"Exclusive Or\" comparision at each bit position.",
+     "6",
+     "The number 5 is 101 in binary, and 3 is 11. You can express 11 as 011 so that both numbers have 3 digits. A bitwise 'Exclusive Or' comparison checks to see if both digits at each position are not equal and, if true, returns a positive value for that position."
+    ],
+    [
+     "",
+     "",
+     "",
+     "Test: At which positions are the digits not equal?"
+    ],
+    [
+     "",
+     "",
+     "",
+     "5 in binary = 101"
+    ],
+    [
+     "",
+     "",
+     "",
+     "3 in binary = 011"
+    ],
+    [
+     "",
+     "",
+     "",
+     "yyn"
+    ],
+    [
+     "",
+     "",
+     "",
+     "(1*(2^2))+(1*(2^1))+(1*0)"
+    ],
+    [
+     "",
+     "",
+     "",
+     "4+2+0"
+    ],
+    [
+     "",
+     "",
+     "",
+     "6"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CEILING"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/ceiling-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CEILING(2.5, 1)",
+     "Rounds 2.5 up to nearest multiple of 1",
+     "3"
+    ],
+    [
+     "=CEILING(-2.5, -2)",
+     "Rounds -2.5 up to nearest multiple of -2",
+     "-4"
+    ],
+    [
+     "=CEILING(-2.5, 2)",
+     "Rounds -2.5 up to nearest multiple of 2",
+     "-2"
+    ],
+    [
+     "=CEILING(1.5, 0.1)",
+     "Rounds 1.5 up to the nearest multiple of 0.1",
+     "1.5"
+    ],
+    [
+     "=CEILING(0.234, 0.01)",
+     "Rounds 0.234 up to the nearest multiple of 0.01",
+     "0.24"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CEILING.MATH"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/ceiling-math-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CEILING.MATH(24.3,5)",
+     "Rounds 24.3 up to the nearest integer that is a multiple of 5.",
+     "25"
+    ],
+    [
+     "=CEILING.MATH(6.7)",
+     "Rounds 6.7 up to the nearest integer.",
+     "7"
+    ],
+    [
+     "=CEILING.MATH(-8.1,2)",
+     "Rounds -8.1 up (toward 0) to the nearest integer that is a multiple of 2.",
+     "-8"
+    ],
+    [
+     "=CEILING.MATH(-5.5,2,-1)",
+     "Rounds -5.5 down (away from 0) to the nearest integer that is a multiple of 2 with a mode of -1 which reverses rounding direction.",
+     "-6"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CEILING.PRECISE"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/ceiling-precise-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CEILING.PRECISE(4.3)",
+     "Rounds 4.3 up to the nearest multiple of 1.",
+     "5"
+    ],
+    [
+     "=CEILING.PRECISE(-4.3)",
+     "Rounds -4.3 up to the nearest multiple of 1. Rounds toward 0 because the number is negative.",
+     "-4"
+    ],
+    [
+     "=CEILING.PRECISE(4.3, 2)",
+     "Rounds 4.3 up to the nearest multiple of 2.",
+     "6"
+    ],
+    [
+     "=CEILING.PRECISE(4.3,-2)",
+     "Rounds 4.3 up to the nearest multiple of -2.",
+     "6"
+    ],
+    [
+     "=CEILING.PRECISE(-4.3,2)",
+     "Rounds -4.3 up to the nearest multiple of 2. Rounds toward 0 because the number is negative.",
+     "-4"
+    ],
+    [
+     "=CEILING.PRECISE(-4.3,-2)",
+     "Rounds -4.3 up to the nearest multiple of -2.",
+     "-4"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CHAR"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/char-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CHAR(65)",
+     "Displays the character represented by 65 in the computer's character set.",
+     "A"
+    ],
+    [
+     "=CHAR(33)",
+     "Displays the character represented by 33 in the computer's character set.",
+     "!"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CHIDIST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/chidist-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "18.307",
+     "Value at which you want to evaluate the distribution",
+     ""
+    ],
+    [
+     "10",
+     "Degrees of freedom",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CHIDIST(A2,A3)",
+     "One-tailed probability of the chi-squared distribution, for the arguments specified in A2 and A3.",
+     "0.0500006"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CHIINV"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/chiinv-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "0.050001",
+     "Probability associated with the chi-squared distribution",
+     ""
+    ],
+    [
+     "10",
+     "Degrees of freedom",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CHIINV(A2,A3)",
+     "Inverse of the one-tailed probability of the chi-squared distribution.",
+     "18.306973"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CHISQ.DIST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/chisq-dist-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CHISQ.DIST(0.5,1,TRUE)",
+     "The chi-squared distribution for 0.5, returned as the cumulative distribution function, using 1 degree of freedom.",
+     "0.52049988"
+    ],
+    [
+     "=CHISQ.DIST(2,3,FALSE)",
+     "The chi-squared distribution for 2, returned as the probability density function, using 3 degrees of freedom.",
+     "0.20755375"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CHISQ.DIST.RT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/chisq-dist-rt-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "18.307",
+     "Value at which you want to evaluate the distribution",
+     ""
+    ],
+    [
+     "10",
+     "Degrees of freedom",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CHISQ.DIST.RT(A2,A3)",
+     "One-tailed probability of the chi-squared distribution, for the arguments specified in A2 and A3.",
+     "0.0500006"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CHISQ.INV"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/chisq-inv-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CHISQ.INV(0.93,1)",
+     "Inverse of the left-tailed probability of the chi-squared distribution for 0.93, using 1 degree of freedom.",
+     "3.283020286"
+    ],
+    [
+     "=CHISQ.INV(0.6,2)",
+     "Inverse of the left-tailed probability of the chi-squared distribution for 0.6, using 2 degrees of freedom.",
+     "1.832581464"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CHISQ.INV.RT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/chisq-inv-rt-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "0.050001",
+     "Probability associated with the chi-squared distribution",
+     ""
+    ],
+    [
+     "10",
+     "Degrees of freedom",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CHISQ.INV.RT(A2,A3)",
+     "Inverse of the one-tailed probability of the chi-squared distribution",
+     "18.306973"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CHISQ.TEST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/chisq-test-function",
+  "tables": [
+   [
+    [
+     "Men (Actual)",
+     "Women (Actual)",
+     "Description"
+    ],
+    [
+     "58",
+     "35",
+     "Agree"
+    ],
+    [
+     "11",
+     "25",
+     "Neutral"
+    ],
+    [
+     "10",
+     "23",
+     "Disagree"
+    ],
+    [
+     "Men (Expected)",
+     "Women (Expected)",
+     "Description"
+    ],
+    [
+     "45.35",
+     "47.65",
+     "Agree"
+    ],
+    [
+     "17.56",
+     "18.44",
+     "Neutral"
+    ],
+    [
+     "16.09",
+     "16.91",
+     "Disagree"
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CHISQ.TEST(A2:B4,A6:B8)",
+     "The χ2 statistic for the data above is 16.16957 with 2 degrees of freedom",
+     "0.0003082"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CHITEST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/chitest-function",
+  "tables": [
+   [
+    [
+     "Men (Actual)",
+     "Women (Actual)",
+     "Description"
+    ],
+    [
+     "58",
+     "35",
+     "Agree"
+    ],
+    [
+     "11",
+     "25",
+     "Neutral"
+    ],
+    [
+     "10",
+     "23",
+     "Disagree"
+    ],
+    [
+     "Men (Expected)",
+     "Women (Expected)",
+     "Description"
+    ],
+    [
+     "45.35",
+     "47.65",
+     "Agree"
+    ],
+    [
+     "17.56",
+     "18.44",
+     "Neutral"
+    ],
+    [
+     "16.09",
+     "16.91",
+     "Disagree"
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CHITEST(A2:B4,A6:B8)",
+     "The χ2 statistic for the data above is 16.16957 with 2 degrees of freedom.",
+     "0.0003082"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CHOOSE"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/choose-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "1st",
+     "Nails",
+     ""
+    ],
+    [
+     "2nd",
+     "Screws",
+     ""
+    ],
+    [
+     "3rd",
+     "Nuts",
+     ""
+    ],
+    [
+     "Finished",
+     "Bolts",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CHOOSE(2,A2,A3,A4,A5)",
+     "Value of the second list argument (value of cell A3)",
+     "2nd"
+    ],
+    [
+     "=CHOOSE(4,B2,B3,B4,B5)",
+     "Value of the fourth list argument (value of cell B5)",
+     "Bolts"
+    ],
+    [
+     "=CHOOSE(3,\"Wide\",115,\"world\",8)",
+     "Value of the third list argument",
+     "world"
+    ]
+   ],
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "23",
+     "",
+     ""
+    ],
+    [
+     "45",
+     "",
+     ""
+    ],
+    [
+     "12",
+     "",
+     ""
+    ],
+    [
+     "10",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description (Result)",
+     "Result"
+    ],
+    [
+     "=SUM(A2:CHOOSE(2,A3,A4,A5))",
+     "Sums the range A2:A4. The CHOOSE function returns A4 as the second part of the range for the SUM function.",
+     "80"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CLEAN"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/clean-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "=CHAR(9)&\"Monthly report\"&CHAR(10)",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CLEAN(A2)",
+     "Removes the nonprintable characters CHAR(9) and CHAR(10) from the text string in cell A2.",
+     "Monthly report"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CODE"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/code-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CODE(\"A\")",
+     "Displays the numeric code for A",
+     "65"
+    ],
+    [
+     "=CODE(\"!\")",
+     "Displays the numeric code for !",
+     "33"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COLUMNS"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/columns-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COLUMNS(C1:E4)",
+     "Number of columns in the reference C1:E4.",
+     "3"
+    ],
+    [
+     "=COLUMNS({1,2,3;4,5,6})",
+     "Number of columns in the array constant {1,2,3;4,5,6}. There are two 3-column rows, containing 1,2, and 3 in the first row and 4,5, and 6 in the second row.",
+     "3"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COMBIN"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/combin-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COMBIN(8,2)",
+     "Possible two-person teams that can be formed from 8 candidates.",
+     "28"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COMBINA"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/combina-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COMBINA(4,3)",
+     "Returns the number of combinations (with repetitions) for 4 and 3.",
+     "20"
+    ],
+    [
+     "=COMBINA(10,3)",
+     "Returns the number of combinations (with repetitions) for 10 and 3.",
+     "220"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COMPLEX"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/complex-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COMPLEX(3,4)",
+     "Complex number with 3 and 4 as the real and imaginary coefficients",
+     "3+4i"
+    ],
+    [
+     "=COMPLEX(3,4,\"j\")",
+     "Complex number with 3 and 4 as the real and imaginary coefficients, and j as the suffix",
+     "3+4j"
+    ],
+    [
+     "=COMPLEX(0,1)",
+     "Complex number with 0 and 1 as the real and imaginary coefficients",
+     "i"
+    ],
+    [
+     "=COMPLEX(1,0)",
+     "Complex number with 1 and 0 as the real and imaginary coefficients",
+     "1"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CONCAT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/concat-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "First Name",
+     "Last name"
+    ],
+    [
+     "brook trout",
+     "Andreas",
+     "Hauser"
+    ],
+    [
+     "species",
+     "Fourth",
+     "Pine"
+    ],
+    [
+     "32",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CONCAT(\"Stream population for \", A2,\" \", A3, \" is \", A4, \"/mile.\")",
+     "Creates a sentence by joining the data in column A with other text.",
+     "Stream population for brook trout species is 32/mile."
+    ],
+    [
+     "=CONCAT(B2,\" \", C2)",
+     "Joins three things: the string in cell B2, a space character, and the value in cell C2.",
+     "Andreas Hauser"
+    ],
+    [
+     "=CONCAT(C2, \", \", B2)",
+     "Joins three things: the string in cell C2, a string with a comma and a space character, and the value in cell B2.",
+     "Hauser, Andreas"
+    ],
+    [
+     "=CONCAT(B3,\" & \", C3)",
+     "Joins three things: the string in cell B3, a string consisting of a space with ampersand and another space, and the value in cell C3.",
+     "Fourth & Pine"
+    ],
+    [
+     "=B3 & \" & \" & C3",
+     "Joins the same items as the previous example, but by using the ampersand ( ⁠&⁠ ) calculation operator instead of the CONCAT function.",
+     "Fourth & Pine"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CONCATENATE"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/concatenate-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "brook trout",
+     "Andreas",
+     "Hauser"
+    ],
+    [
+     "species",
+     "Fourth",
+     "Pine"
+    ],
+    [
+     "32",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     ""
+    ],
+    [
+     "=CONCATENATE(\"Stream population for \", A2, \" \", A3, \" is \", A4, \"/mile.\")",
+     "Creates a sentence by joining the data in column A with other text. The result is Stream population for brook trout species is 32/mile.",
+     ""
+    ],
+    [
+     "=CONCATENATE(B2, \" \", C2)",
+     "Joins three things: the string in cell B2, a space character, and the value in cell C2. The result is Andreas Hauser.",
+     ""
+    ],
+    [
+     "=CONCATENATE(C2, \", \", B2)",
+     "Joins three things: the string in cell C2, a string with a comma and a space character, and the value in cell B2. The result is Andreas, Hauser.",
+     ""
+    ],
+    [
+     "=CONCATENATE(B3, \" & \", C3)",
+     "Joins three things: the string in cell B3, a string consisting of a space with ampersand and another space, and the value in cell C3. The result is Fourth & Pine.",
+     ""
+    ],
+    [
+     "=B3 & \" & \" & C3",
+     "Joins the same items as the previous example, but by using the ampersand ( ⁠&⁠ ) calculation operator instead of the CONCATENATE function. The result is Fourth & Pine.",
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CONFIDENCE"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/confidence-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "0.05",
+     "Significance level",
+     ""
+    ],
+    [
+     "2.5",
+     "Standard deviation of the population",
+     ""
+    ],
+    [
+     "50",
+     "Sample size",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CONFIDENCE(A2,A3,A4)",
+     "Confidence interval for a population mean. In other words, the confidence interval for the underlying population mean for travel to work equals 30 ± 0.692952 minutes, or 29.3 to 30.7 minutes.",
+     "0.692951912"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CONFIDENCE.NORM"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/confidence-norm-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "0.05",
+     "Significance level",
+     ""
+    ],
+    [
+     "2.5",
+     "Standard deviation of the population",
+     ""
+    ],
+    [
+     "50",
+     "Sample size",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CONFIDENCE.NORM(A2,A3,A4)",
+     "Confidence interval for a population mean. In other words, the confidence interval for the underlying population mean for travel to work equals 30 ± 0.692952 minutes, or 29.3 to 30.7 minutes.",
+     "0.692952"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CONFIDENCE.T"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/confidence-t-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CONFIDENCE.T(0.05,1,50)",
+     "Confidence interval for the mean of a population based on a sample size of 50, with a 5% significance level and a standard deviation of 1. This is based on a Student's t-distribution.",
+     "0.284196855"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CONVERT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/convert-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CONVERT(1, \"lbm\", \"kg\")",
+     "Converts 1 pound mass to kilograms.",
+     "0.4535924"
+    ],
+    [
+     "=CONVERT(68, \"F\", \"C\")",
+     "Converts 68 degrees Fahrenheit to Celsius.",
+     "20"
+    ],
+    [
+     "=CONVERT(2.5, \"ft\", \"sec\")",
+     "Data types are not the same, so an error is returned.",
+     "#N/A"
+    ],
+    [
+     "=CONVERT(CONVERT(100,\"ft\",\"m\"),\"ft\",\"m\")",
+     "Converts 100 square feet into square meters.",
+     "9.290304"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COS"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/cos-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COS(1.047)",
+     "Cosine of 1.047 radians",
+     "0.5001711"
+    ],
+    [
+     "=COS(60*PI()/180)",
+     "Cosine of 60 degrees",
+     "0.5"
+    ],
+    [
+     "=COS(RADIANS(60))",
+     "Cosine of 60 degrees",
+     "0.5"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COSH"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/cosh-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COSH(4)",
+     "Hyperbolic cosine of 4",
+     "27.308233"
+    ],
+    [
+     "=COSH(EXP(1))",
+     "Hyperbolic cosine of the base of the natural logarithm.",
+     "7.6101251"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/cot-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COT(30)",
+     "Returns the cotangent of 30 (-0.156).",
+     "-0.156"
+    ],
+    [
+     "=COT(A5)",
+     "",
+     ""
+    ],
+    [
+     "45",
+     "Returns the cotangent of the value in cell A5, 45 (0.617).",
+     "0.617"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COTH"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/coth-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COTH(2)",
+     "Returns the hyperbolic cotangent of 2 (1.037).",
+     "1.037"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COUNT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/count-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "12/8/08",
+     "",
+     ""
+    ],
+    [
+     "19",
+     "",
+     ""
+    ],
+    [
+     "22.24",
+     "",
+     ""
+    ],
+    [
+     "TRUE",
+     "",
+     ""
+    ],
+    [
+     "#DIV/0!",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COUNT(A2:A6)",
+     "Counts the number of cells that contain numbers in cells A2 through A7.",
+     "3"
+    ],
+    [
+     "=COUNT(A5:A6)",
+     "Counts the number of cells that contain numbers in cells A5 through A7.",
+     "1"
+    ],
+    [
+     "=COUNT(A2:A6,2)",
+     "Counts the number of cells that contain numbers in cells A2 through A7, and the value 2",
+     "4"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COUNTA"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/counta-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "39790",
+     "",
+     ""
+    ],
+    [
+     "19",
+     "",
+     ""
+    ],
+    [
+     "22.24",
+     "",
+     ""
+    ],
+    [
+     "TRUE",
+     "",
+     ""
+    ],
+    [
+     "#DIV/0!",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COUNTA(A2:A6)",
+     "Counts the number of nonblank cells in cells A2 through A6.",
+     "5"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COUNTBLANK"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/countblank-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Data",
+     ""
+    ],
+    [
+     "6",
+     "",
+     ""
+    ],
+    [
+     "",
+     "27",
+     ""
+    ],
+    [
+     "4",
+     "34",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COUNTBLANK(A2:B4)",
+     "Counts empty cells in the range above.",
+     "2"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COUNTIFS"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/countifs-function",
+  "tables": [
+   [
+    [
+     "Salesperson",
+     "Exceeded Q1 quota",
+     "Exceeded Q2 quota",
+     "Exceeded Q3 quota"
+    ],
+    [
+     "Davidoski",
+     "Yes",
+     "No",
+     "No"
+    ],
+    [
+     "Burke",
+     "Yes",
+     "Yes",
+     "No"
+    ],
+    [
+     "Sundaram",
+     "Yes",
+     "Yes",
+     "Yes"
+    ],
+    [
+     "Levitan",
+     "No",
+     "Yes",
+     "Yes"
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result",
+     ""
+    ],
+    [
+     "=COUNTIFS(B2:D2,\"=Yes\")",
+     "Counts how many times Davidoski exceeded a sales quota for periods Q1, Q2, and Q3 (only in Q1).",
+     "1",
+     ""
+    ],
+    [
+     "=COUNTIFS(B2:B5,\"=Yes\",C2:C5,\"=Yes\")",
+     "Counts how many salespeople exceeded both their Q1 and Q2 quotas (Burke and Sundaram).",
+     "2",
+     ""
+    ],
+    [
+     "=COUNTIFS(B5:D5,\"=Yes\",B3:D3,\"=Yes\")",
+     "Counts how many times Levitan and Burke exceeded the same quota for periods Q1, Q2, and Q3 (only in Q2).",
+     "1",
+     ""
+    ]
+   ],
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "1",
+     "5/1/2011",
+     ""
+    ],
+    [
+     "2",
+     "5/2/2011",
+     ""
+    ],
+    [
+     "3",
+     "5/3/2011",
+     ""
+    ],
+    [
+     "4",
+     "5/4/2011",
+     ""
+    ],
+    [
+     "5",
+     "5/5/2011",
+     ""
+    ],
+    [
+     "6",
+     "5/6/2011",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COUNTIFS(A2:A7,\"<6\",A2:A7,\">1\")",
+     "Counts how many numbers between 1 and 6 (not including 1 and 6) are contained in cells A2 through A7.",
+     "4"
+    ],
+    [
+     "=COUNTIFS(A2:A7, \"<5\",B2:B7,\"<5/3/2011\")",
+     "Counts how many rows have numbers that are less than 5 in cells A2 through A7, and also have dates that are are earlier than 5/3/2011 in cells B2 through B7.",
+     "2"
+    ],
+    [
+     "=COUNTIFS(A2:A7, \"<\" & A6,B2:B7,\"<\" & B4)",
+     "Same description as the previous example, but using cell references instead of constants in the criteria.",
+     "2"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COUPDAYBS"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/coupdaybs-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "25-Jan-11",
+     "Settlement date",
+     ""
+    ],
+    [
+     "15-Nov-11",
+     "Maturity date",
+     ""
+    ],
+    [
+     "2",
+     "Semiannual coupon (see above)",
+     ""
+    ],
+    [
+     "1",
+     "Actual/actual basis (see above)",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COUPDAYBS(A2,A3,A4,A5)",
+     "The number of days from the beginning of the coupon period to the settlement date, for a bond with the above terms",
+     "71"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COUPDAYS"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/coupdays-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "25-Jan-11",
+     "Settlement date",
+     ""
+    ],
+    [
+     "15-Nov-11",
+     "Maturity date",
+     ""
+    ],
+    [
+     "2",
+     "Semiannual coupon (see above)",
+     ""
+    ],
+    [
+     "1",
+     "Actual/actual basis (see above)",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COUPDAYS(A2,A3,A4,A5)",
+     "The number of days in the coupon period that contains the settlement date, for a bond with the above terms.",
+     "181"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COUPDAYSNC"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/coupdaysnc-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "25-Jan-11",
+     "Settlement date",
+     ""
+    ],
+    [
+     "15-Nov-11",
+     "Maturity date",
+     ""
+    ],
+    [
+     "2",
+     "Semiannual coupon (see above)",
+     ""
+    ],
+    [
+     "1",
+     "Actual/actual basis (see above)",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COUPDAYSNC(A2,A3,A4,A5)",
+     "The number of days from the settlement date to the next coupon date, for a bond with the above terms",
+     "110"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COUPNCD"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/coupncd-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "25-Jan-11",
+     "Settlement date",
+     ""
+    ],
+    [
+     "15-Nov-11",
+     "Maturity date",
+     ""
+    ],
+    [
+     "2",
+     "Semiannual coupon (see above)",
+     ""
+    ],
+    [
+     "1",
+     "Actual/actual basis (see above)",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COUPNCD(A2,A3,A4,A5)",
+     "The next coupon date after the settlement date, for a bond with the above terms",
+     "15-May-11"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COUPNUM"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/coupnum-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "25-Jan-07",
+     "Settlement date",
+     ""
+    ],
+    [
+     "15-Nov-08",
+     "Maturity date",
+     ""
+    ],
+    [
+     "2",
+     "Semiannual coupon (see above)",
+     ""
+    ],
+    [
+     "1",
+     "Actual/actual basis (see above)",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COUPNUM(A2,A3,A4,A5)",
+     "The number of coupon payments for a bond with the above terms",
+     "4"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "COVARIANCE.S"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/covariance-s-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COVARIANCE.S({2,4,8},{5,11,12})",
+     "Sample covariance for the data points entered as an array in the function.",
+     "9.666666667"
+    ],
+    [
+     "2",
+     "5",
+     ""
+    ],
+    [
+     "4",
+     "11",
+     ""
+    ],
+    [
+     "8",
+     "12",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=COVARIANCE.S(A3:A5,B3:B5)",
+     "Sample covariance for the identical data points, but entered as cell ranges in the function.",
+     "9.666666667"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CRITBINOM"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/critbinom-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "6",
+     "Number of Bernoulli trials",
+     ""
+    ],
+    [
+     "0.5",
+     "Probability of a success on each trial",
+     ""
+    ],
+    [
+     "0.75",
+     "Criterion value",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CRITBINOM(A2,A3,A4)",
+     "Smallest value for which the cumulative binomial distribution is greater than or equal to a criterion value",
+     "4"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CSC"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/csc-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CSC(15)",
+     "Returns the cosecant of 15 (1.538).",
+     "1.538"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "CSCH"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/csch-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=CSCH(1.5)",
+     "Returns the hyperbolic cosecant of 1.5 (0.4696).",
+     "0.4696"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "F.INV"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/f-inv-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "0.01",
+     "Probability associated with the F cumulative distribution",
+     ""
+    ],
+    [
+     "6",
+     "Numerator degrees of freedom",
+     ""
+    ],
+    [
+     "4",
+     "Denominator degrees of freedom",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=F.INV(A2,A3,A4)",
+     "Inverse of the F probability distribution for the terms above",
+     "0.10930991"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "FINV"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/finv-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "0.01",
+     "Probability associated with the F cumulative distribution",
+     ""
+    ],
+    [
+     "6",
+     "Numerator degrees of freedom",
+     ""
+    ],
+    [
+     "4",
+     "Denominator degrees of freedom",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=FINV(A2,A3,A4)",
+     "Inverse of the F probability distribution for the terms above",
+     "15.206865"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "GESTEP"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/gestep-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=GESTEP(5, 4)",
+     "Checks whether 5 is greater than or equal to the step value, 4.",
+     "1"
+    ],
+    [
+     "=GESTEP(5, 5)",
+     "Checks whether 5 is greater than or equal to the step value, 5.",
+     "1"
+    ],
+    [
+     "=GESTEP(-4, -5)",
+     "Checks whether -4 is greater than or equal to the step value, -5.",
+     "1"
+    ],
+    [
+     "=GESTEP(-1)",
+     "Checks whether -1 is greater than the default step value, 0.",
+     "0"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   ".GetFieldNames()"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/getfieldnames-function",
+  "tables": [
+   [
+    [
+     "Field",
+     "Value"
+    ],
+    [
+     "Name",
+     "Ada"
+    ],
+    [
+     "Team",
+     "Design"
+    ],
+    [
+     "Location",
+     "London"
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=ENTITY(B2,A2:A4,B2:B4)",
+     "Ada"
+    ],
+    [
+     "=ROWS(A6.GetFieldNames())",
+     "3"
+    ],
+    [
+     "=A6.GetFieldNames()",
+     "Location, Name, Team (spills into A8:A10)"
+    ]
+   ],
+   [
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=ENTITY(\"Design team\", \"Lead\",A6, \"Size\",5)",
+     "Design team"
+    ],
+    [
+     "=C7.GetFieldNames()",
+     "Lead, Size (spills into C8:C9)"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   ".GetFields()"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/getfields-function",
+  "tables": [
+   [
+    [
+     "Field",
+     "Value"
+    ],
+    [
+     "Name",
+     "Ada"
+    ],
+    [
+     "Team",
+     "Design"
+    ],
+    [
+     "Location",
+     "London"
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=ENTITY(B2,A2:A4,B2:B4)",
+     "Ada"
+    ]
+   ],
+   [
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=A6.GetFields()",
+     "Location and London, Name and Ada, Team and Design, one pair per row (spills into D2:E4)"
+    ]
+   ],
+   [
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=A6.GetFields(\"Team\",\"Name\")",
+     "Team and Design, Name and Ada, one pair per row (spills into D7:E8)"
+    ]
+   ],
+   [
+    [
+     "Label",
+     "Value"
+    ],
+    [
+     "Training hours",
+     "12.5"
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=B2.SetFields(\"Source\",\"HR system\", \"Year\",2026)",
+     "12.5"
+    ]
+   ],
+   [
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=A4.GetFields()",
+     "Source and HR system, Year and 2026, one pair per row (spills into D2:E3)"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   ".GetFieldValues()"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/getfieldvalues-function",
+  "tables": [
+   [
+    [
+     "Field",
+     "Value"
+    ],
+    [
+     "Name",
+     "Ada"
+    ],
+    [
+     "Team",
+     "Design"
+    ],
+    [
+     "Location",
+     "London"
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=ENTITY(B2,A2:A4,B2:B4)",
+     "Ada"
+    ],
+    [
+     "=A6.GetFieldValues(A3)",
+     "Design"
+    ],
+    [
+     "=A6.GetFieldValues()",
+     "London, Ada, Design (spills into A8:A10)"
+    ]
+   ],
+   [
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=ENTITY(\"Scores\", \"Q1\",10, \"Q2\",20, \"Note\",\"ok\")",
+     "Scores"
+    ],
+    [
+     "=SUM(A2.GetFieldValues())",
+     "30"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "GETPIVOTDATA"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/getpivotdata-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Result",
+     "Description"
+    ],
+    [
+     "=GETPIVOTDATA(\"Sales\", $A$3)",
+     "$5,534",
+     "Returns the grand total of the Sales field."
+    ],
+    [
+     "=GETPIVOTDATA(\"Sum of Sales\", $A$3)",
+     "$5,534",
+     "Also returns the grand total of the Sales field. The field name can be entered exactly as it looks on the sheet, or as its root (without \"Sum of\", \"Count of\", and so on)."
+    ],
+    [
+     "=GETPIVOTDATA(\"Sales\", $A$3, \"Month\", \"Mar\")",
+     "$2,876",
+     "Returns the total sales for March."
+    ],
+    [
+     "=GETPIVOTDATA(\"Sales\", $A$3, \"Month\", \"Mar\", \"Product\", \"Produce\", \"Sales Person\", \"Buchanan\")",
+     "$309",
+     "Returns the total produce sales in March for Buchanan."
+    ],
+    [
+     "=GETPIVOTDATA(\"Sales\", $A$3, \"Region\", \"South\")",
+     "#REF!",
+     "Returns a #REF! error because the South region data isn't visible due to the filter."
+    ],
+    [
+     "=GETPIVOTDATA(\"Sales\", $A$3, \"Product\", \"Beverages\", \"Sales Person\", \"Davolio\")",
+     "#REF!",
+     "Returns a #REF! error because there is no total beverage sales data for Davolio."
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "HARMEAN"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/harmean-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "",
+     ""
+    ],
+    [
+     "5",
+     "",
+     ""
+    ],
+    [
+     "8",
+     "",
+     ""
+    ],
+    [
+     "7",
+     "",
+     ""
+    ],
+    [
+     "11",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "",
+     ""
+    ],
+    [
+     "3",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=HARMEAN(A2:A8)",
+     "Harmonic mean of the data set in A2:A8.",
+     "5.028376"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   ".HasField()"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/hasfield-function",
+  "tables": [
+   [
+    [
+     "Field",
+     "Value"
+    ],
+    [
+     "Name",
+     "Ada"
+    ],
+    [
+     "Team",
+     "Design"
+    ],
+    [
+     "Location",
+     "London"
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=ENTITY(B2,A2:A4,B2:B4)",
+     "Ada"
+    ],
+    [
+     "=A6.HasField(\"Location\")",
+     "TRUE"
+    ],
+    [
+     "=A6.HasField(\"Discount\")",
+     "FALSE"
+    ],
+    [
+     "=IF(A6.HasField(\"Discount\"),A6.Discount,0)",
+     "0"
+    ]
+   ],
+   [
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=A6.HasField({\"Team\",\"Discount\"})",
+     "TRUE, FALSE (spills into D2:E2)"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMCOT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imcot-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMCOT(\"4+3i\")",
+     "Returns the cotangent of a complex number, 4+3i.",
+     "0.00490118239430447-0.999266927805902i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMCSC"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imcsc-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMCSC(\"4+3i\")",
+     "Returns the cosecant of a complex number, 4+3i.",
+     "-0.0754898329158637+0.0648774713706355i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMCSCH"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imcsch-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMCSCH(\"4+3i\")",
+     "Returns the hyperbolic cosecant of a complex number, 4+3i.",
+     "-0.036275889628626-0.0051744731840194i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMDIV"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imdiv-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMDIV(\"-238+240i\",\"10+24i\")",
+     "Quotient of the two complex numbers in the formula.",
+     "5+12i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMEXP"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imexp-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMEXP(\"1+i\")",
+     "Exponential of the complex number 1+i",
+     "1.46869393991589+2.28735528717884i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMLN"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imln-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMLN(\"3+4i\")",
+     "Natural logarithm of 3+4i",
+     "1.6094379124341+0.927295218001612i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMLOG10"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imlog10-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMLOG10(\"3+4i\")",
+     "Logarithm (base 10) of 3+4i",
+     "0.698970004336019+0.402719196273373i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMLOG2"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imlog2-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMLOG2(\"3+4i\")",
+     "Base-2 logarithm of 3+4i",
+     "2.32192809488736+1.33780421245098i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMPOWER"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/impower-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMPOWER(\"2+3i\", 3)",
+     "2+3i raised to the power of 3 (-46 + 9i)",
+     "-46+9.00000000000001i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMPRODUCT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/improduct-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMPRODUCT(\"3+4i\",\"5-3i\")",
+     "Product of two complex numbers",
+     "27+11i"
+    ],
+    [
+     "=IMPRODUCT(\"1+2i\",30)",
+     "Product of a complex number and 30",
+     "30+60i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMREAL"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imreal-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMREAL(\"6-9i\")",
+     "Real coefficient of 6-9i",
+     "6"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMSEC"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imsec-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMSEC(\"4+3i\")",
+     "Returns the secant of a complex number, 4+3i.",
+     "-0.0652940278579471-0.0752249603027732i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMSECH"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imsech-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMSECH(\"4+3i\")",
+     "Returns the hyperbolic secant of a complex number, 4+3i.",
+     "-0.0362534969158689-0.00516434460775318i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMSIN"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imsin-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMSIN(\"4+3i\")",
+     "Returns the sine of a complex number, 4+3i.",
+     "-7.61923172032141-6.548120040911i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMSINH"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imsinh-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMSINH(\"4+3i\")",
+     "Returns the hyperbolic sine of a complex number: 4+3i.",
+     "-27.0168132580039+3.85373803791938i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMSQRT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imsqrt-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMSQRT(\"1+i\")",
+     "Square root of 1+i",
+     "1.09868411346781+0.455089860562227i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMSUB"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imsub-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMSUB(\"13+4i\",\"5+3i\")",
+     "Difference between the two complex numbers in the formula.",
+     "8+i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMSUM"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imsum-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMSUM(\"3+6i\",\"5-2i\")",
+     "Sum of two complex numbers",
+     "8+4i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IMTAN"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/imtan-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IMTAN(\"4+3i\")",
+     "Returns the tangent of a complex number, 4+3i.",
+     "0.00490825806749606+1.00070953606723i"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "INDEX"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/index-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Data",
+     ""
+    ],
+    [
+     "Apples",
+     "Lemons",
+     ""
+    ],
+    [
+     "Bananas",
+     "Pears",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=INDEX(A2:B3,2,2)",
+     "Value at the intersection of the second row and second column in the range A2:B3.",
+     "Pears"
+    ],
+    [
+     "=INDEX(A2:B3,2,1)",
+     "Value at the intersection of the second row and first column in the range A2:B3.",
+     "Bananas"
+    ]
+   ],
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=INDEX({1,2 ⁠;⁠ 3,4},0,2)",
+     "Value found in the first row, second column in the array. The array contains 1 and 2 in the first row and 3 and 4 in the second row.",
+     "2"
+    ],
+    [
+     "",
+     "Value found in the second row, second column in the array (same array as above).",
+     "4"
+    ]
+   ],
+   [
+    [
+     "Fruit",
+     "Price",
+     "Count"
+    ],
+    [
+     "Apples",
+     "$0.69",
+     "40"
+    ],
+    [
+     "Bananas",
+     "$0.34",
+     "38"
+    ],
+    [
+     "Lemons",
+     "$0.55",
+     "15"
+    ],
+    [
+     "Oranges",
+     "$0.25",
+     "25"
+    ],
+    [
+     "Pears",
+     "$0.59",
+     "40"
+    ],
+    [
+     "Almonds",
+     "$2.80",
+     "10"
+    ],
+    [
+     "Cashews",
+     "$3.55",
+     "16"
+    ],
+    [
+     "Peanuts",
+     "$1.25",
+     "20"
+    ],
+    [
+     "Walnuts",
+     "$1.75",
+     "12"
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=INDEX(A2:C6, 2, 3)",
+     "The intersection of the second row and third column in the range A2:C6, which is the contents of cell C3.",
+     "38"
+    ],
+    [
+     "=INDEX((A1:C6, A8:C11), 2, 2, 2)",
+     "The intersection of the second row and second column in the second area of A8:C11, which is the contents of cell B9.",
+     "1.25"
+    ],
+    [
+     "=SUM(INDEX(A1:C11, 0, 3, 1))",
+     "The sum of the third column in the first area of the range A1:C11, which is the sum of C1:C11.",
+     "216"
+    ],
+    [
+     "=SUM(B2:INDEX(A2:C6, 5, 2))",
+     "The sum of the range starting at B2, and ending at the intersection of the fifth row and the second column of the range A2:A6, which is the sum of B2:B6.",
+     "2.42"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "INDIRECT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/indirect-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "B2",
+     "1.333",
+     ""
+    ],
+    [
+     "B3",
+     "45",
+     ""
+    ],
+    [
+     "George",
+     "10",
+     ""
+    ],
+    [
+     "5",
+     "62",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=INDIRECT(A2)",
+     "Value of the reference in cell A2. The reference is to cell B2, which contains the value 1.333.",
+     "1.333"
+    ],
+    [
+     "=INDIRECT(A3)",
+     "Value of the reference in cell A3. The reference is to cell B3, which contains the value 45.",
+     "45"
+    ],
+    [
+     "=INDIRECT(A4)",
+     "Because cell B4 has the defined name \"George,\" the reference to that defined name is to cell B4, which contains the value 10.",
+     "10"
+    ],
+    [
+     "=INDIRECT(\"B\"&A5)",
+     "Combines \"B\" with the value in A5, which is 5. This, in turn, refers to cell B5, which contains the value 62.",
+     "62"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "INFO"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/info-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=INFO(\"numfile\")",
+     "Number of worksheets in open workbooks",
+     "a number indicating how many sheets are in the currently open workbooks"
+    ],
+    [
+     "=INFO(\"recalc\")",
+     "Recalculation mode for the workbook.",
+     "\"Automatic\" or \"Manual\" depending on the current state of your calculation options."
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "INT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/int-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "19.5",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=INT(8.9)",
+     "Rounds 8.9 down.",
+     "8"
+    ],
+    [
+     "=INT(-8.9)",
+     "Rounds -8.9 down. Rounding a negative number down rounds it away from 0.",
+     "-9"
+    ],
+    [
+     "=A2-INT(A2)",
+     "Returns the decimal part of a positive real number in cell A2.",
+     "0.5"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "INTERCEPT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/intercept-function",
+  "tables": [
+   [
+    [
+     "Known y",
+     "Known x",
+     ""
+    ],
+    [
+     "2",
+     "6",
+     ""
+    ],
+    [
+     "3",
+     "5",
+     ""
+    ],
+    [
+     "9",
+     "11",
+     ""
+    ],
+    [
+     "1",
+     "7",
+     ""
+    ],
+    [
+     "8",
+     "5",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=INTERCEPT(A2:A6, B2:B6)",
+     "Point at which a line will intersect the y-axis by using the x-values and y-values above",
+     "0.0483871"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "INTRATE"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/intrate-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "2/15/2008",
+     "Settlement date",
+     ""
+    ],
+    [
+     "5/15/2008",
+     "Maturity date",
+     ""
+    ],
+    [
+     "$1,000,000",
+     "Investment",
+     ""
+    ],
+    [
+     "$1,014,420",
+     "Redemption value",
+     ""
+    ],
+    [
+     "2",
+     "Actual/360 basis",
+     ""
+    ],
+    [
+     "Formula",
+     "Description (Result)",
+     "Result"
+    ],
+    [
+     "=INTRATE(A2,A3,A4,A5,A6)",
+     "Discount rate, for the terms of the bond (0.05768 or 5.77%)",
+     "5.77%"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IPMT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/ipmt-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "10.00%",
+     "Annual interest",
+     ""
+    ],
+    [
+     "1",
+     "Period for which you want to find the interest paid.",
+     ""
+    ],
+    [
+     "3",
+     "Years of loan",
+     ""
+    ],
+    [
+     "$8,000",
+     "Present value of loan",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Live Result"
+    ],
+    [
+     "=IPMT(A2/12, A3, A4*12, A5)",
+     "Interest due in the first month for a loan with the terms in A2:A5.",
+     "($66.67)"
+    ],
+    [
+     "=IPMT(A2, 3, A4, A5)",
+     "Interest due in the last year for a loan with the same terms, where payments are made yearly.",
+     "($292.45)"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "IRR"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/irr-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "-$70,000",
+     "Initial cost of a business",
+     ""
+    ],
+    [
+     "$12,000",
+     "Net income for the first year",
+     ""
+    ],
+    [
+     "$15,000",
+     "Net income for the second year",
+     ""
+    ],
+    [
+     "$18,000",
+     "Net income for the third year",
+     ""
+    ],
+    [
+     "$21,000",
+     "Net income for the fourth year",
+     ""
+    ],
+    [
+     "$26,000",
+     "Net income for the fifth year",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=IRR(A2:A6)",
+     "Investment's internal rate of return after four years",
+     "-2.1%"
+    ],
+    [
+     "=IRR(A2:A7)",
+     "Internal rate of return after five years",
+     "8.7%"
+    ],
+    [
+     "=IRR(A2:A4,-10%)",
+     "To calculate the internal rate of return after two years, you need to include a guess (in this example, -10%).",
+     "-44.4%"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ISEVEN"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/iseven-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ISEVEN(-1)",
+     "Tests whether -1 is even",
+     "FALSE"
+    ],
+    [
+     "=ISEVEN(2.5)",
+     "Checks whether 2.5 is even. The decimal portion, .5, is truncated, so 2 is tested.",
+     "TRUE"
+    ],
+    [
+     "=ISEVEN(5)",
+     "Tests whether 5 is even.",
+     "FALSE"
+    ],
+    [
+     "=ISEVEN(0)",
+     "Zero (0) is considered even.",
+     "TRUE"
+    ],
+    [
+     "12/23/2011",
+     "Tests the date in A6. The decimal representation of 12/23/2011 is 40900.",
+     "TRUE"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ISFORMULA"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/isformula-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=TODAY()",
+     "Returns TRUE because =TODAY() is a formula.",
+     "TRUE"
+    ],
+    [
+     "7",
+     "Returns FALSE because 7 is a number, not a formula.",
+     "FALSE"
+    ],
+    [
+     "Hello, world!",
+     "Returns FALSE because \"Hello, world!\" is text, not a formula.",
+     "FALSE"
+    ],
+    [
+     "=3/0",
+     "Returns TRUE because, although dividing by 0 results in an error, the cell does contain a formula.",
+     "TRUE"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ISO.CEILING"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/iso-ceiling-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ISO.CEILING(4.3)",
+     "Rounds 4.3 up to nearest multiple of 1",
+     "5"
+    ],
+    [
+     "=ISO.CEILING(-4.3)",
+     "Rounds -4.3 up to nearest multiple of 1",
+     "-4"
+    ],
+    [
+     "=ISO.CEILING(4.3, 2)",
+     "Rounds 4.3 up to the nearest multiple of 2",
+     "6"
+    ],
+    [
+     "=ISO.CEILING(4.3,-2)",
+     "rounds 4.3 up to the nearest multiple of -2",
+     "6"
+    ],
+    [
+     "=ISO.CEILING(-4.3,2)",
+     "Rounds -4.3 up to the nearest multiple of 2",
+     "-4"
+    ],
+    [
+     "=ISO.CEILING(-4.3,-2)",
+     "Rounds -4.3 up to the nearest multiple of -2",
+     "-4"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ISOWEEKNUM"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/isoweeknum-function",
+  "tables": [
+   [
+    [
+     "Date",
+     "",
+     ""
+    ],
+    [
+     "3/9/2012",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ISOWEEKNUM(A2)",
+     "Number of the week in the year that 3/9/2012 occurs, based on weeks beginning on the default, Monday (10).",
+     "10"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "KURT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/kurt-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "3",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "",
+     ""
+    ],
+    [
+     "5",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "",
+     ""
+    ],
+    [
+     "3",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "",
+     ""
+    ],
+    [
+     "5",
+     "",
+     ""
+    ],
+    [
+     "6",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "",
+     ""
+    ],
+    [
+     "7",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=KURT(A2:A11)",
+     "Kurtosis of the data set above",
+     "-0.151799637"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "LAMBDA"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/lambda-function",
+  "tables": [
+   [
+    [
+     "Data",
+     ""
+    ],
+    [
+     "104",
+     ""
+    ],
+    [
+     "86",
+     ""
+    ],
+    [
+     "68",
+     ""
+    ],
+    [
+     "50",
+     ""
+    ],
+    [
+     "32",
+     ""
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=TOCELSIUS(A2)",
+     "40"
+    ],
+    [
+     "=TOCELSIUS(A3)",
+     "30"
+    ],
+    [
+     "=TOCELSIUS(A4)",
+     "20"
+    ],
+    [
+     "=TOCELSIUS(A5)",
+     "10"
+    ],
+    [
+     "=TOCELSIUS(A6)",
+     "0"
+    ]
+   ],
+   [
+    [
+     "Data",
+     ""
+    ],
+    [
+     "3",
+     "4"
+    ],
+    [
+     "5",
+     "12"
+    ],
+    [
+     "7",
+     "24"
+    ],
+    [
+     "9",
+     "40"
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=HYPOTENUSE(A2,B2)",
+     "5"
+    ],
+    [
+     "=HYPOTENUSE(A3,B3)",
+     "13"
+    ],
+    [
+     "=HYPOTENUSE(A4,B4)",
+     "25"
+    ],
+    [
+     "=HYPOTENUSE(A5,B5)",
+     "41"
+    ]
+   ],
+   [
+    [
+     "Data",
+     ""
+    ],
+    [
+     "Something wicked this way comes.",
+     ""
+    ],
+    [
+     "I came, I saw, I conquered.",
+     ""
+    ],
+    [
+     "A quick brown fox jumped over the lazy dog.",
+     ""
+    ],
+    [
+     "Use the Force, Luke!",
+     ""
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=COUNTWORDS(A2)",
+     "5"
+    ],
+    [
+     "=COUNTWORDS(A3)",
+     "6"
+    ],
+    [
+     "=COUNTWORDS(A4)",
+     "9"
+    ],
+    [
+     "=COUNTWORDS(A5)",
+     "4"
+    ]
+   ],
+   [
+    [
+     "Data",
+     ""
+    ],
+    [
+     "2020",
+     ""
+    ],
+    [
+     "2021",
+     ""
+    ],
+    [
+     "2022",
+     ""
+    ],
+    [
+     "2023",
+     ""
+    ],
+    [
+     "2024",
+     ""
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=THANKSGIVINGDATE(A2)",
+     "11/26/2020"
+    ],
+    [
+     "=THANKSGIVINGDATE(A3)",
+     "11/25/2021"
+    ],
+    [
+     "=THANKSGIVINGDATE(A4)",
+     "11/24/2022"
+    ],
+    [
+     "=THANKSGIVINGDATE(A5)",
+     "11/23/2023"
+    ],
+    [
+     "=THANKSGIVINGDATE(A6)",
+     "11/28/2024"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "LARGE"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/large-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Data",
+     ""
+    ],
+    [
+     "3",
+     "4",
+     ""
+    ],
+    [
+     "5",
+     "2",
+     ""
+    ],
+    [
+     "3",
+     "4",
+     ""
+    ],
+    [
+     "5",
+     "6",
+     ""
+    ],
+    [
+     "4",
+     "7",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=LARGE(A2:B6,3)",
+     "3rd largest number in the numbers above",
+     "5"
+    ],
+    [
+     "=LARGE(A2:B6,7)",
+     "7th largest number in the numbers above",
+     "4"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "LCM"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/lcm-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=LCM(5, 2)",
+     "Least common multiple of 5 and 2",
+     "10"
+    ],
+    [
+     "=LCM(24, 36)",
+     "Least common multiple of 24 and 36",
+     "72"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "LEFT",
+   "LEFTB"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/left-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "Sale Price",
+     "",
+     ""
+    ],
+    [
+     "Sweden",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=LEFT(A2,4)",
+     "First four characters in the first string",
+     "Sale"
+    ],
+    [
+     "=LEFT(A3)",
+     "First character in the second string",
+     "S"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "LINEST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/linest-function",
+  "tables": [
+   [
+    [
+     "Month",
+     "Sales"
+    ],
+    [
+     "1",
+     "$3,100"
+    ],
+    [
+     "2",
+     "$4,500"
+    ],
+    [
+     "3",
+     "$4,400"
+    ],
+    [
+     "4",
+     "$5,400"
+    ],
+    [
+     "5",
+     "$7,500"
+    ],
+    [
+     "6",
+     "$8,100"
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=SUM(LINEST(B1:B6, A1:A6)*{9,1})",
+     "$11,000"
+    ],
+    [
+     "",
+     "Calculates the estimate of the sales in the ninth month, based on sales in months 1 through 6."
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "LN"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/ln-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=LN(86)",
+     "Natural logarithm of 86",
+     "4.4543473"
+    ],
+    [
+     "=LN(2.7182818)",
+     "Natural logarithm of the value of the constant e",
+     "1"
+    ],
+    [
+     "=LN(EXP(3))",
+     "Natural logarithm of e raised to the power of 3",
+     "3"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "LOG"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/log-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=LOG(10)",
+     "Logarithm of 10. Because the second argument (base) is omitted, it's assumed to be 10. The result, 1, is the power to which the base must be raised to equal 10.",
+     "1"
+    ],
+    [
+     "=LOG(8, 2)",
+     "Logarithm of 8 with base 2. The result, 3, is the power to which the base must be raised to equal 8.",
+     "3"
+    ],
+    [
+     "=LOG(86, 2.7182818)",
+     "Logarithm of 86 with base e (approximately 2.718). The result, 4.454, is the power to which the base must be raised to equal 86.",
+     "4.4543473"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "LOG10"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/log10-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=LOG10(86)",
+     "Base 10 logarithm of 86. The result, 1.9345, is the power to raise the base, 10, to equal 86.",
+     "1.9345"
+    ],
+    [
+     "=LOG10(10)",
+     "Base 10 logarithm of 10. This is the power 10 is raised to to equal 10.",
+     "1"
+    ],
+    [
+     "=LOG10(100000)",
+     "Base 10 logarithm of 1E+5. This is the power 10 is raised to to equal 100000 (1E+5).",
+     "5"
+    ],
+    [
+     "=LOG10(10^5)",
+     "Base 10 logarithm of 10^5. Same as above; 1E+5 = 100000.",
+     "5"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "LOGINV"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/loginv-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "0.039084",
+     "Probability associated with the lognormal distribution",
+     ""
+    ],
+    [
+     "3.5",
+     "Mean of ln(x)",
+     ""
+    ],
+    [
+     "1.2",
+     "Standard deviation of ln(x)",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=LOGINV(A2, A3, A4)",
+     "Inverse of the lognormal cumulative distribution function, using the arguments in A2, A3, and A4.",
+     "4.0000252"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "LOGNORM.DIST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/lognorm-dist-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "4",
+     "Value at which to evaluate the function (x)",
+     ""
+    ],
+    [
+     "3.5",
+     "Mean of ln(x)",
+     ""
+    ],
+    [
+     "1.2",
+     "Standard deviation of ln(x)",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=LOGNORM.DIST(A2,A3,A4,TRUE)",
+     "Cumulative lognormal distribution at 4, using the arguments in A2:A4.",
+     "0.0390836"
+    ],
+    [
+     "=LOGNORM.DIST(A2,A3,A4,FALSE)",
+     "Probability lognormal distribution at 4, using the same arguments.",
+     "0.0176176"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "LOGNORM.INV"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/lognorm-inv-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "0.039084",
+     "Probability associated with the lognormal distribution",
+     ""
+    ],
+    [
+     "3.5",
+     "Mean of ln(x)",
+     ""
+    ],
+    [
+     "1.2",
+     "Standard deviation of ln(x)",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=LOGNORM.INV(A2, A3, A4)",
+     "Inverse of the lognormal cumulative distribution function for the terms above",
+     "4.0000252"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "LOGNORMDIST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/lognormdist-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "4",
+     "Value at which to evaluate the function (x)",
+     ""
+    ],
+    [
+     "3.5",
+     "Mean of ln(x)",
+     ""
+    ],
+    [
+     "1.2",
+     "Standard deviation of ln(x)",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=LOGNORMDIST(A2,A3,A4)",
+     "Cumulative lognormal distribution at 4 with the terms above",
+     "0.0390836"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "LOWER"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/lower-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "E. E. Cummings",
+     "",
+     ""
+    ],
+    [
+     "Apt. 2B",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=LOWER(A2)",
+     "Lower case of first string (e. e. cummings)",
+     "e. e. cummings"
+    ],
+    [
+     "=LOWER(A3)",
+     "Lower case of last string (apt. 2b)",
+     "apt. 2b"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MATCH"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/match-function",
+  "tables": [
+   [
+    [
+     "Product",
+     "Count",
+     ""
+    ],
+    [
+     "Bananas",
+     "25",
+     ""
+    ],
+    [
+     "Oranges",
+     "38",
+     ""
+    ],
+    [
+     "Apples",
+     "40",
+     ""
+    ],
+    [
+     "Pears",
+     "41",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MATCH(39,B2:B5,1)",
+     "Because there is not an exact match, the position of the next lowest value (38) in the range B2:B5 is returned.",
+     "2"
+    ],
+    [
+     "=MATCH(41,B2:B5,0)",
+     "The position of the value 41 in the range B2:B5.",
+     "4"
+    ],
+    [
+     "=MATCH(40,B2:B5,-1)",
+     "Returns an error because the values in the range B2:B5 are not in descending order.",
+     "#N/A"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MAX"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/max-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "10",
+     "",
+     ""
+    ],
+    [
+     "7",
+     "",
+     ""
+    ],
+    [
+     "9",
+     "",
+     ""
+    ],
+    [
+     "27",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MAX(A2:A6)",
+     "Largest value in the range A2:A6.",
+     "27"
+    ],
+    [
+     "=MAX(A2:A6, 30)",
+     "Largest value in the range A2:A6 and the value 30.",
+     "30"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MAXA"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/maxa-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "0",
+     "",
+     ""
+    ],
+    [
+     "0.2",
+     "",
+     ""
+    ],
+    [
+     "0.5",
+     "",
+     ""
+    ],
+    [
+     "0.4",
+     "",
+     ""
+    ],
+    [
+     "TRUE",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MAXA(A2:A6)",
+     "The largest number in the range A2:A6. Because a TRUE value evaluates to 1, it is the largest.",
+     "1"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MAXIFS"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/maxifs-function",
+  "tables": [
+   [
+    [
+     "Grade",
+     "Weight"
+    ],
+    [
+     "89",
+     "1"
+    ],
+    [
+     "93",
+     "2"
+    ],
+    [
+     "96",
+     "2"
+    ],
+    [
+     "85",
+     "3"
+    ],
+    [
+     "91",
+     "1"
+    ],
+    [
+     "88",
+     "1"
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=MAXIFS(A2:A7,B2:B7,1)",
+     "91 In criteria_range1 the cells B2, B6, and B7 match the criteria of 1. Of the corresponding cells in max_range, A6 has the maximum value. The result is therefore 91."
+    ]
+   ],
+   [
+    [
+     "Weight",
+     "Grade"
+    ],
+    [
+     "10",
+     "b"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "100",
+     "a"
+    ],
+    [
+     "1",
+     "b"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=MAXIFS(A2:A5,B3:B6,\"a\")",
+     "10 Note: The criteria_range and max_range aren't aligned, but they are the same shape and size.In criteria_range1, the 1st, 2nd, and 4th cells match the criteria of \"a.\" Of the corresponding cells in max_range, A2 has the maximum value. The result is therefore 10."
+    ]
+   ],
+   [
+    [
+     "Weight",
+     "Grade",
+     "Class",
+     "Level"
+    ],
+    [
+     "10",
+     "b",
+     "Business",
+     "100"
+    ],
+    [
+     "1",
+     "a",
+     "Technical",
+     "100"
+    ],
+    [
+     "100",
+     "a",
+     "Business",
+     "200"
+    ],
+    [
+     "1",
+     "b",
+     "Technical",
+     "300"
+    ],
+    [
+     "1",
+     "a",
+     "Technical",
+     "100"
+    ],
+    [
+     "50",
+     "b",
+     "Business",
+     "400"
+    ],
+    [
+     "Formula",
+     "Result",
+     "",
+     ""
+    ],
+    [
+     "=MAXIFS(A2:A7,B2:B7,\"b\",D2:D7,\">100\")",
+     "50 In criteria_range1, B2, B5, and B7 match the criteria of \"b.\" Of the corresponding cells in criteria_range2, D5 and D7 match the criteria of >100. Finally, of the corresponding cells in max_range, A7 has the maximum value. The result is therefore 50.",
+     "",
+     ""
+    ]
+   ],
+   [
+    [
+     "Weight",
+     "Grade",
+     "Class",
+     "Level"
+    ],
+    [
+     "10",
+     "b",
+     "Business",
+     "8"
+    ],
+    [
+     "1",
+     "a",
+     "Technical",
+     "8"
+    ],
+    [
+     "100",
+     "a",
+     "Business",
+     "8"
+    ],
+    [
+     "11",
+     "b",
+     "Technical",
+     "0"
+    ],
+    [
+     "1",
+     "a",
+     "Technical",
+     "8"
+    ],
+    [
+     "12",
+     "b",
+     "Business",
+     "0"
+    ],
+    [
+     "Formula",
+     "Result",
+     "",
+     ""
+    ],
+    [
+     "=MAXIFS(A2:A7,B2:B7,\"b\",D2:D7,A8)",
+     "12 The criteria2 argument is A8. However, because A8 is empty, it is treated as 0 (zero). The cells in criteria_range2 that match 0 are D5 and D7. Finally, of the corresponding cells in max_range, A7 has the maximum value. The result is therefore 12.",
+     "",
+     ""
+    ]
+   ],
+   [
+    [
+     "Weight",
+     "Grade"
+    ],
+    [
+     "10",
+     "b"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "100",
+     "a"
+    ],
+    [
+     "1",
+     "b"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=MAXIFS(A2:A5,B2:c6,\"a\")",
+     "#VALUE! Because the size and shape of the max_range and criteria_range aren't the same, MAXIFS returns the #VALUE! error."
+    ]
+   ],
+   [
+    [
+     "Weight",
+     "Grade",
+     "Class",
+     "Level"
+    ],
+    [
+     "10",
+     "b",
+     "Business",
+     "100"
+    ],
+    [
+     "1",
+     "a",
+     "Technical",
+     "100"
+    ],
+    [
+     "100",
+     "a",
+     "Business",
+     "200"
+    ],
+    [
+     "1",
+     "b",
+     "Technical",
+     "300"
+    ],
+    [
+     "1",
+     "a",
+     "Technical",
+     "100"
+    ],
+    [
+     "1",
+     "a",
+     "Business",
+     "400"
+    ],
+    [
+     "Formula",
+     "Result",
+     "",
+     ""
+    ],
+    [
+     "=MAXIFS(A2:A6,B2:B6,\"a\",D2:D6,\">200\")",
+     "0 No cells match the criteria.",
+     "",
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MDETERM"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/mdeterm-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Data",
+     "Data",
+     "Data"
+    ],
+    [
+     "1",
+     "3",
+     "8",
+     "5"
+    ],
+    [
+     "1",
+     "3",
+     "6",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "1",
+     "0"
+    ],
+    [
+     "7",
+     "3",
+     "10",
+     "2"
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result",
+     ""
+    ],
+    [
+     "=MDETERM(A2:D5)",
+     "Determinant of the matrix above",
+     "88",
+     ""
+    ],
+    [
+     "=MDETERM({3,6,1;1,1,0;3,10,2})",
+     "Determinant of the matrix as an array constant",
+     "1",
+     ""
+    ],
+    [
+     "=MDETERM({3,6;1,1})",
+     "Determinant of the matrix in the array constant",
+     "-3",
+     ""
+    ],
+    [
+     "=MDETERM({1,3,8,5;1,3,6,1})",
+     "Returns an error because the array does not have an equal number of rows and columns.",
+     "#VALUE!",
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MDURATION"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/mduration-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "1/1/2008",
+     "Settlement date",
+     ""
+    ],
+    [
+     "1/1/2016",
+     "Maturity date",
+     ""
+    ],
+    [
+     "8%",
+     "Percent coupon",
+     ""
+    ],
+    [
+     "9%",
+     "Percent yield",
+     ""
+    ],
+    [
+     "2",
+     "Frequency is semiannual (see above)",
+     ""
+    ],
+    [
+     "1",
+     "Actual/actual basis (see above)",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MDURATION(A2,A3,A4,A5,A6,A7)",
+     "The modified duration, for the bond with the terms specified in A2:A5.",
+     "5.736"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MEDIAN"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/median-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "1",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "",
+     ""
+    ],
+    [
+     "3",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "",
+     ""
+    ],
+    [
+     "5",
+     "",
+     ""
+    ],
+    [
+     "6",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MEDIAN(A2:A6)",
+     "Median of the 5 numbers in the range A2:A6. Because there are 5 values, the third is the median.",
+     "3"
+    ],
+    [
+     "=MEDIAN(A2:A7)",
+     "Median of the 6 numbers in the range A2:A7. Because there are six numbers, the median is the midway point between the third and fourth numbers.",
+     "3.5"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MID",
+   "MIDB"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/mid-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "Fluid Flow",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MID(A2,1,5)",
+     "Returns 5 characters from the string in A2, starting at the 1st character.",
+     "Fluid"
+    ],
+    [
+     "=MID(A2,7,20)",
+     "Returns 20 characters from the string in A2, starting at the 7th character. Because the number of characters to return (20) is greater than the length of the string (10), all characters, beginning with the 7th, are returned. No empty characters (spaces) are added to the end.",
+     "Flow"
+    ],
+    [
+     "=MID(A2,20,5)",
+     "Because the starting point is greater than the length (10) of the string, empty text is returned.",
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MIN"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/min-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "10",
+     "",
+     ""
+    ],
+    [
+     "7",
+     "",
+     ""
+    ],
+    [
+     "9",
+     "",
+     ""
+    ],
+    [
+     "27",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MIN(A2:A6)",
+     "Smallest of the numbers in the range A2:A6.",
+     "2"
+    ],
+    [
+     "=MIN(A2:A6,0)",
+     "Smallest of the numbers in the range A2:A6 and 0.",
+     "0"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MINA"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/mina-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "FALSE",
+     "",
+     ""
+    ],
+    [
+     "0.2",
+     "",
+     ""
+    ],
+    [
+     "0.5",
+     "",
+     ""
+    ],
+    [
+     "0.4",
+     "",
+     ""
+    ],
+    [
+     "0.8",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MINA(A2:A6)",
+     "Smallest of the numbers in the range A2:A6. Because a value of FALSE evaluates to 0, it is the smallest.",
+     "0"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MINIFS"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/minifs-function",
+  "tables": [
+   [
+    [
+     "Grade",
+     "Weight"
+    ],
+    [
+     "89",
+     "1"
+    ],
+    [
+     "93",
+     "2"
+    ],
+    [
+     "96",
+     "2"
+    ],
+    [
+     "85",
+     "3"
+    ],
+    [
+     "91",
+     "1"
+    ],
+    [
+     "88",
+     "1"
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=MINIFS(A2:A7,B2:B7,1)",
+     "88 In criteria_range1 the cell B2, B6, and B7 match the criteria of 1. Of the corresponding cells in min_range, A7 has the minimum value. The result is therefore 88."
+    ]
+   ],
+   [
+    [
+     "Weight",
+     "Grade"
+    ],
+    [
+     "10",
+     "b"
+    ],
+    [
+     "11",
+     "a"
+    ],
+    [
+     "100",
+     "a"
+    ],
+    [
+     "111",
+     "b"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=MINIFS(A2:A5,B3:B6,\"a\")",
+     "10 Note: The criteria_range and min_range aren't aligned, but they are the same shape and size.In criteria_range1, the 1st, 2nd, and 4th cells match the criteria of \"a.\" Of the corresponding cells in min_range, A2 has the minimum value. The result is therefore 10."
+    ]
+   ],
+   [
+    [
+     "Weight",
+     "Grade",
+     "Class",
+     "Level"
+    ],
+    [
+     "10",
+     "b",
+     "Business",
+     "100"
+    ],
+    [
+     "11",
+     "a",
+     "Technical",
+     "100"
+    ],
+    [
+     "12",
+     "a",
+     "Business",
+     "200"
+    ],
+    [
+     "13",
+     "b",
+     "Technical",
+     "300"
+    ],
+    [
+     "14",
+     "b",
+     "Technical",
+     "300"
+    ],
+    [
+     "15",
+     "b",
+     "Business",
+     "400"
+    ],
+    [
+     "Formula",
+     "Result",
+     "",
+     ""
+    ],
+    [
+     "=MINIFS(A2:A7,B2:B7,\"b\",D2:D7,\">100\")",
+     "13 In criteria_range1, B2, B5, B6 and B7 match the criteria of \"b.\" Of the corresponding cells in criteria_range2, D5, D6, and D7 match the criteria of >100. Finally, of the corresponding cells in min_range, D5 has the minimum value. The result is therefore 13.",
+     "",
+     ""
+    ]
+   ],
+   [
+    [
+     "Weight",
+     "Grade",
+     "Class",
+     "Level"
+    ],
+    [
+     "10",
+     "b",
+     "Business",
+     "8"
+    ],
+    [
+     "1",
+     "a",
+     "Technical",
+     "8"
+    ],
+    [
+     "100",
+     "a",
+     "Business",
+     "8"
+    ],
+    [
+     "11",
+     "b",
+     "Technical",
+     "0"
+    ],
+    [
+     "1",
+     "a",
+     "Technical",
+     "8"
+    ],
+    [
+     "1",
+     "b",
+     "Business",
+     "0"
+    ],
+    [
+     "Formula",
+     "Result",
+     "",
+     ""
+    ],
+    [
+     "=MINIFS(A2:A7,B2:B7,\"b\",D2:D7,A8)",
+     "1 The criteria2 argument is A8. However, because A8 is empty, it is treated as 0 (zero). The cells in criteria_range2 that match 0 are D5 and D7. Finally, of the corresponding cells in min_range, A7 has the minimum value. The result is therefore 1.",
+     "",
+     ""
+    ]
+   ],
+   [
+    [
+     "Weight",
+     "Grade"
+    ],
+    [
+     "10",
+     "b"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "100",
+     "a"
+    ],
+    [
+     "1",
+     "b"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "1",
+     "a"
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=MINIFS(A2:A5,B2:C6,\"a\")",
+     "#VALUE! Because the size and shape of the min_range and criteria_range aren't the same, MINIFS returns the #VALUE! error."
+    ]
+   ],
+   [
+    [
+     "Weight",
+     "Grade",
+     "Class",
+     "Level"
+    ],
+    [
+     "10",
+     "b",
+     "Business",
+     "100"
+    ],
+    [
+     "1",
+     "a",
+     "Technical",
+     "100"
+    ],
+    [
+     "100",
+     "a",
+     "Business",
+     "200"
+    ],
+    [
+     "1",
+     "b",
+     "Technical",
+     "300"
+    ],
+    [
+     "1",
+     "a",
+     "Technical",
+     "100"
+    ],
+    [
+     "1",
+     "a",
+     "Business",
+     "400"
+    ],
+    [
+     "Formula",
+     "Result",
+     "",
+     ""
+    ],
+    [
+     "=MINIFS(A2:A6,B2:B6,\"a\",D2:D6,\">200\")",
+     "0 No cells match the criteria.",
+     "",
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MINUTE"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/minute-function",
+  "tables": [
+   [
+    [
+     "Time",
+     "",
+     ""
+    ],
+    [
+     "12:45:00 PM",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MINUTE(A2)",
+     "Minute portion of the time in A2.",
+     "45"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MIRR"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/mirr-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "-120000",
+     "Initial cost",
+     ""
+    ],
+    [
+     "39000",
+     "Return first year",
+     ""
+    ],
+    [
+     "30000",
+     "Return second year",
+     ""
+    ],
+    [
+     "21000",
+     "Return third year",
+     ""
+    ],
+    [
+     "37000",
+     "Return fourth year",
+     ""
+    ],
+    [
+     "46000",
+     "Return fifth year",
+     ""
+    ],
+    [
+     "0.1",
+     "Annual interest rate for the 120,000 loan",
+     ""
+    ],
+    [
+     "0.12",
+     "Annual interest rate for the reinvested profits",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MIRR(A2:A7, A8, A9)",
+     "Investment's modified rate of return after five years",
+     "13%"
+    ],
+    [
+     "=MIRR(A2:A5, A8, A9)",
+     "Modified rate of return after three years",
+     "-5%"
+    ],
+    [
+     "=MIRR(A2:A7, A8, 14%)",
+     "Five-year modified rate of return based on a reinvest_rate of 14 percent",
+     "13%"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MOD"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/mod-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MOD(3, 2)",
+     "Remainder of 3/2",
+     "1"
+    ],
+    [
+     "=MOD(-3, 2)",
+     "Remainder of -3/2. The sign is the same as divisor",
+     "1"
+    ],
+    [
+     "=MOD(3, -2)",
+     "Remainder of 3/-2. The sign is the same as divisor",
+     "-1"
+    ],
+    [
+     "=MOD(-3, -2)",
+     "Remainder of -3/-2. The sign is the same as divisor",
+     "-1"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MODE"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/mode-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "5.6",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "",
+     ""
+    ],
+    [
+     "3",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MODE(A2:A7)",
+     "Mode, or most frequently occurring number above",
+     "4"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MODE.MULT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/mode-mult-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "1",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "",
+     ""
+    ],
+    [
+     "3",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "",
+     ""
+    ],
+    [
+     "3",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "",
+     ""
+    ],
+    [
+     "1",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "",
+     ""
+    ],
+    [
+     "3",
+     "",
+     ""
+    ],
+    [
+     "5",
+     "",
+     ""
+    ],
+    [
+     "6",
+     "",
+     ""
+    ],
+    [
+     "1",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MODE.MULT(A2:A13)",
+     "The formula =MODE.MULT(A2:A13)must be entered as an array formula. When entered as an array formula, MODE.MULT returns 1, 2, and 3 as the modes because they each appear 3 times. If the formula is not entered as an array formula, the single result is 1. This would be the same result as using the MODE.SNGL function. When I created the array formula, I included several extra cells to make sure that all modes were returned. I built the array formula in the range C15:C22. Where there are no additonal modes, there are #N/A error values.",
+     "1"
+    ],
+    [
+     "",
+     "",
+     "2"
+    ],
+    [
+     "",
+     "",
+     "3"
+    ],
+    [
+     "",
+     "",
+     "#N/A"
+    ],
+    [
+     "",
+     "",
+     "#N/A"
+    ],
+    [
+     "",
+     "",
+     "#N/A"
+    ],
+    [
+     "",
+     "",
+     "#N/A"
+    ],
+    [
+     "",
+     "",
+     "#N/A"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MODE.SNGL"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/mode-sngl-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "5.6",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "",
+     ""
+    ],
+    [
+     "3",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MODE.SNGL(A2:A7)",
+     "Mode, or most frequently occurring number above",
+     "4"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MONTH"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/month-function",
+  "tables": [
+   [
+    [
+     "Date",
+     "",
+     ""
+    ],
+    [
+     "15-Apr-11",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MONTH(A2)",
+     "Month of the date in cell A2",
+     "4"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MROUND"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/mround-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MROUND(10, 3)",
+     "Rounds 10 to the nearest multiple of 3.",
+     "9"
+    ],
+    [
+     "=MROUND(-10, -3)",
+     "Rounds -10 to the nearest multiple of -3.",
+     "-9"
+    ],
+    [
+     "=MROUND(1.3, 0.2)",
+     "Rounds 1.3 to the nearest multiple of 0.2.",
+     "1.4"
+    ],
+    [
+     "=MROUND(5, -2)",
+     "Returns the #NUM! error message because -2 and 5 have different signs.",
+     "#NUM!"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "MULTINOMIAL"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/multinomial-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=MULTINOMIAL(2, 3, 4)",
+     "Ratio of the factorial of the sum of 2,3, and 4 (362880) to the product of the factorials of 2,3, and 4 (288).",
+     "1260"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "N"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/n-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "7",
+     "",
+     ""
+    ],
+    [
+     "Even",
+     "",
+     ""
+    ],
+    [
+     "TRUE",
+     "",
+     ""
+    ],
+    [
+     "4/17/2011",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=N(A2)",
+     "Because A2 contains a number, the number is returned.",
+     "7"
+    ],
+    [
+     "=N(A3)",
+     "Because A3 contains text, 0 is returned.",
+     "0"
+    ],
+    [
+     "=N(A4)",
+     "Because A4 is the logical value TRUE, 1 is returned.",
+     "1"
+    ],
+    [
+     "=N(A5)",
+     "Because A5 is a date, the serial number of the date is returned (varies with the date system used).",
+     "40650"
+    ],
+    [
+     "=N(\"7\")",
+     "Because \"7\" is text, 0 is returned.",
+     "0"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "NEGBINOM.DIST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/negbinom-dist-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "10",
+     "Number of failures",
+     ""
+    ],
+    [
+     "5",
+     "Threshold number of successes",
+     ""
+    ],
+    [
+     "0.25",
+     "Probability of a success",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=NEGBINOM.DIST(A2,A3,A4,TRUE)",
+     "Cumulative negative binomial distribution for the terms above",
+     "0.3135141"
+    ],
+    [
+     "=NEGBINOM.DIST(A2,A3,A4,FALSE)",
+     "Probability negative binomial distribution for the terms above",
+     "0.0550487"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "NEGBINOMDIST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/negbinomdist-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "10",
+     "Number of failures",
+     ""
+    ],
+    [
+     "5",
+     "Threshold number of successes",
+     ""
+    ],
+    [
+     "0.25",
+     "Probability of a success",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=NEGBINOMDIST(A2,A3,A4)",
+     "Negative binomial distribution for the terms above.",
+     "0.05504866"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "NETWORKDAYS"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/networkdays-function",
+  "tables": [
+   [
+    [
+     "Date",
+     "Description",
+     ""
+    ],
+    [
+     "10/1/2012",
+     "Start date of project",
+     ""
+    ],
+    [
+     "3/1/2013",
+     "End date of project",
+     ""
+    ],
+    [
+     "11/22/2012",
+     "Holiday",
+     ""
+    ],
+    [
+     "12/4/2012",
+     "Holiday",
+     ""
+    ],
+    [
+     "1/21/2013",
+     "Holiday",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=NETWORKDAYS(A2,A3)",
+     "Number of workdays between the start (10/1/2012) and end date (3/1/2013).",
+     "110"
+    ],
+    [
+     "=NETWORKDAYS(A2,A3,A4)",
+     "Number of workdays between the start (10/1/2012) and end date (3/1/2013), with the 11/22/2012 holiday as a non-working day.",
+     "109"
+    ],
+    [
+     "=NETWORKDAYS(A2,A3,A4:A6)",
+     "Number of workdays between the start (10/1/2012) and end date (3/1/2013), with the three holidays as non-working days.",
+     "107"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "NETWORKDAYS.INTL"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/networkdays-intl-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=NETWORKDAYS.INTL(DATE(2006,1,1),DATE(2006,1,31))",
+     "Results in 22 future workdays. Subtracts 9 nonworking weekend days (5 Saturdays and 4 Sundays) from the 31 total days between the two dates. By default, Saturday and Sunday are considered non-working days.",
+     "22"
+    ],
+    [
+     "=NETWORKDAYS.INTL(DATE(2006,2,28),DATE(2006,1,31))",
+     "Results in -21, which is 21 workdays in the past.",
+     "-21"
+    ],
+    [
+     "=NETWORKDAYS.INTL(DATE(2006,1,1),DATE(2006,2,1),7,{\"2006/1/2\",\"2006/1/16\"})",
+     "Results in 22 future workdays by sutracting 10 nonworking days (4 Fridays, 4 Saturdays, 2 Holidays) from the 32 days between Jan 1 2006 and Feb 1 2006. Uses the 7 argument for weekend, which is Friday and Saturday. There are also two holidays in this time period.",
+     "22"
+    ],
+    [
+     "=NETWORKDAYS.INTL(DATE(2006,1,1),DATE(2006,2,1),\"0010001\",{\"2006/1/2\",\"2006/1/16\"})",
+     "Results in 22 future workdays. Same time period as example directly above, but with Sunday and Wednesday as weekend days.",
+     "20"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "NOMINAL"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/nominal-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "0.053543",
+     "Effective interest rate",
+     ""
+    ],
+    [
+     "4",
+     "Number of compounding periods per year",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=NOMINAL(A2,A3)",
+     "Nominal interest rate with the terms above",
+     "0.05250032"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "NORM.DIST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/norm-dist-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "42",
+     "Value for which you want the distribution",
+     ""
+    ],
+    [
+     "40",
+     "Arithmetic mean of the distribution",
+     ""
+    ],
+    [
+     "1.5",
+     "Standard deviation of the distribution",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=NORM.DIST(A2,A3,A4,TRUE)",
+     "Cumulative distribution function for the terms above",
+     "0.9087888"
+    ],
+    [
+     "=NORM.DIST(A2,A3,A4,FALSE)",
+     "Probability mass function for the terms above",
+     "0.10934"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "NORM.INV"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/norm-inv-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "0.908789",
+     "Probability corresponding to the normal distribution",
+     ""
+    ],
+    [
+     "40",
+     "Arithmetic mean of the distribution",
+     ""
+    ],
+    [
+     "1.5",
+     "Standard deviation of the distribution",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=NORM.INV(A2,A3,A4)",
+     "Inverse of the normal cumulative distribution for the terms above (42)",
+     "42.000002"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "NORM.S.DIST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/norm-s-dist-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=NORM.S.DIST(1.333333,TRUE)",
+     "Normal cumulative distribution function at 1.333333",
+     "0.908788726"
+    ],
+    [
+     "=NORM.S.DIST(1.333333,FALSE)",
+     "Normal probability distribution function at 1.333333",
+     "0.164010148"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "NORMDIST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/normdist-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "42",
+     "Value for which you want the distribution",
+     ""
+    ],
+    [
+     "40",
+     "Arithmetic mean of the distribution",
+     ""
+    ],
+    [
+     "1.5",
+     "Standard deviation of the distribution",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=NORMDIST(A2,A3,A4,TRUE)",
+     "Cumulative distribution function for the terms above",
+     "0.9087888"
+    ],
+    [
+     "=NORMDIST(A2,A3,A4,FALSE)",
+     "Probability mass function for the terms above",
+     "0.10934"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "NORMINV"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/norminv-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "0.908789",
+     "Probability corresponding to the normal distribution",
+     ""
+    ],
+    [
+     "40",
+     "Arithmetic mean of the distribution",
+     ""
+    ],
+    [
+     "1.5",
+     "Standard deviation of the distribution",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=NORMINV(A2,A3,A4)",
+     "Inverse of the normal cumulative distribution for the terms above",
+     "42.000002"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "OCT2HEX"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/oct2hex-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=OCT2HEX(100, 4)",
+     "Converts octal number 100 to hexadecimal form with 4 characters.",
+     "0040"
+    ],
+    [
+     "=OCT2HEX(7777777533)",
+     "Converts octal number 7777777533 to hexadecimal form.",
+     "FFFFFFFF5B"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ODD"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/odd-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ODD(1.5)",
+     "Rounds 1.5 up to the nearest odd integer.",
+     "3"
+    ],
+    [
+     "=ODD(3)",
+     "Rounds 3 up to the nearest odd integer.",
+     "3"
+    ],
+    [
+     "=ODD(2)",
+     "Rounds 2 up to the nearest odd integer.",
+     "3"
+    ],
+    [
+     "=ODD(-1)",
+     "Rounds -1 up to the nearest odd integer.",
+     "-1"
+    ],
+    [
+     "=ODD(-2)",
+     "Rounds -2 up (away from 0) to the nearest odd integer.",
+     "-3"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ODDFPRICE"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/oddfprice-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Argument description",
+     ""
+    ],
+    [
+     "11/11/2008",
+     "Settlement date",
+     ""
+    ],
+    [
+     "3/1/2021",
+     "Maturity date",
+     ""
+    ],
+    [
+     "10/15/2008",
+     "Issue date",
+     ""
+    ],
+    [
+     "3/1/2009",
+     "First coupon date",
+     ""
+    ],
+    [
+     "7.85%",
+     "Percent coupon",
+     ""
+    ],
+    [
+     "6.25%",
+     "Percent yield",
+     ""
+    ],
+    [
+     "$100.00",
+     "Redemptive value",
+     ""
+    ],
+    [
+     "2",
+     "Frequency is semiannual",
+     ""
+    ],
+    [
+     "1",
+     "Actual/actual basis",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ODDFPRICE(A2, A3, A4, A5, A6, A7, A8, A9, A10)",
+     "The price per $100 face value of a security having an odd (short or long) first period, for the bond using the terms in cells A2:A10 as arguments for the function.",
+     "$ 113.60"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ODDFYIELD"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/oddfyield-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Argument description",
+     ""
+    ],
+    [
+     "November 11, 2008",
+     "Settlement date",
+     ""
+    ],
+    [
+     "March 1, 2021",
+     "Maturity date",
+     ""
+    ],
+    [
+     "October 15, 2008",
+     "Issue date",
+     ""
+    ],
+    [
+     "March 1, 2009",
+     "First coupon date",
+     ""
+    ],
+    [
+     "5.75%",
+     "Percent coupon",
+     ""
+    ],
+    [
+     "84.50",
+     "Price",
+     ""
+    ],
+    [
+     "100",
+     "Redemptive value",
+     ""
+    ],
+    [
+     "2",
+     "Frequency is semiannual",
+     ""
+    ],
+    [
+     "0",
+     "30/360 basis",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "R esult"
+    ],
+    [
+     "=ODDFYIELD(A2, A3, A4, A5, A6, A7, A8, A9, A10)",
+     "The yield of a security that has an odd (short or long) first period, for the bond using the terms in cells A2:A10 as function arguments. Result is (0.0772, or 7.72%).",
+     "7.72%"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ODDLPRICE"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/oddlprice-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Argument description",
+     ""
+    ],
+    [
+     "February 7, 2008",
+     "Settlement date",
+     ""
+    ],
+    [
+     "June 15, 2008",
+     "Maturity date",
+     ""
+    ],
+    [
+     "October 15, 2007",
+     "Last interest date",
+     ""
+    ],
+    [
+     "3.75%",
+     "Percent coupon",
+     ""
+    ],
+    [
+     "4.05%",
+     "Percent yield",
+     ""
+    ],
+    [
+     "$100",
+     "Redemptive value",
+     ""
+    ],
+    [
+     "2",
+     "Frequency is semiannual",
+     ""
+    ],
+    [
+     "0",
+     "30/360 basis",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "R esult"
+    ],
+    [
+     "=ODDLPRICE(A2, A3, A4, A5, A6, A7, A8, A9)",
+     "The price per $100 of a security having an odd (short or long) last coupon period, for a bond using the terms in cells A2:A10 as function arguments.",
+     "$99.88"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "PERCENTRANK.INC"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/percentrank-inc-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "13",
+     "",
+     ""
+    ],
+    [
+     "12",
+     "",
+     ""
+    ],
+    [
+     "11",
+     "",
+     ""
+    ],
+    [
+     "8",
+     "",
+     ""
+    ],
+    [
+     "4",
+     "",
+     ""
+    ],
+    [
+     "3",
+     "",
+     ""
+    ],
+    [
+     "2",
+     "",
+     ""
+    ],
+    [
+     "1",
+     "",
+     ""
+    ],
+    [
+     "1",
+     "",
+     ""
+    ],
+    [
+     "1",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=PERCENTRANK.INC(A2:A11,2)",
+     "Percent rank of 2 in the range A2:A11 (0.333, because 3 values in the set are smaller than 2, and 6 are larger than 2; 3/(3+6)=0.333).",
+     "0.333"
+    ],
+    [
+     "=PERCENTRANK.INC(A2:A11,4)",
+     "Percent rank of 4 in the range A2:A11.",
+     "0.555"
+    ],
+    [
+     "=PERCENTRANK.INC(A2:A11,8)",
+     "Percent rank of 8 in the range A2:A11.",
+     "0.666"
+    ],
+    [
+     "=PERCENTRANK.INC(A2:A11,5)",
+     "Percent rank of 5 in the range A2:A11 (0.583, one-quarter of the way between the PERCENTRANK.INC of 4 and the PERCENTRANK.INC of 8).",
+     "0.583"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "PERMUT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/permut-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "100",
+     "Number of objects",
+     ""
+    ],
+    [
+     "3",
+     "Number of objects in each permutation",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "R esult"
+    ],
+    [
+     "=PERMUT(A2,A3)",
+     "Permutations possible for the arguments specified in A2:A3.",
+     "970200"
+    ],
+    [
+     "=PERMUT(3,2)",
+     "Permutations possible for a group of 3 objects where 2 are chosen.",
+     "6"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "PERMUTATIONA"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/permutationa-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=PERMUTATIONA(3,2)",
+     "Suppose there are 3 objects in the group, [4,5,6]. Using PERMUTATIONA with 2 of the 3 objects, there are 9 ways the numbers can be arranged with repetition:",
+     "9"
+    ],
+    [
+     "",
+     "4,4",
+     ""
+    ],
+    [
+     "",
+     "4,5",
+     ""
+    ],
+    [
+     "",
+     "4,6",
+     ""
+    ],
+    [
+     "",
+     "5,4",
+     ""
+    ],
+    [
+     "",
+     "5,5",
+     ""
+    ],
+    [
+     "",
+     "5,6",
+     ""
+    ],
+    [
+     "",
+     "6,4",
+     ""
+    ],
+    [
+     "",
+     "6,5",
+     ""
+    ],
+    [
+     "",
+     "6,6",
+     ""
+    ],
+    [
+     "=PERMUTATIONA(2,2)",
+     "Suppose there are 2 objects in the group, [3,5]. Using PERMUTATIONA with both of the objects, there are 4 ways the numbers can be arranged with repetition:",
+     "4"
+    ],
+    [
+     "",
+     "3,3",
+     ""
+    ],
+    [
+     "",
+     "3,5",
+     ""
+    ],
+    [
+     "",
+     "5,3",
+     ""
+    ],
+    [
+     "",
+     "5,5",
+     ""
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "PHI"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/phi-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=PHI(0.75)",
+     "The value of the density function for a standard normal distribution.",
+     "0.301137432"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "PI"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/pi-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "Radius",
+     "",
+     ""
+    ],
+    [
+     "3",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=PI()",
+     "Returns pi.",
+     "3.141592654"
+    ],
+    [
+     "=PI()/2",
+     "Returns pi divided by 2.",
+     "1.570796327"
+    ],
+    [
+     "=PI()*(A3^2)",
+     "Area of a circle with the radius described in A3.",
+     "28.27433388"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "PMT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/pmt-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "8%",
+     "Annual interest rate",
+     ""
+    ],
+    [
+     "10",
+     "Number of months of payments",
+     ""
+    ],
+    [
+     "$10,000",
+     "Amount of loan",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=PMT(A2/12,A3,A4)",
+     "Monthly payment for a loan with terms specified as arguments in A2:A4.",
+     "($1,037.03)"
+    ],
+    [
+     "=PMT(A2/12,A3,A4,,1)",
+     "Monthly payment for a loan with with terms specified as arguments in A2:A4, except payments are due at the beginning of the period.",
+     "($1,030.16)"
+    ],
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "6%",
+     "Annual interest rate",
+     ""
+    ],
+    [
+     "18",
+     "Number of months of payments",
+     ""
+    ],
+    [
+     "$50,000",
+     "Amount of loan",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Live Result"
+    ],
+    [
+     "PMT(A9/12,A10*12, 0,A11)",
+     "Amount to save each month to have $50,000 at the end of 18 years.",
+     "($129.08)"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "POISSON.DIST"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/poisson-dist-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "2",
+     "Number of events",
+     ""
+    ],
+    [
+     "5",
+     "Expected mean",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=POISSON.DIST(A2,A3,TRUE)",
+     "Cumulative Poisson probability with the arguments specified in A2 and A3.",
+     "0.124652"
+    ],
+    [
+     "=POISSON.DIST(A2,A3,FALSE)",
+     "Poisson probability mass function with the arguments specified in A2 and A3.",
+     "0.084224"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "POISSON"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/poisson-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "2",
+     "Number of events",
+     ""
+    ],
+    [
+     "5",
+     "Expected mean",
+     ""
+    ],
+    [
+     "Formula",
+     "Description (Result)",
+     "R esult"
+    ],
+    [
+     "=POISSON(A2,A3,TRUE)",
+     "Cumulative Poisson probability with the terms above (0.124652)",
+     "0.124652"
+    ],
+    [
+     "=POISSON(A2,A3,FALSE)",
+     "Poisson probability mass function with the terms above (0.084224)",
+     "0.084224"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "POWER"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/power-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=POWER(5,2)",
+     "5 squared.",
+     "25"
+    ],
+    [
+     "=POWER(98.6,3.2)",
+     "98.6 raised to the power of 3.2.",
+     "2401077.222"
+    ],
+    [
+     "=POWER(4,5/4)",
+     "4 raised to the power of 5/4.",
+     "5.656854249"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "PPMT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/ppmt-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Argument description",
+     ""
+    ],
+    [
+     "10%",
+     "Annual interest rate",
+     ""
+    ],
+    [
+     "2",
+     "Number of years for the loan",
+     ""
+    ],
+    [
+     "$2,000.00",
+     "Amount of loan",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=PPMT(A2/12, 1, A3*12, A4)",
+     "Principal payment for month 1 of the loan",
+     "($75.62)"
+    ],
+    [
+     "Data",
+     "Argument description",
+     ""
+    ],
+    [
+     "8%",
+     "Annual interest rate",
+     ""
+    ],
+    [
+     "10",
+     "Number of years for the loan",
+     ""
+    ],
+    [
+     "$200,000.00",
+     "Amount of loan",
+     ""
+    ],
+    [
+     "Formula",
+     "Description (Result)",
+     "Live Result"
+    ],
+    [
+     "=PPMT(A8, A9, 10, A10)",
+     "Principal payment for year 10 of the loan",
+     "($27,598.05)"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "PRICE"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/price-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Argument description",
+     ""
+    ],
+    [
+     "2/15/2008",
+     "Settlement date",
+     ""
+    ],
+    [
+     "11/15/2017",
+     "Maturity date",
+     ""
+    ],
+    [
+     "5.75%",
+     "Percent semiannual coupon",
+     ""
+    ],
+    [
+     "6.50%",
+     "Percent yield",
+     ""
+    ],
+    [
+     "$100",
+     "Redemption value",
+     ""
+    ],
+    [
+     "2",
+     "Frequency is semiannual",
+     ""
+    ],
+    [
+     "0",
+     "30/360 basis",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=PRICE(A2,A3,A4,A5,A6,A7,A8)",
+     "The bond price, for the bond with the arguments specified in cells A2:A8.",
+     "$94.63"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "PRICEDISC"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/pricedisc-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Argument description",
+     ""
+    ],
+    [
+     "2/16/2008",
+     "Settlement date",
+     ""
+    ],
+    [
+     "3/1/2008",
+     "Maturity date",
+     ""
+    ],
+    [
+     "5.25%",
+     "Percent discount rate",
+     ""
+    ],
+    [
+     "$100",
+     "Redemption value",
+     ""
+    ],
+    [
+     "2",
+     "Actual/360 basis",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "R esult"
+    ],
+    [
+     "=PRICEDISC(A2,A3,A4,A5,A6)",
+     "The bond price, for the bond with the arguments specified in cells A2:A6.",
+     "$99.80"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "PRICEMAT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/pricemat-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "2/15/2008",
+     "Settlement date",
+     ""
+    ],
+    [
+     "4/13/2008",
+     "Maturity date",
+     ""
+    ],
+    [
+     "11/11/2007",
+     "Issue date",
+     ""
+    ],
+    [
+     "6.10%",
+     "Percent semiannual coupon",
+     ""
+    ],
+    [
+     "6.10%",
+     "Percent yield",
+     ""
+    ],
+    [
+     "0",
+     "30/360 basis",
+     ""
+    ],
+    [
+     "Formula",
+     "Description",
+     "R esult"
+    ],
+    [
+     "=PRICEMAT(A2,A3,A4,A5,A6,A7)",
+     "The price for the bond, using the arguments specified in cells A2:A7.",
+     "$99.98"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   ".RemoveFields()"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/removefields-function",
+  "tables": [
+   [
+    [
+     "Field",
+     "Value"
+    ],
+    [
+     "Name",
+     "Ada"
+    ],
+    [
+     "Team",
+     "Design"
+    ],
+    [
+     "Location",
+     "London"
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=ENTITY(B2,A2:A4,B2:B4)",
+     "Ada"
+    ],
+    [
+     "=A6.RemoveFields(\"Location\")",
+     "Ada"
+    ],
+    [
+     "=A7.HasField(\"Location\")",
+     "FALSE"
+    ],
+    [
+     "=A6.HasField(\"Location\")",
+     "TRUE"
+    ]
+   ],
+   [
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=A6.RemoveFields({\"Team\",\"Location\"})",
+     "Ada"
+    ],
+    [
+     "=A10.GetFieldNames()",
+     "Name"
+    ]
+   ],
+   [
+    [
+     "Label",
+     "Value"
+    ],
+    [
+     "Training hours",
+     "12.5"
+    ],
+    [
+     "Formula",
+     "Result"
+    ],
+    [
+     "=B2.SetFields(\"Source\",\"HR system\", \"Year\",2026)",
+     "12.5, with Source and Year fields"
+    ],
+    [
+     "=A4.RemoveFields(A4.GetFieldNames())",
+     "12.5, with no fields"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "REPLACE",
+   "REPLACEB"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/replace-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "",
+     ""
+    ],
+    [
+     "abcdefghijk",
+     "",
+     ""
+    ],
+    [
+     "2009",
+     "",
+     ""
+    ],
+    [
+     "123456",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description (Result)",
+     "Result"
+    ],
+    [
+     "=REPLACE(A2,6,5,\"*\")",
+     "Replaces five characters in abcdefghijk with a single * character, starting with the sixth character (f).",
+     "abcde*k"
+    ],
+    [
+     "=REPLACE(A3,3,2,\"10\")",
+     "Replaces the last two digits (09) of 2009 with 10.",
+     "2010"
+    ],
+    [
+     "=REPLACE(A4,1,3,\"@\")",
+     "Replaces the first three characters of 123456 with a single @ character.",
+     "@456"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "REPT"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/rept-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=REPT(\"*-\", 3)",
+     "Displays an asterisk and a dash (*-) 3 times.",
+     "*-*-*-"
+    ],
+    [
+     "=REPT(\"-\",10)",
+     "Displays a dash (-) 10 times.",
+     "----------"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "RIGHT",
+   "RIGHTB"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/right-function",
+  "tables": [
+   [
+    [
+     "Data",
+     "Description",
+     ""
+    ],
+    [
+     "Sale Price",
+     "",
+     ""
+    ],
+    [
+     "Stock Number",
+     "",
+     ""
+    ],
+    [
+     "Formula",
+     "Description (Result)",
+     "Result"
+    ],
+    [
+     "=RIGHT(A2,5)",
+     "Last 5 characters of the first string (Price)",
+     "Price"
+    ],
+    [
+     "=RIGHT(A3)",
+     "Last character of the second string (r)",
+     "r"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ROMAN"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/roman-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description (Result)",
+     "Result"
+    ],
+    [
+     "=ROMAN(499,0)",
+     "Classic roman numeral style for 499 (CDXCIX)",
+     "CDXCIX"
+    ],
+    [
+     "=ROMAN(499,1)",
+     "More concise version for 499 (LDVLIV)",
+     "LDVLIV"
+    ],
+    [
+     "=ROMAN(499,2)",
+     "More concise version for 499 (XDIX)",
+     "XDIX"
+    ],
+    [
+     "=ROMAN(499,3)",
+     "More concise version for 499 (VDIV)",
+     "VDIV"
+    ],
+    [
+     "=ROMAN(499,4)",
+     "Simplified version for 499 (ID)",
+     "ID"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ROUND"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/round-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ROUND(2.15, 1)",
+     "Rounds 2.15 to one decimal place",
+     "2.2"
+    ],
+    [
+     "=ROUND(2.149, 1)",
+     "Rounds 2.149 to one decimal place",
+     "2.1"
+    ],
+    [
+     "=ROUND(-1.475, 2)",
+     "Rounds -1.475 to two decimal places",
+     "-1.48"
+    ],
+    [
+     "=ROUND(21.5, -1)",
+     "Rounds 21.5 to one decimal place to the left of the decimal point",
+     "20"
+    ],
+    [
+     "=ROUND(626.3,-3)",
+     "Rounds 626.3 to the nearest multiple of 1000",
+     "1000"
+    ],
+    [
+     "=ROUND(1.98,-1)",
+     "Rounds 1.98 to the nearest multiple of 10",
+     "0"
+    ],
+    [
+     "=ROUND(-50.55,-2)",
+     "Rounds -50.55 to the nearest multiple of 100",
+     "-100"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ROUNDDOWN"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/rounddown-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ROUNDDOWN(3.2, 0)",
+     "Rounds 3.2 down to zero decimal places.",
+     "3"
+    ],
+    [
+     "=ROUNDDOWN(76.9,0)",
+     "Rounds 76.9 down to zero decimal places.",
+     "76"
+    ],
+    [
+     "=ROUNDDOWN(3.14159, 3)",
+     "Rounds 3.14159 down to three decimal places.",
+     "3.141"
+    ],
+    [
+     "=ROUNDDOWN(-3.14159, 1)",
+     "Rounds -3.14159 down to one decimal place.",
+     "-3.1"
+    ],
+    [
+     "=ROUNDDOWN(31415.92654, -2)",
+     "Rounds 31415.92654 down to 2 decimal places to the left of the decimal point.",
+     "31400"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ROUNDUP"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/roundup-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description (Result)",
+     "Result"
+    ],
+    [
+     "=ROUNDUP(3.2,0)",
+     "Rounds 3.2 up to zero decimal places.",
+     "4"
+    ],
+    [
+     "=ROUNDUP(76.9,0)",
+     "Rounds 76.9 up to zero decimal places.",
+     "77"
+    ],
+    [
+     "=ROUNDUP(3.14159, 3)",
+     "Rounds 3.14159 up to three decimal places.",
+     "3.142"
+    ],
+    [
+     "=ROUNDUP(-3.14159, 1)",
+     "Rounds -3.14159 up to one decimal place.",
+     "-3.2"
+    ],
+    [
+     "=ROUNDUP(31415.92654, -2)",
+     "Rounds 31415.92654 up to 2 decimal places to the left of the decimal point.",
+     "31500"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ROW"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/row-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ROW()",
+     "Row in which the formula appears",
+     "2"
+    ],
+    [
+     "=ROW(C10)",
+     "Row of the reference",
+     "10"
+    ]
+   ]
+  ]
+ },
+ {
+  "functions": [
+   "ROWS"
+  ],
+  "url": "https://support.microsoft.com/en-us/excel/functions/rows-function",
+  "tables": [
+   [
+    [
+     "Formula",
+     "Description",
+     "Result"
+    ],
+    [
+     "=ROWS(C1:E4)",
+     "Number of rows in the reference",
+     "4"
+    ],
+    [
+     "=ROWS({1,2,3;4,5,6})",
+     "Number of rows in the array constant",
+     "2"
+    ]
+   ]
+  ]
+ }
+]

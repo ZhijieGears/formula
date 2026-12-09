@@ -2,9 +2,61 @@ openapi: 3.0.3
 info:
   title: formula
   version: 0.1.0
+  description: |
+    Recalculates spreadsheet formulas the way Microsoft Excel does: the formulas of an Excel workbook (xlsx, xlsm,
+    xltx, xltm; ISO/IEC 29500, ECMA-376), cells given in the request, or a workbook with cells of the request put
+    over it. Formulas are written as in the file format (ISO/IEC 29500-1 18.17): English function names whatever the
+    locale, a comma between arguments, the _xlfn. and _xlws. prefixes of newer functions optional. It evaluates the
+    formulas that come in workbooks; it is not an engine for business-rule expressions (launchpad's rulebook decides
+    conditions).
+
+    Every cell is recalculated: values a file caches for its formula cells are never used, external workbooks are
+    not opened (a reference to one is #REF!), and functions that cannot give the same result on every run keep
+    their meaning (NOW, TODAY and RAND are calculated at the time of the request).
+
+    Numbers travel as decimal text: the binary floating-point value rounded to 15 significant digits (Excel's
+    precision) and written as ECMAScript's Number::toString writes it (no exponent from 1e-7 to below 1e21, so 0.3,
+    1234.5, 1e+21, 1.5e-8). Dates are numbers (serial dates): in the 1900 date system 1 is 1900-01-01 and 60 is the
+    29 February 1900 that never was (kept as Excel keeps it); in the 1904 date system 0 is 1904-01-01.
+
+    Circular references: without iteration a cell on a cycle evaluates to 0 and is listed in circular, as Excel
+    shows a circular-reference warning and 0. With iteration (the request's iteration, or else the file's calcPr)
+    the cycle is recalculated up to max_count times or until no value changes by more than max_change.
+
+    Dynamic arrays: a formula whose result is an array spills it over the cells below and to the right; the
+    anchor cell gives the spill range, and the formula is #SPILL! when one of those cells is not empty. Legacy
+    array formulas (entered with Ctrl+Shift+Enter, the file's t="array" with a ref) fill exactly their range.
+
+    Files travel in the request and the response as base64. A file that cannot be used is a normal result
+    (valid: false with the problems found), not an error; errors are only for requests that cannot be processed
+    at all. Every package is opened under limits against hostile files (gear.yaml config limits): file_bytes
+    (default 52428800), unpacked_bytes (default 268435456, declared and inflated), parts (default 10000) and
+    ratio (default 200 once a part is past 1 MiB); XML parts must not contain a document type declaration.
   license:
     name: Apache-2.0
-paths: {}
+paths:
+  /calculate:
+    post:
+      operationId: calculate
+      summary: Recalculate the formulas of workbooks or of given cells and return the values
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CalculateRequest'}
+      responses:
+        '200':
+          description: One result per workbook, in the same order
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/WorkbookResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -26,3 +78,137 @@ components:
           type: boolean
           description: True when the same request may succeed later (unavailable, timed out); false when it never will
         detail: {type: string}
+    CalculateRequest:
+      type: object
+      required: [workbooks]
+      properties:
+        workbooks:
+          type: array
+          minItems: 1
+          maxItems: 20
+          items: {$ref: '#/components/schemas/Workbook'}
+    Workbook:
+      type: object
+      description: A file, cells, or both (the cells put over the file's before calculating); at least one of them
+      properties:
+        file: {type: string, format: byte, description: The workbook (xlsx, xlsm, xltx, xltm) in base64}
+        sheets:
+          type: array
+          maxItems: 255
+          description: |
+            Cells to set before calculating, by sheet. With a file a sheet is found by name (case-insensitive, as
+            Excel compares sheet names) and a name the file does not have adds a sheet after the others; without a
+            file these are the workbook's sheets in this order.
+          items: {$ref: '#/components/schemas/SheetInput'}
+        names:
+          type: array
+          maxItems: 10000
+          description: Defined names to add or replace (a name of the file with the same name and scope is replaced)
+          items: {$ref: '#/components/schemas/DefinedName'}
+        date1904:
+          type: boolean
+          description: The 1904 date system; without it the file's (workbookPr date1904), or the 1900 date system
+        iteration: {$ref: '#/components/schemas/Iteration'}
+        outputs:
+          type: array
+          maxItems: 1000
+          description: |
+            The cells to give, as references with a sheet (Sheet1!A1, 'My sheet'!B2:D9, Sheet1!C:C): those of the
+            ranges that are not empty, constants too; without it every formula cell and every cell a dynamic array
+            spills into
+          items: {type: string, maxLength: 300}
+        return_file:
+          type: boolean
+          default: false
+          description: |
+            Give the workbook with the recalculated values cached in it (needs a file, or makes one from the cells):
+            formulas, styles and the rest of the package are kept, the calculation chain is dropped
+    SheetInput:
+      type: object
+      required: [name, cells]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 31}
+        cells:
+          type: array
+          maxItems: 100000
+          items: {$ref: '#/components/schemas/CellInput'}
+    CellInput:
+      type: object
+      required: [ref]
+      description: A constant (type and value), a formula, or neither (the cell becomes empty)
+      properties:
+        ref: {type: string, maxLength: 10, description: The cell, for example B3}
+        type:
+          type: string
+          enum: [number, string, boolean, error]
+        value:
+          type: string
+          maxLength: 32767
+          description: "number: decimal text (1.5, -2e-3); string: the text; boolean: TRUE or FALSE; error: the code (#N/A)"
+        formula: {type: string, maxLength: 8192, description: The formula without "=", as in the file format}
+        array:
+          type: string
+          maxLength: 30
+          description: A legacy array formula (Ctrl+Shift+Enter) over this range, which starts at ref, for example B3:C4
+    DefinedName:
+      type: object
+      required: [name, value]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 255}
+        sheet: {type: string, description: The sheet a local name belongs to; a workbook name without it}
+        value: {type: string, maxLength: 8192, description: 'What the name stands for, as a formula without "=": Sheet1!$A$1:$A$9, 0.07'}
+    Iteration:
+      type: object
+      required: [enabled]
+      description: Iterative calculation of circular references (Excel's Enable iterative calculation)
+      properties:
+        enabled: {type: boolean}
+        max_count: {type: integer, minimum: 1, maximum: 32767, default: 100}
+        max_change: {type: string, default: '0.001', description: Decimal text}
+    WorkbookResult:
+      type: object
+      required: [valid, problems]
+      properties:
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/FileProblem'}
+        date1904: {type: boolean, description: The date system the calculation used}
+        cells:
+          type: array
+          description: The cells asked for (outputs), sheet by sheet in workbook order, row by row
+          items: {$ref: '#/components/schemas/CellResult'}
+        circular:
+          type: array
+          description: The cells on circular references (Sheet1!A1), when iteration is off
+          items: {type: string}
+        unsupported:
+          type: array
+          description: Functions the formulas use that this Gear does not calculate (their cells are #NAME?), by name
+          items: {type: string}
+        file: {type: string, format: byte, description: The recalculated workbook in base64, when return_file}
+    CellResult:
+      type: object
+      required: [sheet, ref, type]
+      properties:
+        sheet: {type: string}
+        ref: {type: string}
+        type:
+          type: string
+          enum: [number, string, boolean, error, empty]
+        value:
+          type: string
+          description: "number: decimal text rounded to 15 significant digits; string: the text; boolean: TRUE or FALSE; error: the code"
+        formula: {type: string, description: The formula of a formula cell, without "="}
+        spill: {type: string, description: The range a dynamic array formula spills into, on its anchor cell, for example B3:B9}
+    FileProblem:
+      type: string
+      description: |
+        not_package: not a ZIP file, or a ZIP file without [Content_Types].xml. encrypted: a password-protected
+        workbook. legacy: a binary Excel file (xls; an OLE compound file). kind: a package that is not a
+        spreadsheet (a document, a presentation, an xlsb). too_large: larger than file_bytes, or parts declaring or
+        inflating to more than unpacked_bytes. too_many_parts: more ZIP entries than parts. ratio: a part inflating
+        to more than ratio times its compressed size. part_name: a ZIP entry name that is not a valid OPC part name
+        or repeats another. dtd: an XML part with a document type declaration. malformed: a damaged ZIP entry, XML
+        that does not parse, or a required part or relationship missing.
+      x-extensible-enum: [not_package, encrypted, legacy, kind, too_large, too_many_parts, ratio, part_name, dtd, malformed]

@@ -1,0 +1,18 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 3b68742; 2026-12-09T11:00:57Z
+# parts: 重算; load: false; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/formula/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/重算/c0-12          	       1	   1348013 B/value	      3010 allocs/value	  88891307 cpu-ns/value	  88397541 ns/value
+BenchmarkParts/重算/c0-12          	       1	    947583 B/value	      3010 allocs/value	  86673821 cpu-ns/value	  86381133 ns/value
+BenchmarkParts/重算/c0-12          	       1	    947583 B/value	      3010 allocs/value	  92213429 cpu-ns/value	  91904413 ns/value
+BenchmarkParts/重算/c0-12          	       1	    947455 B/value	      3010 allocs/value	  96328719 cpu-ns/value	  96027284 ns/value
+BenchmarkParts/重算/c0-12          	       1	    947455 B/value	      3010 allocs/value	  95396849 cpu-ns/value	  95060757 ns/value
+PASS
+ok  	github.com/ZhijieGears/formula/bench/compare	325.237s
+footprint baseline heap_bytes 488432
+footprint formulonwasm-calculate heap_bytes 149424736
+# other programs used 1.45 cores during the round

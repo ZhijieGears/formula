@@ -1,0 +1,4 @@
+# The record of launchpad docs/platform/gears.md section 2.3, in the fields of devkit's README (candidates.yaml).
+lang: go
+functions:
+  "Excel 公式重算（兼容 Excel 函数）": []

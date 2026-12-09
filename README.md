@@ -47,7 +47,7 @@
 
 ## 候选与选择
 
-还在比（`candidates.yaml` 的部分“重算”）。第一轮在 352 个 Excel 存过的工作簿上原生跑了能跑的候选，没有一个全过：Formulon（C++）工作簿全对的最多（315/352，单元格 103735/104347），其次 IronCalc（Rust，268/352）、formualizer（Rust，174/352）、Apache POI（Java，127/352）、excelize（Go，93/352）与 Univer（JavaScript，见它的 `why`）；LibreOffice 只能经 Office 转换服务逐个文件转换。各自差在哪写在每个候选的 `why`。
+还在比（`candidates.yaml` 的部分“重算”）。第一轮在 352 个 Excel 存过的工作簿上原生跑了能跑的候选，没有一个全过：Formulon（C++）工作簿全对的最多（315/352，单元格 103735/104347），其次 IronCalc（Rust，268/352）、Univer（JavaScript，180/352）、formualizer（Rust，174/352）、Apache POI（Java，127/352）、excelize（Go，93/352）；LibreOffice 只能经 Office 转换服务逐个文件转换。各自差在哪写在每个候选的 `why`。
 
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`；报“可以测了”之前跑 `gearbench -check <部分名>…`。`bench/` 的分工：
 

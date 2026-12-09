@@ -329,9 +329,11 @@ func corpusCase(b []byte) (excelCase, error) {
 			g        rng
 			excluded bool
 			dynamic  bool
+			formula  string
 		}
 		var arrays []arr
 		exclShared := map[string]bool{}
+		sharedText := map[string]string{} // a shared group's formula, for the tolerance of the cells deriving it
 		for _, ix := range cells {
 			cell := xmlText[ix[0]:ix[1]]
 			fm := reF.FindStringSubmatch(cell)
@@ -340,12 +342,13 @@ func corpusCase(b []byte) (excelCase, error) {
 			}
 			fa := attrs(fm[1])
 			ex := reExcl.MatchString(text(fm[2])) || reExtRef.MatchString(fm[2]) || fa["t"] == "dataTable"
-			if fa["t"] == "shared" && fm[2] != "" && ex {
-				exclShared[fa["si"]] = true
+			if fa["t"] == "shared" && fm[2] != "" {
+				exclShared[fa["si"]] = exclShared[fa["si"]] || ex
+				sharedText[fa["si"]] = text(fm[2])
 			}
 			if fa["t"] == "array" && fa["ref"] != "" {
 				ca := attrs(cell[:strings.Index(cell, ">")])
-				arrays = append(arrays, arr{parseRange(fa["ref"]), ex, dynamic && ca["cm"] != ""})
+				arrays = append(arrays, arr{parseRange(fa["ref"]), ex, dynamic && ca["cm"] != "", text(fm[2])})
 			}
 		}
 		inArray := func(r, c int) (arr, bool) {
@@ -423,12 +426,25 @@ func corpusCase(b []byte) (excelCase, error) {
 					res["spill"] = fa["ref"]
 				}
 			}
-			ec.cells = append(ec.cells, res)
+			calc := ftext
+			switch {
+			case fm != nil && fa["t"] == "shared" && ftext == "":
+				calc = sharedText[fa["si"]]
+			case fm == nil:
+				calc = a.formula
+			}
+			ec.cells = append(ec.cells, withTolerance(res, calc))
 			out := cell
 			if vm != nil {
 				out = strings.Replace(out, vm[0], "", 1)
 			}
 			out = reVEmpty.ReplaceAllString(out, "")
+			// The cell's type describes the cached value: without the value it goes too, as when a producer writes
+			// a formula it has not calculated (a t="e" or t="str" with no <v> is refused by some readers).
+			if t, ok := ca["t"]; ok {
+				e := strings.Index(out, ">")
+				out = strings.Replace(out[:e], ` t="`+t+`"`, "", 1) + out[e:]
+			}
 			nb.WriteString(out)
 		}
 		nb.WriteString(xmlText[last:])

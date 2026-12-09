@@ -12,16 +12,26 @@ import (
 )
 
 // The examples of Microsoft's function reference (tests/sources/microsoft/examples.json, written by extract.py
-// there): each table is pasted at A1 of an empty sheet, as the pages say, and every formula row becomes one case
-// with the result the page prints. The page shows results formatted, so a number is compared as shown: the
+// there: the input cells the formulas use, the formulas and the printed results, without the pages' prose): each
+// table's inputs go at their places from A1 of an empty sheet, as the pages say, and every formula row becomes one
+// case with the result the page prints. The page shows results formatted, so a number is compared as shown: the
 // formula is wrapped in ROUND to the decimals shown (two more for a percentage), a date in INT. Results the
 // pages show in a way that cannot be read back as one value (several values, times, prose) are left out, as are
 // rows listed in skipped with the reason.
 
 type msPage struct {
-	Functions []string     `json:"functions"`
-	URL       string       `json:"url"`
-	Tables    [][][]string `json:"tables"`
+	Functions []string  `json:"functions"`
+	URL       string    `json:"url"`
+	Tables    []msTable `json:"tables"`
+}
+
+type msTable struct {
+	Cells    map[string]string `json:"cells"`
+	Examples []struct {
+		Row     int    `json:"row"`
+		Formula string `json:"formula"`
+		Result  string `json:"result"`
+	} `json:"examples"`
 }
 
 // skipped are the example rows that cannot be cases, by page and formula, with the reason.
@@ -239,54 +249,27 @@ func microsoftCases(sources string) ([]m, error) {
 	return out, nil
 }
 
-func tableCases(p msPage, rows [][]string, functions map[string]string) []m {
+func tableCases(p msPage, t msTable, functions map[string]string) []m {
 	var data []m
-	type frow struct {
-		row             int
-		formula, result string
-	}
-	var formulas []frow
-	resultCol := -1
-	for i, r := range rows {
-		n := i + 1
-		if len(r) > 0 && r[0] == "Formula" {
-			resultCol = -1
-			for j, h := range r {
-				if strings.Contains(h, "Result") {
-					resultCol = j
-				}
-			}
-			continue // the header row of the formulas is not pasted: the pages treat those cells as empty
-		}
-		if resultCol >= 0 && len(r) > 0 && strings.HasPrefix(r[0], "=") {
-			res := ""
-			if resultCol < len(r) {
-				res = r[resultCol]
-			}
-			formulas = append(formulas, frow{n, formulaText(r[0]), res})
-			continue
-		}
-		for j, s := range r {
-			if strings.TrimSpace(s) != "" {
-				data = append(data, input(colName(j+1)+strconv.Itoa(n), s))
-			}
-		}
+	for ref, s := range t.Cells {
+		data = append(data, input(ref, s))
 	}
 	var out []m
-	for _, f := range formulas {
-		key := p.URL + " " + f.formula
+	for _, f := range t.Examples {
+		formula0 := formulaText(f.Formula)
+		key := p.URL + " " + formula0
 		if _, skip := skipped[key]; skip {
 			usedSkips[key] = true
 			continue
 		}
-		if !callsOnlyFunctions(f.formula, functions) {
+		if !callsOnlyFunctions(formula0, functions) {
 			continue
 		}
-		formula, want, ok := expected(f.formula, f.result)
+		formula, want, ok := expected(formula0, f.Result)
 		if !ok {
 			continue
 		}
-		ref := "A" + strconv.Itoa(f.row)
+		ref := "A" + strconv.Itoa(f.Row)
 		cells := append(append([]m{}, data...), m{"ref": ref, "formula": formula})
 		var cellsAny []any
 		for _, c := range sortedCells(cells) {
@@ -296,8 +279,9 @@ func tableCases(p msPage, rows [][]string, functions map[string]string) []m {
 		for k, v := range want {
 			res[k] = v
 		}
+		res = withTolerance(res, formula)
 		out = append(out, m{
-			"note":     fmt.Sprintf("%s example =%s, shown as %s", strings.Join(p.Functions, ", "), f.formula, f.result),
+			"note":     fmt.Sprintf("%s example =%s, shown as %s", strings.Join(p.Functions, ", "), formula0, f.Result),
 			"source":   p.URL,
 			"sheets":   []any{m{"name": "Sheet1", "cells": cellsAny}},
 			"valid":    true,

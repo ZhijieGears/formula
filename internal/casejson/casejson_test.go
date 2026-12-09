@@ -123,3 +123,30 @@ func TestForBuildTakesTheExpectedValuesWithoutAnOptionalPart(t *testing.T) {
 		t.Errorf("with heic built: %v, want %v", with, want)
 	}
 }
+
+func TestToleranceComparesNumbersOfItsObjectWithin(t *testing.T) {
+	want := map[string]any{"tolerance": json.Number("1e-7"), "type": "number", "value": "0.1",
+		"inner": map[string]any{"x": json.Number("1")}, "n": json.Number("100")}
+	for _, c := range []struct {
+		name string
+		got  string
+		same bool
+	}{
+		{"exact", `{"type": "number", "value": "0.1", "inner": {"x": 1}, "n": 100}`, true},
+		{"text number within", `{"type": "number", "value": "0.100000009", "inner": {"x": 1}, "n": 100}`, true},
+		{"text number beyond", `{"type": "number", "value": "0.10000002", "inner": {"x": 1}, "n": 100}`, false},
+		{"number within", `{"type": "number", "value": "0.1", "inner": {"x": 1}, "n": 100.000001}`, true},
+		{"text that is not a number", `{"type": "numbes", "value": "0.1", "inner": {"x": 1}, "n": 100}`, false},
+		{"nested objects compare exactly", `{"type": "number", "value": "0.1", "inner": {"x": 1.00000001}, "n": 100}`, false},
+		{"number against text", `{"type": "number", "value": 0.1, "inner": {"x": 1}, "n": 100}`, false},
+		{"the result has no tolerance member", `{"type": "number", "value": "0.1", "inner": {"x": 1}, "n": 100, "tolerance": 1e-7}`, false},
+	} {
+		var got map[string]any
+		if err := Decode([]byte(c.got), &got); err != nil {
+			t.Fatal(err)
+		}
+		if Same(got, want) != c.same {
+			t.Errorf("%s: Same = %v, want %v", c.name, !c.same, c.same)
+		}
+	}
+}

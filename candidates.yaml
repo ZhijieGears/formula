@@ -6,12 +6,17 @@ functions:
       status: 进行中
       note: >-
         calculate：工作簿（xlsx）、请求里的单元格，或两者叠加，全部公式照 Excel 重算，按契约给出值（数字取 15 位有效数字）、循环引用、
-        动态数组的溢出范围与算不了的函数。用例 752 个（tests/cases/calculate.json，由 tests/make 生成）：352 个是 Excel 存过的工作簿
+        动态数组的溢出范围与算不了的函数。用例 12368 个（tests/cases/calculate.json，由 tests/make 生成）：352 个是 Excel 存过的工作簿
         （IronCalc 0.9.1 与 Apache POI 5.5.1 的测试工作簿，docProps/app.xml 是 Microsoft Excel），期望值是 Excel 缓存在里面的
-        104347 个公式结果，送去的文件去掉了这些缓存；390 个是 Microsoft 函数参考页的例子（按页面印的结果，ROUND 到印出的位数）；
-        10 个是日期系统、循环引用与迭代、溢出、outputs 与坏文件。依赖时间、随机、机器、服务与透视表的函数（tests/make/excel.go 的
-        excluded）不测：它们与它们的数组范围换成 Excel 的缓存值，用到它们的公式照测。
-        第一轮的适配（工作簿全对的个数，与单元格全对的个数）是在这些输入上用各候选原生跑出来的，见各候选的 why；没有一个全过。
+        104347 个公式结果，送去的文件去掉了这些缓存（连同单元格的类型）；390 个是 Microsoft 函数参考页的例子（只存输入、公式、印出的结果与
+        网址，按印出的位数 ROUND）；11616 个是 Formulon v0.19.0 的 Excel oracle 在 Mac Excel 365 en-US 上取得的结果（Apache-2.0，
+        tests/sources/formulon 带 LICENSE 与 NOTICE）；10 个是日期系统、循环引用与迭代、溢出、outputs 与坏文件。依赖时间、随机、机器、
+        服务与透视表的函数（tests/make/excel.go 的 excluded）不测：它们与它们的数组范围换成 Excel 的缓存值，用到它们的公式照测。
+        数字按 15 位有效数字精确比；结果取决于近似在哪里停下的函数按相对容差比（tests/make/tolerance.go 写明每个的容差与理由：
+        IRR、RATE、XIRR 照 Microsoft 写明的收敛精度，贝塞尔函数与迭代求解的反分布函数、YIELD、ODDFYIELD 照算法的精度）。
+        第一轮的适配（工作簿全对的个数，与单元格全对的个数）是在 352 个工作簿上用各候选原生跑出来的，见各候选的 why；没有一个全过。
+        Formulon 用 IronCalc 的测试工作簿做过自己的 oracle（它的 tests/oracle/external/ironcalc），所以另看 POI 的 106 个与
+        Microsoft 的例子：那里它也领先。
       refs:
         - {title: "ECMA-376 Part 1 18.17 Formulas（SpreadsheetML 的公式语法与计算）", url: https://ecma-international.org/publications-and-standards/standards/ecma-376/}
         - {title: "[MS-XLSX] Excel (.xlsx) Extensions：_xlfn. 前缀、动态数组的单元格元数据", url: https://learn.microsoft.com/en-us/openspecs/office_standards/ms-xlsx/}
@@ -25,20 +30,20 @@ functions:
         - {title: IronCalc 0.9.1 的 Excel 测试工作簿（用例来源）, url: https://github.com/ironcalc/IronCalc/tree/v0.9.1/xlsx/tests}
         - {title: Apache POI 5.5.1 的测试工作簿（用例来源）, url: https://github.com/apache/poi/tree/REL_5_5_1/test-data/spreadsheet}
       search:
-        standard: [Microsoft Excel]
-        complete: [LibreOffice Calc, formualizer, IronCalc, Apache POI]
-        used: [Apache POI, excelize, HyperFormula, LibreOffice Calc]
-        best: {go: [excelize], rust: [IronCalc, formualizer], c_cpp: [LibreOffice Calc, Gnumeric], python: [formulas, pycel, xlcalculator], java: [Apache POI], javascript: [HyperFormula, "@formulajs/formulajs", fast-formula-parser]}
-        new: [formualizer, IronCalc]
-        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, NuGet, GitHub, docs.oasis-open.org, support.microsoft.com, kb知识库]
+        standard: [Microsoft Excel, Microsoft Graph Excel API]
+        complete: [Formulon, LibreOffice Calc, IronCalc, formualizer, Apache POI, Aspose.Cells, SpreadsheetGear]
+        used: [Apache POI, excelize, Univer, HyperFormula, LibreOffice Calc, ClosedXML, NPOI]
+        best: {go: [excelize], rust: [IronCalc, formualizer], c_cpp: [Formulon, LibreOffice Calc, Gnumeric], python: [formulas, pycel, xlcalculator, koala2], java: [Apache POI], javascript: [Univer, HyperFormula, "@formulajs/formulajs", fast-formula-parser, xlsx-calc]}
+        new: [Formulon, formualizer, IronCalc, visi, sheetkit, Cellwright.Formulas, CellRune]
+        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, NuGet, GitHub, docs.oasis-open.org, support.microsoft.com, learn.microsoft.com, kb知识库]
       candidates:
         - {name: Microsoft Excel, project: https://www.microsoft.com/microsoft-365/excel, version: Microsoft 365, lang: c_cpp, license: proprietary, roles: [reference], fit: {extras: 全部函数、数据类型、Power Query、透视表, released: none, commits: none, license_use: none, deploy: 闭源的桌面与网页程序，只在 Windows 与 macOS 上跑, vulns: none}, why: "规范上的参照：它存进工作簿的缓存值就是用例的期望值（352 个工作簿、104347 个单元格）；本机没有，不能当实现，也不能放进项目"}
         - {name: IronCalc, project: https://github.com/ironcalc/IronCalc, version: 0.9.1, lang: rust, license: MIT OR Apache-2.0, fit: {extras: 界面与协同编辑、按语言的函数名与区域格式, released: "2026-10-21", commits: 1650, license_use: project, deploy: "Rust crate（ironcalc 读写 xlsx，ironcalc_base 计算），能编成 WASM；带 chrono、regex、quick-xml 等", vulns: none}, why: "第一轮最好：工作簿 268/352 全对（它自己的 199/246、POI 的 69/106），单元格 95317/104347；Microsoft 例子 363/390。差在：结构化引用（表）整个读不进（StructuredRefs-lots-with-lookups.xlsx 0/7274）、TEXT 的数字格式、贝塞尔与统计分布、IRR、RATE、XIRR 的末几位、NETWORKDAYS.INTL 的文本日期假日、DROP 的错误值；没有迭代计算"}
         - {name: formualizer, project: https://github.com/psu3d0/formualizer, version: 0.17.0, lang: rust, license: MIT OR Apache-2.0, fit: {extras: 增量重算、按列的 Arrow 存储、LET 与 LAMBDA、Python 与 WASM 的绑定、recalc 命令行, released: "2026-12-04", commits: 2292, license_use: project, deploy: "Rust crate（formualizer，带 xlsx 读写），能编成 WASM；依赖多（arrow、chrono）", vulns: none}, why: "工作簿 174/352 全对（IronCalc 的 96/246、POI 的 78/106，两边都没有偏向），单元格 79368/104347；Microsoft 例子 362/390。差在：DATE 与 TIME 的多数用例、MMULT、MINVERSE、ODDF*、COUP* 系列算不了（#NAME?），VLOOKUP、IF 在大工作簿上出错，CELL 读不进"}
         - {name: excelize, project: https://github.com/qax-os/excelize, version: v2.11.1, lang: go, license: BSD-3-Clause, fit: {extras: 读写 xlsx 的全部部件（样式、图表、透视表）, released: "2026-11-02", commits: 150, license_use: project, deploy: Go 库，进程内；CalcCellValue 逐个单元格递归求值, vulns: none}, why: "工作簿 93/352 全对，单元格 80893/104347；Microsoft 例子 342/390。CalcCellValue 一次算一个单元格、没有依赖图与重算顺序，没有动态数组、溢出与迭代；REPT 不守 32767 个字符的上限（一个用例造出 6 亿字符）；数字格式、错误值与 Excel 不同的多"}
         - {name: Apache POI, project: https://github.com/apache/poi, version: 5.5.1, lang: java, license: Apache-2.0, fit: {extras: xls（BIFF8）与 xlsx 的读写, released: "2025-11-26", commits: 828, license_use: project, deploy: JVM，要单独的服务（约 30 MB 的 jar）, vulns: none}, why: "工作簿 127/352 全对（它自己的 83/106、IronCalc 的 44/246），单元格 63184/104347；Microsoft 例子 238/390。新函数多半 NotImplementedException，WORKDAY.INTL 的工作簿算不完（120 s 超时）；没有动态数组与迭代；要单独起 JVM 服务"}
-        - {name: LibreOffice Calc, project: https://www.libreoffice.org/, version: 26.2.6.3, lang: c_cpp, license: MPL-2.0, fit: {extras: ODF、全部的 Calc 函数、迭代计算, released: none, commits: 10565, license_use: project, deploy: "headless 的 soffice（几百 MB），每次转换秒级；部署已有的 Office 转换基础服务就是它", vulns: none}, why: "强制重算后读回：IronCalc 的工作簿 49/246 全对，单元格约 88%；POI 的工作簿 78/106 全对（未去缓存的原文件上量）；Microsoft 例子 216/390（新函数要 _xlfn. 前缀，有的读不进）。只能经 Office 转换服务按文件转换再读缓存值，每个文件秒级，给不出循环引用与算不了的函数；352 个工作簿一次转换 50 分钟没转完"}
-        - {name: HyperFormula, project: https://github.com/handsontable/hyperformula, version: 4.0.0, lang: javascript, license: GPL-3.0-only OR commercial, fit: {extras: 撤销、命名表达式、自定义函数, released: "2026-12-02", commits: 212, license_use: none, deploy: Node.js，要单独的服务；不读 xlsx, vulns: none}, why: 许可是 GPLv3 或商业许可，不能放进项目，也不能当蓝本；不读 xlsx}
+        - {name: LibreOffice Calc, project: https://www.libreoffice.org/, version: 26.2.6.3, lang: c_cpp, license: "MPL-2.0（部分 LGPL-3.0-or-later）", fit: {extras: ODF、全部的 Calc 函数、迭代计算, released: none, commits: 10565, license_use: project, deploy: "headless 的 soffice（几百 MB），每次转换秒级；部署已有的 Office 转换基础服务就是它", vulns: none}, why: "强制重算后读回：IronCalc 的工作簿 49/246 全对，单元格约 88%；POI 的工作簿 78/106 全对（未去缓存的原文件上量）；Microsoft 例子 216/390（新函数要 _xlfn. 前缀，有的读不进）。只能经 Office 转换服务按文件转换再读缓存值，每个文件秒级，给不出循环引用与算不了的函数；352 个工作簿一次转换 50 分钟没转完"}
+        - {name: HyperFormula, project: https://github.com/handsontable/hyperformula, version: 4.0.0, lang: javascript, license: proprietary, fit: {extras: 撤销、命名表达式、自定义函数, released: "2026-12-02", commits: 212, license_use: none, deploy: Node.js，要单独的服务；不读 xlsx, vulns: none}, why: 4.0.0 起是专有许可（LICENSE.txt：只能按与 Handsoncode 签的许可协议用），之前的版本是 GPLv3；不能放进项目，也不能当蓝本；不读 xlsx}
         - {name: formulas, project: https://github.com/vinci1it2000/formulas, version: 1.3.4, lang: python, license: EUPL-1.1, fit: {extras: 把工作簿编成计算图、导出, released: "2026-03-11", commits: 12, license_use: none, deploy: Python 包，要单独的服务, vulns: none}, why: EUPL 是 copyleft 许可，不在允许的宽松许可里；纯 Python 逐值解释执行，比编译型的实现慢一个量级}
         - {name: pycel, project: https://github.com/dgorissen/pycel, version: 1.0b30, lang: python, license: GPL-3.0, fit: {extras: none, released: "2021-10-13", commits: 75, license_use: none, deploy: Python 包，要单独的服务, vulns: "GHSA-pw67-xjhq-389w, PYSEC-2025-177"}, why: GPLv3，当前版本有未修的漏洞，最近的发布在 2021 年}
         - {name: xlcalculator, project: https://github.com/bradbase/xlcalculator, version: 0.5.0, lang: python, license: MIT, fit: {extras: none, released: "2023-02-06", commits: 0, license_use: project, deploy: Python 包，要单独的服务, vulns: none}, why: 近一年没有提交，最近的发布在 2023 年；函数只有一百多个；纯 Python 逐值解释执行}
@@ -48,3 +53,23 @@ functions:
         - {name: xuri/efp, project: https://github.com/xuri/efp, version: v0.0.2, lang: go, license: BSD-3-Clause, fit: {extras: none, released: "2026-09-21", commits: 3, license_use: project, deploy: Go 库，进程内, vulns: none}, why: 只把公式切成记号（excelize 用它），不求值；自己写时可以当分词的起点}
         - {name: ClosedXML, project: https://github.com/ClosedXML/ClosedXML, version: 0.105.1, lang: csharp, license: MIT, fit: {extras: 读写 xlsx, released: "2026-07-25", commits: 323, license_use: project, deploy: .NET，要单独的服务, vulns: none}, why: 计算引擎的函数少（约两百个），没有动态数组；为它单独起 .NET 服务部署成本不相称}
         - {name: NPOI, project: https://github.com/nissl-lab/npoi, version: 2.8.1-rc2, lang: csharp, license: Apache-2.0, fit: {extras: xls 与 xlsx 的读写, released: "2026-09-22", commits: 671, license_use: project, deploy: .NET，要单独的服务, vulns: none}, why: Apache POI 的 .NET 移植，计算引擎同源，POI 已经跑过；还要单独起 .NET 服务}
+        - {name: Formulon, project: https://github.com/libraz/formulon, version: v0.19.0, lang: c_cpp, license: Apache-2.0, fit: {extras: "xlsb、条件格式、透视表刷新、图表、打印分页、28 个按地区的 Excel 行为配置、LET 与 LAMBDA、REGEX*", released: "2026-11-22", commits: 3330, license_use: project, deploy: "C++17 库（读写 xlsx 与 xlsb），官方有 Emscripten 的 WASM（浏览器与 Node）、Python 包与原生命令行（linux-x64 15 MB）；依赖 miniz、pugixml、pcre2、double-conversion；引擎用 -fno-exceptions -fno-rtti 编译", vulns: none}, why: "第一轮最好：工作簿 315/352 全对（IronCalc 的 225/246、POI 的 90/106），单元格 103735/104347（POI 的 26951/27485）；Microsoft 例子 378/401（同一批输入上 IronCalc 363、formualizer 362）。它把 IronCalc 的测试工作簿当作自己的 oracle 之一，所以 IronCalc 那一半偏向它；POI 与 Microsoft 的例子与它无关，那里也领先。差在：TEXT 的少见数字格式（POI 的 NumberFormat*Tests 共 452 个单元格）、超大参数的 TAN、COT、SIN 末几位、几个旧版 Excel 存的错误值（#VALUE! 而它给 #CALC!）、Strict OOXML 的三个文件读不进。用原生命令行 formulon dump --view values 量，输入同上"}
+        - {name: Univer, project: https://github.com/dream-num/univer, version: 1.6.3, lang: javascript, license: Apache-2.0, fit: {extras: 协同编辑的表格界面、文档与幻灯片, released: "2026-12-05", commits: 1485, license_use: project, deploy: "Node.js（@univerjs/engine-formula 加 sheets、sheets-formula），要单独的服务；开源版不读 xlsx（导入导出在付费的 Univer Pro）", vulns: none}, why: "UNIVER_WHY"}
+        - {name: Microsoft Graph Excel API, project: https://learn.microsoft.com/en-us/graph/api/resources/excel, version: v1.0, lang: c_cpp, license: proprietary, fit: {extras: 就是 Excel 的计算引擎, released: none, commits: none, license_use: none, deploy: 云服务，要 Microsoft 365 的租户与账号，工作簿要先放进 OneDrive 或 SharePoint, vulns: none}, why: Excel 本身的远程接口（Office.js 的 Excel JavaScript API 同理，要在 Excel 里跑），可以当参照，但要 Microsoft 365 订阅与把文件传到微软的云上，不能放进项目、也不能在本机或 CI 里跑}
+        - {name: Aspose.Cells, project: https://products.aspose.com/cells/, lang: csharp, why: 商业许可，不能放进项目}
+        - {name: SpreadsheetGear, project: https://www.spreadsheetgear.com/, lang: csharp, why: 商业许可，不能放进项目}
+        - {name: MESCIUS SpreadJS 与 GcExcel, project: https://developer.mescius.com/, lang: javascript, why: 商业许可，不能放进项目}
+        - {name: Syncfusion XlsIO, project: https://www.syncfusion.com/document-processing/excel-framework, lang: csharp, why: 商业许可（社区许可有营收上限），不能放进项目}
+        - {name: GemBox.Spreadsheet, project: https://www.gemboxsoftware.com/spreadsheet, lang: csharp, why: 商业许可，不能放进项目}
+        - {name: DevExpress Spreadsheet, project: https://www.devexpress.com/products/net/office-file-api/, lang: csharp, why: 商业许可，不能放进项目}
+        - {name: Telerik RadSpreadProcessing, project: https://www.telerik.com/document-processing-libraries, lang: csharp, why: 商业许可，不能放进项目}
+        - {name: FlexCel, project: https://www.tmssoftware.com/site/flexcelnet.asp, lang: csharp, why: 商业许可，不能放进项目}
+        - {name: EPPlus, project: https://github.com/EPPlusSoftware/EPPlus, lang: csharp, why: 5 版起是 Polyform Noncommercial 加商业许可，不能放进项目}
+        - {name: koala2, project: https://github.com/vallettea/koala, lang: python, why: GPL-3.0，不能放进项目，也不能当蓝本；多年没有维护}
+        - {name: xlsx-calc, project: https://github.com/fabiooshiro/xlsx-calc, lang: javascript, why: 在 SheetJS 的工作簿对象上算公式，函数少、没有动态数组；最近的发布在 2024 年}
+        - {name: unioffice formula, project: https://github.com/unidoc/unioffice, lang: go, why: unioffice 的 formula 包，函数少；unioffice 要 UniDoc 的商业许可证密钥才能用}
+        - {name: go-ods, project: https://github.com/AlexJarrah/go-ods, lang: go, why: 读写 ODS 的库，不重算公式，也不读 xlsx}
+        - {name: Cellwright.Formulas, project: https://www.nuget.org/packages/Cellwright.Formulas, lang: csharp, why: 新出的 .NET 公式库，要单独起 .NET 服务；Formulon 已经 315/352，没有它会更好的迹象}
+        - {name: CellRune, project: https://www.nuget.org/packages/CellRune, lang: csharp, why: 新出的 .NET 表格库，要单独起 .NET 服务；Formulon 已经 315/352，没有它会更好的迹象}
+        - {name: sheetkit, project: https://github.com/Nebu1eto/sheetkit, lang: rust, why: 以读写 xlsx 为主（sheetkit-core 1.2.0），公式求值是附带的；Formulon 已经 315/352，没有它会更好的迹象}
+        - {name: visi, project: https://github.com/albert-yu/visi, lang: rust, why: visi-core 0.4.1，2026-07 才开始的命令行工具，没有与 Excel 结果对照的测试集；Formulon 已经 315/352，没有它会更好的迹象}

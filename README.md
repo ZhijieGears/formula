@@ -16,9 +16,11 @@
 
 `tests/cases/calculate.json` 由 `go run ./tests/make tests` 生成，期望值都不来自实现：
 
-- **Excel 存过的工作簿**（`tests/sources/excel/`，352 个）：IronCalc 0.9.1 的测试工作簿（`ironcalc/`，MIT OR Apache-2.0）与 Apache POI 5.5.1 的测试工作簿（`poi/`，Apache-2.0），只收 `docProps/app.xml` 写着 Microsoft Excel（含 Mac、Online、Android 版）且不是手动计算的。Excel 存盘前算过全部公式，单元格里缓存的就是 Excel 的结果：生成器把它们（含数组范围里的）从送去的文件里去掉，写成期望值，每个用例的 `source` 是那个工作簿在上游的地址。依赖时间、随机、机器、外部服务、加载项、透视表与模拟运算表的函数（`tests/make/excel.go` 的 `excluded`）与引用外部工作簿的公式不测：它们换成存着 Excel 结果的常量，用到它们的公式照测。
-- **Microsoft 函数参考的例子**（`tests/sources/microsoft/`，`extract.py` 从各函数的参考页取出例子表）：每张表照页面说的贴在 A1，每行公式一个用例，期望值是页面印的结果；页面印的是格式化后的数，所以公式套上 `ROUND` 到印出的位数（百分数多两位）、日期套上 `INT`。读不回一个值的结果（几个值、时间、一段解释）不收；调用页面里别处定义的名字（LAMBDA 的名字、数据类型的方法）的不收；`tests/make/microsoft.go` 的 `skipped` 写明另外三行为什么不收。
+- **Excel 存过的工作簿**（`tests/sources/excel/`，352 个）：IronCalc 0.9.1 的测试工作簿（`ironcalc/`，MIT OR Apache-2.0）与 Apache POI 5.5.1 的测试工作簿（`poi/`，Apache-2.0），只收 `docProps/app.xml` 写着 Microsoft Excel（含 Mac、Online、Android 版）且不是手动计算的。Excel 存盘前算过全部公式，单元格里缓存的就是 Excel 的结果：生成器把它们（含数组范围里的）连同单元格的类型（`t`，没有值时它不再成立）从送去的文件里去掉，写成期望值，每个用例的 `source` 是那个工作簿在上游的地址。依赖时间、随机、机器、外部服务、加载项、透视表与模拟运算表的函数（`tests/make/excel.go` 的 `excluded`）与引用外部工作簿的公式不测：它们换成存着 Excel 结果的常量，用到它们的公式照测。
+- **Microsoft 函数参考的例子**（`tests/sources/microsoft/`，`extract.py` 从各函数的参考页取出例子表）：只存数据——公式用到的输入单元格、公式、页面印的结果与页面的网址，页面的说明文字（表头、Description 列、结果后面的解释）不存。每张表的输入照页面说的放在从 A1 起的位置，每行公式一个用例，期望值是页面印的结果；页面印的是格式化后的数，所以公式套上 `ROUND` 到印出的位数（百分数多两位）、日期套上 `INT`。读不回一个值的结果（几个值、时间、一段解释）不收；调用页面里别处定义的名字（LAMBDA 的名字、数据类型的方法）的不收；`tests/make/microsoft.go` 的 `skipped` 写明另外三行为什么不收。
+- **Formulon 的 Excel oracle**（`tests/sources/formulon/`，Formulon v0.19.0 的 `tests/oracle/targets/mac-365-en_US/golden`，Apache-2.0，`LICENSE` 与 `NOTICE` 放在旁边）：Formulon 的维护者在 Mac Excel 365（en-US）里把每个公式输进新工作簿的 Z1（或它写的单元格）、先填好 setup 的单元格，读回 Excel 的结果。每个成为一个用例，`outputs` 只要公式的单元格或溢出范围（setup 里的公式只是输入）。没有期望值的、调用 `excluded` 里的函数或 ENCODEURL（Mac 版 Excel 没有它，答 `#NAME?`）的、带合并单元格的（契约的单元格写不出）不收（`tests/make/formulon.go`）。
 - **行为**（`tests/make/semantics.go`）：1900 与 1904 日期系统、循环引用与迭代、溢出与 `#SPILL!`、`outputs`、不能用的文件；出处是 Microsoft 讲这些行为的文章，只由契约定的写 `reference`。
+- **数字怎样比**：结果按 15 位有效数字精确比；结果取决于近似在哪里停下的函数（IRR、RATE、XIRR 照 Microsoft 写明的收敛精度，贝塞尔函数、迭代求解的反分布函数、YIELD 与 ODDFYIELD 照算法的精度），用到它们的公式在期望的单元格上带 `tolerance`（相对容差，`internal/casejson` 的 `Tolerance`），每个函数的容差与理由在 `tests/make/tolerance.go`。
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。改了契约后跑 `go generate ./gen/...`，再 `go mod tidy`：骨架没有操作，`gen/` 不引用 `github.com/go-faster/errors` 与 `github.com/go-faster/jx`，它们在 `go.mod` 里是 `// indirect`；第一个操作生成后 `gen/` 直接引用它们，`go mod tidy` 把它们改成直接依赖，不提交这一步 gearcheck 的整洁检查就失败。
 - 各语言的实现都要通过的用例：`tests/cases/<操作>.json`，一个操作一个文件（`operation`、`cases`）。每个用例是一批里的一项：`params` 是整批共用的参数，`gear_test.go` 的 `batch` 写明哪几个字段组成请求里的一项（`a_text:a` 把用例的 `a_text` 放进那一项的 `a`；只写一个不带 `:` 的字段时，那一项就是这个字段的值本身），其余字段是这一项的结果；`batch` 的字段为空时，用例的 `request` 是整个请求，其余字段是整个响应。`note` 是用例的说明，不参与比较。用例里的数读成 `json.Number`，保留原文（`1.10` 不变成 `1.1`）原样发出；结果与用例按数值精确比、不按写法（`1.1` 等于 `1.10`，超出 float64 精度的整数也分得开）——读与比只在 `internal/casejson`，`gear_test.go` 与 `bench/` 都用它。同一组 `params` 的用例合成一批发出，超过契约里那个字段的 `maxItems` 时分成几批。
@@ -45,7 +47,7 @@
 
 ## 候选与选择
 
-还在比（`candidates.yaml` 的部分“重算”）。第一轮在全部用例的输入上原生跑了五个能跑的候选，没有一个全过：IronCalc（Rust）工作簿全对的最多（268/352），其次 formualizer（Rust，174/352）、Apache POI（Java，127/352）、excelize（Go，93/352）；LibreOffice 只能经 Office 转换服务逐个文件转换。各自差在哪写在每个候选的 `why`。
+还在比（`candidates.yaml` 的部分“重算”）。第一轮在 352 个 Excel 存过的工作簿上原生跑了能跑的候选，没有一个全过：Formulon（C++）工作簿全对的最多（315/352，单元格 103735/104347），其次 IronCalc（Rust，268/352）、formualizer（Rust，174/352）、Apache POI（Java，127/352）、excelize（Go，93/352）与 Univer（JavaScript，见它的 `why`）；LibreOffice 只能经 Office 转换服务逐个文件转换。各自差在哪写在每个候选的 `why`。
 
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`；报“可以测了”之前跑 `gearbench -check <部分名>…`。`bench/` 的分工：
 

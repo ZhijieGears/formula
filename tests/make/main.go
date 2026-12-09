@@ -6,6 +6,7 @@
 //   - excel.go: workbooks last saved by Microsoft Excel, whose cached values are Excel's results (source: the
 //     workbook's address upstream);
 //   - microsoft.go: the examples of Microsoft's function reference with the results it prints (source: the page);
+//   - formulon.go: the goldens Formulon's oracle captured from Mac Excel 365 en-US (source: the golden file);
 //   - semantics.go: date systems, circular references, spilling, outputs and unusable files (source: Microsoft's
 //     article on the behaviour, or reference for what only the contract defines).
 package main
@@ -50,6 +51,13 @@ func run(dir string) error {
 		return err
 	}
 	for _, c := range ms {
+		cases = append(cases, c)
+	}
+	fo, err := formulonCases(path.Join("tests", "sources"))
+	if err != nil {
+		return err
+	}
+	for _, c := range fo {
 		cases = append(cases, c)
 	}
 	for _, c := range semanticCases() {

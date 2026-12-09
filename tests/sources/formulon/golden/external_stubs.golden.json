@@ -1,0 +1,137 @@
+{
+  "suite": "external_stubs",
+  "description": "Unavailable host-service / connection stubs. These functions are recognized by name and arity, but Formulon deliberately returns a deterministic unavailable surface because the required service, network client, runtime, or OLAP connection is outside the pure calculation engine. Real implementations (ARRAYTOTEXT/FILTERXML), environment-bound functions (INFO/CELL), and real lazy forms (GETPIVOTDATA/PHONETIC) are intentionally not part of this suite.",
+  "environment": {
+    "excel_version": "16.113.4",
+    "excel_locale": "en-US",
+    "date1904": false,
+    "iterative": false,
+    "generated_at": "2026-10-17T20:18:43Z"
+  },
+  "tolerance": {
+    "abs": 0.0,
+    "rel": 0.0
+  },
+  "cases": [
+    {
+      "id": "external_stub_image",
+      "formula": "=IMAGE(\"https://example.com/img.png\")",
+      "setup": {},
+      "skipped": "IMAGE fetches a network image; Formulon does no network I/O and stubs to #VALUE!. Oracle parity requires an embedded image client."
+    },
+    {
+      "id": "external_stub_py",
+      "formula": "=PY(\"import math\")",
+      "setup": {},
+      "skipped": "PY runs Python in the cloud; Formulon does not embed a Python runtime and stubs to #NAME?. Oracle parity requires the Microsoft 365 PY service."
+    },
+    {
+      "id": "external_stub_rtd",
+      "formula": "=RTD(\"server\", \"topic\", \"p1\")",
+      "setup": {},
+      "expect": {
+        "kind": "error",
+        "code": "#N/A"
+      }
+    },
+    {
+      "id": "external_stub_stockhistory",
+      "formula": "=STOCKHISTORY(\"MSFT\", DATE(2024,1,1))",
+      "setup": {},
+      "skipped": "STOCKHISTORY pulls live market data; Formulon does no network I/O. Oracle parity requires Microsoft 365 stock data subscription."
+    },
+    {
+      "id": "external_stub_webservice",
+      "formula": "=WEBSERVICE(\"https://example.com\")",
+      "setup": {},
+      "expect": {
+        "kind": "error",
+        "code": "#NAME?"
+      }
+    },
+    {
+      "id": "external_stub_copilot",
+      "formula": "=COPILOT(\"hello\")",
+      "setup": {},
+      "expect": {
+        "kind": "error",
+        "code": "#NAME?"
+      }
+    },
+    {
+      "id": "external_stub_detectlanguage",
+      "formula": "=DETECTLANGUAGE(\"hello world\")",
+      "setup": {},
+      "skipped": "DETECTLANGUAGE calls a translation cloud; Formulon does no network I/O and stubs to #NAME?."
+    },
+    {
+      "id": "external_stub_translate",
+      "formula": "=TRANSLATE(\"hello\", \"en\", \"ja\")",
+      "setup": {},
+      "skipped": "TRANSLATE calls a translation cloud; Formulon does no network I/O and stubs to #NAME?."
+    },
+    {
+      "id": "external_stub_cubekpimember",
+      "formula": "=CUBEKPIMEMBER(\"conn\", \"kpi\", 1)",
+      "setup": {},
+      "expect": {
+        "kind": "error",
+        "code": "#N/A"
+      }
+    },
+    {
+      "id": "external_stub_cubemember",
+      "formula": "=CUBEMEMBER(\"conn\", \"[Measures].[Sales]\")",
+      "setup": {},
+      "expect": {
+        "kind": "error",
+        "code": "#N/A"
+      }
+    },
+    {
+      "id": "external_stub_cubememberproperty",
+      "formula": "=CUBEMEMBERPROPERTY(\"conn\", \"[Measures].[Sales]\", \"Caption\")",
+      "setup": {},
+      "expect": {
+        "kind": "error",
+        "code": "#N/A"
+      }
+    },
+    {
+      "id": "external_stub_cuberankedmember",
+      "formula": "=CUBERANKEDMEMBER(\"conn\", \"set\", 1)",
+      "setup": {},
+      "expect": {
+        "kind": "error",
+        "code": "#N/A"
+      }
+    },
+    {
+      "id": "external_stub_cubeset",
+      "formula": "=CUBESET(\"conn\", \"{[A].[B]}\")",
+      "setup": {},
+      "expect": {
+        "kind": "error",
+        "code": "#N/A"
+      }
+    },
+    {
+      "id": "external_stub_cubesetcount",
+      "formula": "=CUBESETCOUNT(A1)",
+      "setup": {},
+      "expect": {
+        "kind": "error",
+        "code": "#N/A"
+      }
+    },
+    {
+      "id": "external_stub_cubevalue",
+      "formula": "=CUBEVALUE(\"conn\", \"[Measures].[Sales]\")",
+      "setup": {},
+      "expect": {
+        "kind": "error",
+        "code": "#N/A"
+      }
+    }
+  ]
+}

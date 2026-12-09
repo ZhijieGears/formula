@@ -26,22 +26,22 @@ import (
 //
 // Formulas whose result Excel itself cannot reproduce on another machine or day are not tested: they and the
 // cells of their array ranges become constants holding Excel's cached value, so the formulas that use them still
-// are (excluded below).
+// are (excluded below) (tests/sources/excel/reference.json).
 var corpora = []struct{ dir, url string }{
 	{"ironcalc", "https://github.com/ironcalc/IronCalc/blob/v0.9.1/xlsx/tests/"},
 	{"poi", "https://github.com/apache/poi/blob/REL_5_5_1/test-data/spreadsheet/"},
 }
 
 // excluded are the functions whose result depends on the time, chance, the machine, files, services or Excel's
-// user interface, or on parts of a workbook this Gear does not calculate (README, what is not covered).
+// user interface, or on parts of a workbook this Gear does not calculate (tests/sources/excel/reference.json).
 var excluded = []string{
-	"NOW", "TODAY", "RAND", "RANDBETWEEN", "RANDARRAY", // time and chance
-	"INFO", "CELL", // the machine, the file's path, column widths
+	"NOW", "TODAY", "RAND", "RANDBETWEEN", "RANDARRAY",
+	"INFO", "CELL",
 	"WEBSERVICE", "FILTERXML", "STOCKHISTORY", "IMAGE", "PY", "COPILOT", "TRANSLATE", "DETECTLANGUAGE", "RTD",
-	"CALL", "REGISTER.ID", "SQL.REQUEST", "EUROCONVERT", "FIELDVALUE", "ENTITY", // services, add-ins, linked data types
+	"CALL", "REGISTER.ID", "SQL.REQUEST", "EUROCONVERT", "FIELDVALUE", "ENTITY",
 	"CUBEKPIMEMBER", "CUBEMEMBER", "CUBEMEMBERPROPERTY", "CUBERANKEDMEMBER", "CUBESET", "CUBESETCOUNT", "CUBEVALUE",
-	"GETPIVOTDATA", "PIVOTBY", "GROUPBY", "PHONETIC", // pivot caches, furigana
-	"TABLE", // what-if data tables
+	"GETPIVOTDATA", "PIVOTBY", "GROUPBY", "PHONETIC",
+	"TABLE",
 }
 
 var (
@@ -54,7 +54,7 @@ var (
 	reXEscape = regexp.MustCompile(`_x([0-9A-Fa-f]{4})_`)
 	reExcl    *regexp.Regexp
 	// reExcelApp are the applications of Excel's own calculation engine; "Microsoft Excel Compatible / Openpyxl"
-	// is not one.
+	// is not one (ISO/IEC 29500-1 15.2.12.3, the extended properties).
 	reExcelApp = regexp.MustCompile(`<Application>(Microsoft (Macintosh )?Excel( Online)?|Excel Android)</Application>`)
 )
 
@@ -83,7 +83,7 @@ func openPkg(b []byte) (*pkg, error) {
 			return nil, err
 		}
 		data, err := io.ReadAll(r)
-		r.Close()
+		_ = r.Close()
 		if err != nil {
 			return nil, err
 		}
@@ -120,8 +120,10 @@ func attrs(s string) map[string]string {
 	return m
 }
 
-// text decodes XML character data and the _xHHHH_ escapes of ISO/IEC 29500-1 22.9.2.19.
+// text decodes XML character data and the _xHHHH_ escapes of ISO/IEC 29500-1 22.9.2.19. A line break written as
+// CR LF or CR is read as LF, as every XML processor reads it (XML 1.0 section 2.11); a CR written as &#13; stays.
 func text(s string) string {
+	s = strings.NewReplacer("\r\n", "\n", "\r", "\n").Replace(s)
 	s = html.UnescapeString(s)
 	return reXEscape.ReplaceAllStringFunc(s, func(m string) string {
 		n, _ := strconv.ParseUint(m[2:6], 16, 32)
@@ -232,7 +234,7 @@ func colName(c int) string {
 
 type cellValue struct{ typ, value string }
 
-// cached reads the value a cell holds: its type and value in the contract's form.
+// cached reads the value a cell holds: its type and value in the contract's form (ISO/IEC 29500-1 18.3.1.4).
 func cached(t, v string, isPresent bool, sst []string) cellValue {
 	switch t {
 	case "s":
@@ -263,11 +265,14 @@ func cached(t, v string, isPresent bool, sst []string) cellValue {
 
 type excelCase struct {
 	source, file, note string
-	date1904           bool
-	cells              []any
+	// rel is the workbook's path under tests/sources/excel; app and version are the application and its version
+	// that last saved it (docProps/app.xml Application and AppVersion) (tests/sources/excel/reference.json).
+	rel, app, version string
+	date1904          bool
+	cells             []any
 }
 
-// corpusCases makes one case for every workbook of tests/sources/excel, in path order.
+// corpusCases makes one case for every workbook of tests/sources/excel, in path order (tests/sources/excel/reference.json).
 func corpusCases(sources string) ([]excelCase, error) {
 	var out []excelCase
 	for _, c := range corpora {
@@ -298,6 +303,7 @@ func corpusCases(sources string) ([]excelCase, error) {
 				continue
 			}
 			ec.source = c.url + rel
+			ec.rel = c.dir + "/" + rel
 			ec.note = c.dir + "/" + rel + ": Excel's cached values"
 			out = append(out, ec)
 		}
@@ -318,13 +324,15 @@ func corpusCase(b []byte) (excelCase, error) {
 	if strings.Contains(wb, `calcMode="manual"`) {
 		return excelCase{}, fmt.Errorf("manual calculation: the cached values may be stale")
 	}
-	ec := excelCase{date1904: regexp.MustCompile(`date1904="(1|true)"`).MatchString(wb)}
+	ec := excelCase{date1904: regexp.MustCompile(`date1904="(1|true)"`).MatchString(wb), app: reExcelApp.FindStringSubmatch(app)[1]}
+	if v := regexp.MustCompile(`<AppVersion>([^<]*)</AppVersion>`).FindStringSubmatch(app); v != nil {
+		ec.version = v[1]
+	}
 	sst := sharedStrings(p.parts["xl/sharedStrings.xml"])
 	dynamic := strings.Contains(string(p.parts["xl/metadata.xml"]), "fDynamic=\"1\"")
 	for _, sh := range sheets(p) {
 		xmlText := string(p.parts[sh.part])
 		cells := reCell.FindAllStringIndex(xmlText, -1)
-		// First pass: formulas, their shared groups and array ranges, and which are excluded.
 		type arr struct {
 			g        rng
 			excluded bool
@@ -333,7 +341,7 @@ func corpusCase(b []byte) (excelCase, error) {
 		}
 		var arrays []arr
 		exclShared := map[string]bool{}
-		sharedText := map[string]string{} // a shared group's formula, for the tolerance of the cells deriving it
+		sharedText := map[string]string{}
 		for _, ix := range cells {
 			cell := xmlText[ix[0]:ix[1]]
 			fm := reF.FindStringSubmatch(cell)
@@ -385,6 +393,10 @@ func corpusCase(b []byte) (excelCase, error) {
 			switch {
 			case fm != nil && fa["t"] == "array":
 				ex = a.excluded
+			case fm != nil && isArr && ftext == "" && fa["t"] != "shared":
+				// An empty f element (<f ca="1"/>) in the other cells of an array range belongs to the range.
+				// (ISO/IEC 29500-1 18.3.1.40)
+				ex = a.excluded
 			case fm != nil:
 				ex = reExcl.MatchString(ftext) || reExtRef.MatchString(fm[2]) || fa["t"] == "dataTable" ||
 					(fa["t"] == "shared" && exclShared[fa["si"]])
@@ -397,7 +409,7 @@ func corpusCase(b []byte) (excelCase, error) {
 				v = vm[1]
 			}
 			if ex {
-				// Excel's result stays as a constant: drop the formula, a str result becomes an inline string.
+				// Excel's result stays as a constant: drop the formula, a str result becomes an inline string (tests/sources/excel/reference.json).
 				out := cell
 				if fm != nil {
 					out = strings.Replace(out, fm[0], "", 1)
@@ -419,7 +431,7 @@ func corpusCase(b []byte) (excelCase, error) {
 			if fm != nil {
 				f := ftext
 				if f == "" && fa["t"] == "shared" {
-					f = "" // the shared formula's text is derived; formula is an echo field
+					f = ""
 				}
 				res["formula"] = f
 				if fa["t"] == "array" && a.dynamic && (a.g.r1 != a.g.r2 || a.g.c1 != a.g.c2) {
@@ -440,7 +452,7 @@ func corpusCase(b []byte) (excelCase, error) {
 			}
 			out = reVEmpty.ReplaceAllString(out, "")
 			// The cell's type describes the cached value: without the value it goes too, as when a producer writes
-			// a formula it has not calculated (a t="e" or t="str" with no <v> is refused by some readers).
+			// a formula it has not calculated (a t="e" or t="str" with no <v> is refused by some readers) (tests/sources/excel/reference.json).
 			if t, ok := ca["t"]; ok {
 				e := strings.Index(out, ">")
 				out = strings.Replace(out[:e], ` t="`+t+`"`, "", 1) + out[e:]
@@ -454,7 +466,6 @@ func corpusCase(b []byte) (excelCase, error) {
 	return ec, nil
 }
 
-// m keeps the generator's maps short.
 type m = map[string]any
 
 func (e excelCase) json() m {
@@ -468,4 +479,29 @@ func (e excelCase) json() m {
 		"cells":    e.cells,
 	}
 	return c
+}
+
+// excelReference is tests/sources/excel/reference.json, the record of Microsoft Excel's output as a reference
+// (devkit's README, candidates.yaml roles; launchpad docs/platform/gears.md section 2.4): the values Excel cached in
+// each workbook of tests/sources/excel when it last saved it, which the workbook's case expects. The values stay in
+// the workbooks; each entry names one, the application and version that saved it and how many values its case
+// expects.
+func excelReference(cases []excelCase) m {
+	var entries []any
+	for _, c := range cases {
+		e := m{"file": c.rel, "application": c.app, "cells": len(c.cells), "source": c.source}
+		if c.version != "" {
+			e["app_version"] = c.version
+		}
+		entries = append(entries, e)
+	}
+	return m{
+		"reference": m{
+			"name":     "Microsoft Excel",
+			"version":  "each entry's app_version (docProps/app.xml AppVersion): 12.0000 (Excel 2007) to 16.0300 (Microsoft 365)",
+			"runtime":  "each entry's application (docProps/app.xml Application): Excel for Windows, Mac, the web and Android",
+			"settings": "automatic calculation (workbooks in manual calculation are left out); the values cached in the formula cells (the v elements) when Excel saved the workbook",
+		},
+		"entries": entries,
+	}
 }

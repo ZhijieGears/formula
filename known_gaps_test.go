@@ -1,0 +1,45 @@
+package formula
+
+// knownGaps are the cases, by note, whose expected values Formulon v0.19.0 does not give and that this Gear does not
+// patch: each is described, with what differs and why, in https://github.com/ZhijieGears/formula/issues/1. They must
+// still differ, so a case that starts to pass is taken off this list (TestCasesOverHTTP reports it); every other
+// case must pass.
+var knownGaps = map[string]bool{
+	"ironcalc/calc_tests/DATE_AND_TIME/DATEVALUE.xlsx: Excel's cached values":                                     true,
+	"ironcalc/calc_tests/DATE_AND_TIME/DAYS_DAYS360.xlsx: Excel's cached values":                                  true,
+	"ironcalc/calc_tests/DATE_AND_TIME/NETWORKDAYS_NETWORKDAYS.INTL.xlsx: Excel's cached values":                  true,
+	"ironcalc/calc_tests/DATE_AND_TIME/WEEKDAY_WEEKNUM_ISOWEEKNUM.xlsx: Excel's cached values":                    true,
+	"ironcalc/calc_tests/ENGINEERING/COMPLEXs.xlsx: Excel's cached values":                                        true,
+	"ironcalc/calc_tests/FINANCIAL/IRR.xlsx: Excel's cached values":                                               true,
+	"ironcalc/calc_tests/FINANCIAL/NOMINAL_EFFECT.xlsx: Excel's cached values":                                    true,
+	"ironcalc/calc_tests/FINANCIAL/PMT.xlsx: Excel's cached values":                                               true,
+	"ironcalc/calc_tests/INFORMATION/ERROR.TYPE.xlsx: Excel's cached values":                                      true,
+	"ironcalc/calc_tests/INFORMATION/ISREF.xlsx: Excel's cached values":                                           true,
+	"ironcalc/calc_tests/INFORMATION/ISREF_ISFORMULA_ISODD_ISEVEN.xlsx: Excel's cached values":                    true,
+	"ironcalc/calc_tests/INFORMATION/error_broadcast.xlsx: Excel's cached values":                                 true,
+	"ironcalc/calc_tests/LOOKUP_AND_REFERENCE/DROP_TAKE.xlsx: Excel's cached values":                              true,
+	"ironcalc/calc_tests/LOOKUP_AND_REFERENCE/FILTER_ERRORS.xlsx: Excel's cached values":                          true,
+	"ironcalc/calc_tests/LOOKUP_AND_REFERENCE/INDIRECT.xlsx: Excel's cached values":                               true,
+	"ironcalc/calc_tests/MATH_AND_TRIGONOMETRY/EXP_SIGN.xlsx: Excel's cached values":                              true,
+	"ironcalc/calc_tests/MATH_AND_TRIGONOMETRY/MAX_MIN.xlsx: Excel's cached values":                               true,
+	"ironcalc/calc_tests/MATH_AND_TRIGONOMETRY/SEQUENCE.xlsx: Excel's cached values":                              true,
+	"ironcalc/calc_tests/MATH_AND_TRIGONOMETRY/TRIGONOMETRIC.xlsx: Excel's cached values":                         true,
+	"ironcalc/calc_tests/TEXT/T_VALUE_VALUETOTEXT.xlsx: Excel's cached values":                                    true,
+	"ironcalc/docs/TAN.xlsx: Excel's cached values":                                                               true,
+	"poi/47813.xlsx: Excel's cached values":                                                                       true,
+	"poi/57535.xlsx: Excel's cached values":                                                                       true,
+	"poi/61063.xlsx: Excel's cached values":                                                                       true,
+	"poi/ElapsedFormatTests.xlsx: Excel's cached values":                                                          true,
+	"poi/FormatChoiceTests.xlsx: Excel's cached values":                                                           true,
+	"poi/FormatConditionTests.xlsx: Excel's cached values":                                                        true,
+	"poi/FormulaEvalTestData_Copy.xlsx: Excel's cached values":                                                    true,
+	"poi/NumberFormatApproxTests.xlsx: Excel's cached values":                                                     true,
+	"poi/NumberFormatTests.xlsx: Excel's cached values":                                                           true,
+	"poi/SampleSS.strict.xlsx: Excel's cached values":                                                             true,
+	"poi/SimpleStrict.xlsx: Excel's cached values":                                                                true,
+	"poi/clone_sheet.xlsx: Excel's cached values":                                                                 true,
+	"poi/sample-beta.xlsx: Excel's cached values":                                                                 true,
+	"poi/sample.strict.xlsx: Excel's cached values":                                                               true,
+	"Formulon's Excel oracle argument_shapes_batch5/sequence_arg1_array_lifted: =INDEX(SEQUENCE({2,2},2,10,5),2)": true,
+	"Formulon's Excel oracle entry_canonical/ref_intersection_space: =FORMULATEXT(B1)":                            true,
+}

@@ -2,5 +2,30 @@
 
 package gen
 
+import (
+	"context"
+
+	ht "github.com/ogen-go/ogen/http"
+)
+
 // UnimplementedHandler is no-op Handler which returns http.ErrNotImplemented.
 type UnimplementedHandler struct{}
+
+var _ Handler = UnimplementedHandler{}
+
+// Calculate implements calculate operation.
+//
+// Recalculate the formulas of workbooks or of given cells and return the values.
+//
+// POST /calculate
+func (UnimplementedHandler) Calculate(ctx context.Context, req *CalculateRequest) (r *CalculateOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// NewError creates *ProblemStatusCode from error returned by handler.
+//
+// Used for common default response.
+func (UnimplementedHandler) NewError(ctx context.Context, err error) (r *ProblemStatusCode) {
+	r = new(ProblemStatusCode)
+	return r
+}

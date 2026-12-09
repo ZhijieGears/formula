@@ -190,62 +190,6 @@
      "value": "480"
     },
     {
-     "formula": "",
-     "ref": "B19",
-     "sheet": "DynamicArrays",
-     "type": "number",
-     "value": "20"
-    },
-    {
-     "formula": "",
-     "ref": "C19",
-     "sheet": "DynamicArrays",
-     "type": "number",
-     "value": "41"
-    },
-    {
-     "formula": "",
-     "ref": "A20",
-     "sheet": "DynamicArrays",
-     "type": "number",
-     "value": "85"
-    },
-    {
-     "formula": "",
-     "ref": "B20",
-     "sheet": "DynamicArrays",
-     "type": "number",
-     "value": "9"
-    },
-    {
-     "formula": "",
-     "ref": "C20",
-     "sheet": "DynamicArrays",
-     "type": "number",
-     "value": "20"
-    },
-    {
-     "formula": "",
-     "ref": "A21",
-     "sheet": "DynamicArrays",
-     "type": "number",
-     "value": "1"
-    },
-    {
-     "formula": "",
-     "ref": "B21",
-     "sheet": "DynamicArrays",
-     "type": "number",
-     "value": "86"
-    },
-    {
-     "formula": "",
-     "ref": "C21",
-     "sheet": "DynamicArrays",
-     "type": "number",
-     "value": "25"
-    },
-    {
      "formula": "SIN({1,2,3,4,5,6,7,8,9})",
      "ref": "A3",
      "sheet": "ArrayFormulas",
@@ -277,7 +221,7 @@
    "source": "https://github.com/ironcalc/IronCalc/blob/v0.9.1/xlsx/tests/DynamicArrays.xlsx",
    "valid": true,
    "workbook": {
-    "file": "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"
+    "file": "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"
    }
   },
   {
@@ -499500,7 +499444,7 @@
      "ref": "B10",
      "sheet": "Sheet1",
      "type": "string",
-     "value": "\r\n"
+     "value": "\n"
     },
     {
      "formula": "",
@@ -504292,7 +504236,7 @@
      "ref": "B2",
      "sheet": "Sheet1",
      "type": "string",
-     "value": "Comeback In Broad Day\r\nTo The Same Place, The Same Face, The Same Brute "
+     "value": "Comeback In Broad Day\nTo The Same Place, The Same Face, The Same Brute "
     },
     {
      "formula": "",
@@ -673010,14 +672954,14 @@
   {
    "cells": [
     {
-     "formula": "SUM(\r\n1,2\r\n)",
+     "formula": "SUM(\n1,2\n)",
      "ref": "A1",
      "sheet": "Sheet1",
      "type": "number",
      "value": "3"
     },
     {
-     "formula": "B1\r\n+B2",
+     "formula": "B1\n+B2",
      "ref": "B3",
      "sheet": "Sheet1",
      "type": "number",
@@ -732026,11 +731970,11 @@
      "value": "Ranking of Washington Counties on Days per Patient (ALOS) in 2015"
     },
     {
-     "formula": "IF($G$4=xdropdown!$Y$2,\"Select a County \r\n(Highlighted in Yellow)\",\"Select a Hospice \r\n(Service Area Highlighted in Yellow)\")",
+     "formula": "IF($G$4=xdropdown!$Y$2,\"Select a County \n(Highlighted in Yellow)\",\"Select a Hospice \n(Service Area Highlighted in Yellow)\")",
      "ref": "G7",
      "sheet": "County Ranking",
      "type": "string",
-     "value": "Select a Hospice \r\n(Service Area Highlighted in Yellow)"
+     "value": "Select a Hospice \n(Service Area Highlighted in Yellow)"
     },
     {
      "formula": "C5",
@@ -734009,6 +733953,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/abs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734043,6 +733990,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/abs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734077,6 +734027,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/abs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734111,6 +734064,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/accrint-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734175,6 +734131,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/accrint-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A11"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734239,6 +734198,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/accrint-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A12"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734303,6 +734265,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/accrintm-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734357,6 +734322,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/acos-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734386,6 +734354,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/acos-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734415,6 +734386,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/acos-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734444,6 +734418,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/acosh-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734473,6 +734450,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/acosh-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734502,6 +734482,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/acot-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734531,6 +734514,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/acoth-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734560,6 +734546,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/address-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734589,6 +734578,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/address-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734618,6 +734610,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/address-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734647,6 +734642,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/address-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734676,6 +734674,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/address-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734705,6 +734706,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/aggregate-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A13"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734844,6 +734848,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/aggregate-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A14"
+    ],
     "sheets": [
      {
       "cells": [
@@ -734983,6 +734990,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/aggregate-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A15"
+    ],
     "sheets": [
      {
       "cells": [
@@ -735122,6 +735132,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/aggregate-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A16"
+    ],
     "sheets": [
      {
       "cells": [
@@ -735261,6 +735274,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/aggregate-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A17"
+    ],
     "sheets": [
      {
       "cells": [
@@ -735400,6 +735416,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/amordegrc-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -735464,6 +735483,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/amorlinc-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -735523,6 +735545,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/areas-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -735552,6 +735577,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/areas-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -735581,130 +735609,15 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/areas-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
        {
         "formula": "ROUND(AREAS(B2:D4 B2),0)",
         "ref": "A4"
-       }
-      ],
-      "name": "Sheet1"
-     }
-    ]
-   }
-  },
-  {
-   "cells": [
-    {
-     "formula": "ARRAYTOTEXT(A2:B4,0)",
-     "ref": "A6",
-     "sheet": "Sheet1",
-     "type": "string",
-     "value": "TRUE, #VALUE!, 1234.01234, Seattle, Hello, 1,123"
-    }
-   ],
-   "date1904": false,
-   "note": "ARRAYTOTEXT example =ARRAYTOTEXT(A2:B4,0), shown as TRUE, #VALUE!, 1234.01234, Seattle, Hello, 1,123",
-   "problems": [],
-   "source": "https://support.microsoft.com/en-us/excel/functions/arraytotext-function",
-   "valid": true,
-   "workbook": {
-    "sheets": [
-     {
-      "cells": [
-       {
-        "ref": "A2",
-        "type": "boolean",
-        "value": "TRUE"
-       },
-       {
-        "ref": "B2",
-        "type": "error",
-        "value": "#VALUE!"
-       },
-       {
-        "ref": "A3",
-        "type": "number",
-        "value": "1234.01234"
-       },
-       {
-        "ref": "B3",
-        "type": "string",
-        "value": "Seattle"
-       },
-       {
-        "ref": "A4",
-        "type": "string",
-        "value": "Hello"
-       },
-       {
-        "ref": "B4",
-        "type": "number",
-        "value": "1123"
-       },
-       {
-        "formula": "ARRAYTOTEXT(A2:B4,0)",
-        "ref": "A6"
-       }
-      ],
-      "name": "Sheet1"
-     }
-    ]
-   }
-  },
-  {
-   "cells": [
-    {
-     "formula": "ARRAYTOTEXT(A2:B4,1)",
-     "ref": "A7",
-     "sheet": "Sheet1",
-     "type": "string",
-     "value": "{TRUE,#VALUE!;1234.01234,\"Seattle\";\"Hello\",\"1,123\"}"
-    }
-   ],
-   "date1904": false,
-   "note": "ARRAYTOTEXT example =ARRAYTOTEXT(A2:B4,1), shown as {TRUE,#VALUE!;1234.01234,\"Seattle\";\"Hello\",\"1,123\"}",
-   "problems": [],
-   "source": "https://support.microsoft.com/en-us/excel/functions/arraytotext-function",
-   "valid": true,
-   "workbook": {
-    "sheets": [
-     {
-      "cells": [
-       {
-        "ref": "A2",
-        "type": "boolean",
-        "value": "TRUE"
-       },
-       {
-        "ref": "B2",
-        "type": "error",
-        "value": "#VALUE!"
-       },
-       {
-        "ref": "A3",
-        "type": "number",
-        "value": "1234.01234"
-       },
-       {
-        "ref": "B3",
-        "type": "string",
-        "value": "Seattle"
-       },
-       {
-        "ref": "A4",
-        "type": "string",
-        "value": "Hello"
-       },
-       {
-        "ref": "B4",
-        "type": "number",
-        "value": "1123"
-       },
-       {
-        "formula": "ARRAYTOTEXT(A2:B4,1)",
-        "ref": "A7"
        }
       ],
       "name": "Sheet1"
@@ -735728,6 +735641,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/asin-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -735757,6 +735673,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/asin-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -735786,6 +735705,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/asin-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -735815,6 +735737,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/asinh-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -735844,6 +735769,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/asinh-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -735873,6 +735801,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/atan-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -735902,6 +735833,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/atan-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -735931,6 +735865,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/atan-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -735960,6 +735897,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/atan2-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -735989,6 +735929,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/atan2-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -736018,6 +735961,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/atan2-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -736047,6 +735993,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/atan2-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -736076,6 +736025,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/atanh-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -736105,6 +736057,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/atanh-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -736134,6 +736089,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/avedev-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -736198,6 +736156,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/average-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -736262,6 +736223,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/average-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -736326,6 +736290,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/average-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -736390,6 +736357,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/averagea-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -736431,60 +736401,6 @@
   {
    "cells": [
     {
-     "formula": "ROUND(AVERAGEA(A2:A5,A7),1)",
-     "ref": "A9",
-     "sheet": "Sheet1",
-     "type": "number",
-     "value": "5.6"
-    }
-   ],
-   "date1904": false,
-   "note": "AVERAGEA example =AVERAGEA(A2:A5,A7), shown as 5.6",
-   "problems": [],
-   "source": "https://support.microsoft.com/en-us/excel/functions/averagea-function",
-   "valid": true,
-   "workbook": {
-    "sheets": [
-     {
-      "cells": [
-       {
-        "ref": "A2",
-        "type": "number",
-        "value": "10"
-       },
-       {
-        "ref": "A3",
-        "type": "number",
-        "value": "7"
-       },
-       {
-        "ref": "A4",
-        "type": "number",
-        "value": "9"
-       },
-       {
-        "ref": "A5",
-        "type": "number",
-        "value": "2"
-       },
-       {
-        "ref": "A6",
-        "type": "string",
-        "value": "Not available"
-       },
-       {
-        "formula": "ROUND(AVERAGEA(A2:A5,A7),1)",
-        "ref": "A9"
-       }
-      ],
-      "name": "Sheet1"
-     }
-    ]
-   }
-  },
-  {
-   "cells": [
-    {
      "formula": "ROUND(AVERAGEIF(B2:B5,\"<23000\"),0)",
      "ref": "A7",
      "sheet": "Sheet1",
@@ -736498,6 +736414,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/averageif-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -736567,6 +736486,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/averageif-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -736636,6 +736558,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/averageif-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -736705,6 +736630,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/averageif-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -736774,6 +736702,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/averageif-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -736853,6 +736784,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/averageif-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -736932,6 +736866,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/averageifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737021,6 +736958,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/averageifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737110,6 +737050,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/averageifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A11"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737199,6 +737142,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/averageifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737348,6 +737294,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/averageifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737497,6 +737446,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/bahttext-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737531,6 +737483,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/base-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737560,6 +737515,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/base-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737589,6 +737547,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/base-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737619,6 +737580,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/besseli-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737649,6 +737613,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/besselj-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737679,6 +737646,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/besselk-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737709,6 +737679,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/bessely-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737738,6 +737711,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/beta-dist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737792,6 +737768,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/beta-dist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737846,6 +737825,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/betadist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737901,6 +737883,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/betainv-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737955,6 +737940,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/bin2dec-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -737984,6 +737972,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/bin2dec-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738013,6 +738004,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/bin2hex-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738042,6 +738036,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/bin2hex-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738071,6 +738068,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/bin2hex-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738100,6 +738100,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/bin2oct-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738129,6 +738132,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/bin2oct-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738158,6 +738164,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/bin2oct-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738187,6 +738196,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/binom-dist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738231,6 +738243,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/binom-dist-range-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738260,6 +738275,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/binom-dist-range-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738289,6 +738307,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/binom-inv-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738333,6 +738354,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/binomdist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738377,6 +738401,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/bitand-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738406,6 +738433,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/bitand-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738435,6 +738465,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/bitlshift-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738464,6 +738497,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/bitor-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738493,6 +738529,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/bitrshift-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738522,6 +738561,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/bitxor-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738551,6 +738593,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ceiling-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738580,6 +738625,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ceiling-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738609,6 +738657,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ceiling-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738638,6 +738689,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ceiling-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738667,6 +738721,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ceiling-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738696,6 +738753,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ceiling-math-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738725,6 +738785,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ceiling-math-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738754,6 +738817,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ceiling-math-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738783,6 +738849,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ceiling-math-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738812,6 +738881,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ceiling-precise-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738841,6 +738913,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ceiling-precise-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738870,6 +738945,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ceiling-precise-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738899,6 +738977,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ceiling-precise-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738928,6 +739009,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ceiling-precise-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738957,6 +739041,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ceiling-precise-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -738986,6 +739073,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/char-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739015,6 +739105,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/char-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739044,6 +739137,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/chidist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739084,6 +739180,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/chiinv-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739123,6 +739222,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/chisq-dist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739152,6 +739254,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/chisq-dist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739181,6 +739286,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/chisq-dist-rt-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739221,6 +739329,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/chisq-inv-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739251,6 +739362,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/chisq-inv-rt-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739290,6 +739404,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/chisq-test-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739379,6 +739496,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/chitest-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739468,6 +739588,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/choose-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739537,6 +739660,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/choose-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739606,6 +739732,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/choose-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739675,6 +739804,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/choose-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739724,6 +739856,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/clean-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739757,6 +739892,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/code-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739786,6 +739924,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/code-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739815,6 +739956,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/columns-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739844,6 +739988,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/columns-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739873,6 +740020,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/combin-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739902,6 +740052,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/combina-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739931,6 +740084,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/combina-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739960,6 +740116,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/complex-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -739989,6 +740148,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/complex-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740018,6 +740180,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/complex-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740047,6 +740212,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/complex-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740076,6 +740244,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/concat-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740140,6 +740311,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/concat-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740204,6 +740378,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/concat-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740268,6 +740445,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/concat-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740332,6 +740512,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/concat-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740396,6 +740579,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/confidence-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740440,6 +740626,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/confidence-norm-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740484,6 +740673,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/confidence-t-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740513,6 +740705,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/convert-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740542,6 +740737,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/convert-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740571,6 +740769,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/convert-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740600,6 +740801,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/convert-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740629,6 +740833,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/cos-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740658,6 +740865,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/cos-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740687,6 +740897,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/cos-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740716,6 +740929,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/cosh-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740745,6 +740961,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/cosh-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740774,6 +740993,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/cot-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740803,6 +741025,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/coth-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -740832,13 +741057,16 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/count-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
        {
         "ref": "A2",
-        "type": "string",
-        "value": "12/8/08"
+        "type": "number",
+        "value": "39790"
        },
        {
         "ref": "A3",
@@ -740873,60 +741101,6 @@
   {
    "cells": [
     {
-     "formula": "ROUND(COUNT(A5:A6),0)",
-     "ref": "A9",
-     "sheet": "Sheet1",
-     "type": "number",
-     "value": "1"
-    }
-   ],
-   "date1904": false,
-   "note": "COUNT example =COUNT(A5:A6), shown as 1",
-   "problems": [],
-   "source": "https://support.microsoft.com/en-us/excel/functions/count-function",
-   "valid": true,
-   "workbook": {
-    "sheets": [
-     {
-      "cells": [
-       {
-        "ref": "A2",
-        "type": "string",
-        "value": "12/8/08"
-       },
-       {
-        "ref": "A3",
-        "type": "number",
-        "value": "19"
-       },
-       {
-        "ref": "A4",
-        "type": "number",
-        "value": "22.24"
-       },
-       {
-        "ref": "A5",
-        "type": "boolean",
-        "value": "TRUE"
-       },
-       {
-        "ref": "A6",
-        "type": "error",
-        "value": "#DIV/0!"
-       },
-       {
-        "formula": "ROUND(COUNT(A5:A6),0)",
-        "ref": "A9"
-       }
-      ],
-      "name": "Sheet1"
-     }
-    ]
-   }
-  },
-  {
-   "cells": [
-    {
      "formula": "ROUND(COUNT(A2:A6,2),0)",
      "ref": "A10",
      "sheet": "Sheet1",
@@ -740940,13 +741114,16 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/count-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
        {
         "ref": "A2",
-        "type": "string",
-        "value": "12/8/08"
+        "type": "number",
+        "value": "39790"
        },
        {
         "ref": "A3",
@@ -740994,6 +741171,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/counta-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -741048,6 +741228,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/countblank-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -741097,6 +741280,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/countifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -741181,6 +741367,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/countifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -741265,6 +741454,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/countifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -741349,6 +741541,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/countifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -741438,6 +741633,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/countifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -741527,6 +741725,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/countifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A11"
+    ],
     "sheets": [
      {
       "cells": [
@@ -741616,6 +741817,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/coupdaybs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -741665,6 +741869,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/coupdays-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -741714,6 +741921,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/coupdaysnc-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -741763,6 +741973,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/coupncd-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -741812,6 +742025,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/coupnum-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -741861,6 +742077,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/covariance-s-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -741920,6 +742139,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/covariance-s-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -741979,6 +742201,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/critbinom-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742023,6 +742248,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/csc-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742052,6 +742280,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/csch-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742082,6 +742313,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/f-inv-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742127,6 +742361,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/finv-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742171,6 +742408,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/gestep-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742200,6 +742440,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/gestep-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742229,6 +742472,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/gestep-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742258,6 +742504,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/gestep-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742287,6 +742536,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/harmean-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742351,6 +742603,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imcot-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742380,6 +742635,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imcsc-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742409,6 +742667,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imcsch-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742438,6 +742699,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imdiv-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742467,6 +742731,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imexp-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742496,6 +742763,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imln-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742525,6 +742795,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imlog10-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742554,6 +742827,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imlog2-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742583,6 +742859,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/impower-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742612,6 +742891,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/improduct-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742641,6 +742923,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/improduct-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742670,6 +742955,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imreal-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742699,6 +742987,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imsec-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742728,6 +743019,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imsech-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742757,6 +743051,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imsin-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742786,6 +743083,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imsinh-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742815,6 +743115,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imsqrt-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742844,6 +743147,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imsub-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742873,6 +743179,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imsum-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742902,6 +743211,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/imtan-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742931,6 +743243,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/index-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -742980,6 +743295,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/index-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -743016,35 +743334,6 @@
   {
    "cells": [
     {
-     "formula": "ROUND(INDEX({1,2 ; 3,4},0,2),0)",
-     "ref": "A2",
-     "sheet": "Sheet1",
-     "type": "number",
-     "value": "2"
-    }
-   ],
-   "date1904": false,
-   "note": "INDEX example =INDEX({1,2 ; 3,4},0,2), shown as 2",
-   "problems": [],
-   "source": "https://support.microsoft.com/en-us/excel/functions/index-function",
-   "valid": true,
-   "workbook": {
-    "sheets": [
-     {
-      "cells": [
-       {
-        "formula": "ROUND(INDEX({1,2 ; 3,4},0,2),0)",
-        "ref": "A2"
-       }
-      ],
-      "name": "Sheet1"
-     }
-    ]
-   }
-  },
-  {
-   "cells": [
-    {
      "formula": "ROUND(INDEX(A2:C6, 2, 3),0)",
      "ref": "A12",
      "sheet": "Sheet1",
@@ -743058,6 +743347,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/index-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A12"
+    ],
     "sheets": [
      {
       "cells": [
@@ -743237,6 +743529,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/index-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A13"
+    ],
     "sheets": [
      {
       "cells": [
@@ -743416,6 +743711,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/index-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A14"
+    ],
     "sheets": [
      {
       "cells": [
@@ -743595,6 +743893,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/index-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A15"
+    ],
     "sheets": [
      {
       "cells": [
@@ -743774,6 +744075,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/indirect-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -743848,6 +744152,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/indirect-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -743922,6 +744229,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/indirect-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -743996,6 +744306,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/int-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744030,6 +744343,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/int-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744064,6 +744380,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/int-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744098,6 +744417,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/intercept-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744177,6 +744499,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/intrate-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744231,6 +744556,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ipmt-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744280,6 +744608,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ipmt-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744330,6 +744661,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/irr-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744390,6 +744724,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/irr-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744450,6 +744787,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/irr-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A11"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744509,6 +744849,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/iseven-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744538,6 +744881,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/iseven-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744567,6 +744913,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/iseven-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744596,6 +744945,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/iseven-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744625,6 +744977,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/iso-ceiling-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744654,6 +745009,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/iso-ceiling-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744683,6 +745041,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/iso-ceiling-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744712,6 +745073,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/iso-ceiling-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744741,6 +745105,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/iso-ceiling-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744770,6 +745137,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/iso-ceiling-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744799,6 +745169,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/isoweeknum-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744833,6 +745206,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/kurt-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A13"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744912,6 +745288,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/large-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -744991,6 +745370,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/large-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745070,6 +745452,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/lcm-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745099,6 +745484,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/lcm-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745128,6 +745516,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/left-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745167,6 +745558,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/left-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745193,95 +745587,6 @@
   {
    "cells": [
     {
-     "formula": "ROUND(SUM(LINEST(B1:B6, A1:A6)*{9,1}),0)",
-     "ref": "A9",
-     "sheet": "Sheet1",
-     "type": "number",
-     "value": "11000"
-    }
-   ],
-   "date1904": false,
-   "note": "LINEST example =SUM(LINEST(B1:B6, A1:A6)*{9,1}), shown as $11,000",
-   "problems": [],
-   "source": "https://support.microsoft.com/en-us/excel/functions/linest-function",
-   "valid": true,
-   "workbook": {
-    "sheets": [
-     {
-      "cells": [
-       {
-        "ref": "A1",
-        "type": "string",
-        "value": "Month"
-       },
-       {
-        "ref": "B1",
-        "type": "string",
-        "value": "Sales"
-       },
-       {
-        "ref": "A2",
-        "type": "number",
-        "value": "1"
-       },
-       {
-        "ref": "B2",
-        "type": "number",
-        "value": "3100"
-       },
-       {
-        "ref": "A3",
-        "type": "number",
-        "value": "2"
-       },
-       {
-        "ref": "B3",
-        "type": "number",
-        "value": "4500"
-       },
-       {
-        "ref": "A4",
-        "type": "number",
-        "value": "3"
-       },
-       {
-        "ref": "B4",
-        "type": "number",
-        "value": "4400"
-       },
-       {
-        "ref": "A5",
-        "type": "number",
-        "value": "4"
-       },
-       {
-        "ref": "B5",
-        "type": "number",
-        "value": "5400"
-       },
-       {
-        "ref": "A6",
-        "type": "number",
-        "value": "5"
-       },
-       {
-        "ref": "B6",
-        "type": "number",
-        "value": "7500"
-       },
-       {
-        "formula": "ROUND(SUM(LINEST(B1:B6, A1:A6)*{9,1}),0)",
-        "ref": "A9"
-       }
-      ],
-      "name": "Sheet1"
-     }
-    ]
-   }
-  },
-  {
-   "cells": [
-    {
      "formula": "ROUND(LN(86),7)",
      "ref": "A2",
      "sheet": "Sheet1",
@@ -745295,6 +745600,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ln-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745324,6 +745632,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ln-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745353,6 +745664,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ln-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745382,6 +745696,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/log-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745411,6 +745728,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/log-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745440,6 +745760,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/log-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745469,6 +745792,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/log10-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745498,6 +745824,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/log10-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745527,6 +745856,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/log10-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745556,6 +745888,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/log10-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745586,6 +745921,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/loginv-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745630,6 +745968,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/lognorm-dist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745674,6 +746015,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/lognorm-dist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745719,6 +746063,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/lognorm-inv-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745763,6 +746110,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/lognormdist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745807,6 +746157,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/lower-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745846,6 +746199,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/lower-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745885,6 +746241,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/match-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745934,6 +746293,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/match-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -745983,6 +746345,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/match-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -746032,6 +746397,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/max-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -746086,6 +746454,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/max-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -746140,6 +746511,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/maxa-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -746194,6 +746568,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/maxifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -746283,6 +746660,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/maxifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -746352,6 +746732,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/maxifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -746471,6 +746854,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/maxifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -746590,6 +746976,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/maxifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -746644,6 +747033,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/maxifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -746748,6 +747140,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mdeterm-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -746857,6 +747252,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mdeterm-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -746966,6 +747364,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mdeterm-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -747075,6 +747476,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mdeterm-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -747184,6 +747588,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mduration-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -747243,6 +747650,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/median-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -747302,6 +747712,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/median-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -747361,6 +747774,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mid-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -747395,6 +747811,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mid-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -747429,6 +747848,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/min-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -747483,6 +747905,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/min-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -747537,6 +747962,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mina-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -747591,6 +748019,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/minifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -747680,6 +748111,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/minifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -747749,6 +748183,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/minifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -747868,6 +748305,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/minifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -747987,6 +748427,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/minifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748061,6 +748504,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/minifs-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748165,6 +748611,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/minute-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748199,6 +748648,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mirr-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A11"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748268,6 +748720,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mirr-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A12"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748337,6 +748792,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mirr-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A13"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748406,6 +748864,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mod-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748435,6 +748896,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mod-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748464,6 +748928,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mod-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748493,6 +748960,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mod-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748522,6 +748992,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mode-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748568,95 +749041,6 @@
   {
    "cells": [
     {
-     "formula": "ROUND(MODE.MULT(A2:A13),0)",
-     "ref": "A15",
-     "sheet": "Sheet1",
-     "type": "number",
-     "value": "1"
-    }
-   ],
-   "date1904": false,
-   "note": "MODE.MULT example =MODE.MULT(A2:A13), shown as 1",
-   "problems": [],
-   "source": "https://support.microsoft.com/en-us/excel/functions/mode-mult-function",
-   "valid": true,
-   "workbook": {
-    "sheets": [
-     {
-      "cells": [
-       {
-        "ref": "A2",
-        "type": "number",
-        "value": "1"
-       },
-       {
-        "ref": "A3",
-        "type": "number",
-        "value": "2"
-       },
-       {
-        "ref": "A4",
-        "type": "number",
-        "value": "3"
-       },
-       {
-        "ref": "A5",
-        "type": "number",
-        "value": "4"
-       },
-       {
-        "ref": "A6",
-        "type": "number",
-        "value": "3"
-       },
-       {
-        "ref": "A7",
-        "type": "number",
-        "value": "2"
-       },
-       {
-        "ref": "A8",
-        "type": "number",
-        "value": "1"
-       },
-       {
-        "ref": "A9",
-        "type": "number",
-        "value": "2"
-       },
-       {
-        "ref": "A10",
-        "type": "number",
-        "value": "3"
-       },
-       {
-        "ref": "A11",
-        "type": "number",
-        "value": "5"
-       },
-       {
-        "ref": "A12",
-        "type": "number",
-        "value": "6"
-       },
-       {
-        "ref": "A13",
-        "type": "number",
-        "value": "1"
-       },
-       {
-        "formula": "ROUND(MODE.MULT(A2:A13),0)",
-        "ref": "A15"
-       }
-      ],
-      "name": "Sheet1"
-     }
-    ]
-   }
-  },
-  {
-   "cells": [
-    {
      "formula": "ROUND(MODE.SNGL(A2:A7),0)",
      "ref": "A9",
      "sheet": "Sheet1",
@@ -748670,6 +749054,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mode-sngl-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748729,6 +749116,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/month-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748763,6 +749153,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mround-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748792,6 +749185,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mround-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748821,6 +749217,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mround-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748850,6 +749249,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/mround-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748879,6 +749281,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/multinomial-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748908,6 +749313,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/n-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -748957,6 +749365,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/n-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749006,6 +749417,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/n-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749055,6 +749469,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/n-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749104,6 +749521,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/n-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A11"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749153,6 +749573,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/negbinom-dist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749197,6 +749620,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/negbinom-dist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749241,6 +749667,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/negbinomdist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749285,6 +749714,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/networkdays-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749339,6 +749771,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/networkdays-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A9"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749393,6 +749828,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/networkdays-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749447,6 +749885,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/networkdays-intl-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749476,6 +749917,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/networkdays-intl-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749505,6 +749949,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/networkdays-intl-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749534,6 +749981,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/networkdays-intl-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749563,6 +750013,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/nominal-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749602,6 +750055,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/norm-dist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749646,6 +750102,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/norm-dist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749691,6 +750150,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/norm-inv-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749735,6 +750197,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/norm-s-dist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749764,6 +750229,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/norm-s-dist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749793,6 +750261,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/normdist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749837,6 +750308,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/normdist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749882,6 +750356,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/norminv-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749926,6 +750403,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/oct2hex-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749955,6 +750435,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/oct2hex-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -749984,6 +750467,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/odd-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750013,6 +750499,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/odd-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750042,6 +750531,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/odd-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750071,6 +750563,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/odd-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750100,6 +750595,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/odd-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750129,6 +750627,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/oddfprice-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A12"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750203,6 +750704,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/percentrank-inc-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A13"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750282,6 +750786,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/percentrank-inc-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A14"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750361,6 +750868,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/percentrank-inc-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A15"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750440,6 +750950,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/percentrank-inc-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A16"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750519,6 +751032,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/permutationa-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750548,6 +751064,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/permutationa-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A12"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750577,6 +751096,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/phi-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750606,6 +751128,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/pi-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750640,6 +751165,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/pi-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750674,6 +751202,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/pi-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750708,6 +751239,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/pmt-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750752,6 +751286,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/pmt-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750796,6 +751333,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/poisson-dist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750835,6 +751375,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/poisson-dist-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750874,6 +751417,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/power-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750903,6 +751449,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/power-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750932,6 +751481,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/power-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -750961,6 +751513,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ppmt-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751020,6 +751575,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/ppmt-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A12"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751079,6 +751637,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/price-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A10"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751143,6 +751704,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/replace-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751187,6 +751751,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/replace-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751231,6 +751798,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/replace-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751275,6 +751845,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/rept-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751304,6 +751877,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/rept-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751333,6 +751909,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/right-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751372,6 +751951,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/right-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751411,6 +751993,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/roman-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751440,6 +752025,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/roman-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751469,6 +752057,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/roman-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751498,6 +752089,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/roman-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751527,6 +752121,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/roman-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751556,6 +752153,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/round-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751585,6 +752185,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/round-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751614,6 +752217,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/round-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751643,6 +752249,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/round-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751672,6 +752281,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/round-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751701,6 +752313,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/round-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A7"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751730,6 +752345,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/round-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A8"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751759,6 +752377,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/rounddown-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751788,6 +752409,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/rounddown-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751817,6 +752441,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/rounddown-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751846,6 +752473,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/rounddown-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751875,6 +752505,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/rounddown-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751904,6 +752537,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/roundup-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751933,6 +752569,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/roundup-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751962,6 +752601,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/roundup-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A4"
+    ],
     "sheets": [
      {
       "cells": [
@@ -751991,6 +752633,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/roundup-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A5"
+    ],
     "sheets": [
      {
       "cells": [
@@ -752020,6 +752665,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/roundup-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A6"
+    ],
     "sheets": [
      {
       "cells": [
@@ -752049,6 +752697,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/row-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -752078,6 +752729,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/row-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -752107,6 +752761,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/rows-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A2"
+    ],
     "sheets": [
      {
       "cells": [
@@ -752136,6 +752793,9 @@
    "source": "https://support.microsoft.com/en-us/excel/functions/rows-function",
    "valid": true,
    "workbook": {
+    "outputs": [
+     "Sheet1!A3"
+    ],
     "sheets": [
      {
       "cells": [
@@ -1026370,6 +1027030,9 @@
      "value": "=INDIRECT(\"R1C1\",FALSE)"
     }
    ],
+   "circular": [
+    "Sheet1!A1"
+   ],
    "date1904": false,
    "note": "Formulon's Excel oracle locale_tokens/formulatext_r1c1_style_ref: =FORMULATEXT(A1)",
    "problems": [],
@@ -1203924,6 +1204587,9 @@
      "value": "0"
     }
    ],
+   "circular": [
+    "Sheet1!A1"
+   ],
    "date1904": false,
    "note": "Formulon's Excel oracle whole_axis_spill/axis_self_ref_derived_col: =A:A+0",
    "problems": [],
@@ -1203955,6 +1204621,9 @@
      "type": "number",
      "value": "0"
     }
+   ],
+   "circular": [
+    "Sheet1!C1"
    ],
    "date1904": false,
    "note": "Formulon's Excel oracle whole_axis_spill/axis_self_ref_sum_derived_col: =SUM(C:C*1)",
@@ -1204510,6 +1205179,9 @@
      "type": "number",
      "value": "0"
     }
+   ],
+   "circular": [
+    "Sheet1!B2"
    ],
    "date1904": false,
    "note": "Formulon's Excel oracle whole_axis_spill/bounded_rectangle_containing_its_own_formula_cell: =A1:C3",
@@ -1215200,15 +1215872,8 @@
   {
    "cells": [
     {
-     "formula": "B1+1",
+     "formula": "A1+1",
      "ref": "A1",
-     "sheet": "Sheet1",
-     "type": "number",
-     "value": "0"
-    },
-    {
-     "formula": "A1*2",
-     "ref": "B1",
      "sheet": "Sheet1",
      "type": "number",
      "value": "0"
@@ -1215222,11 +1215887,10 @@
     }
    ],
    "circular": [
-    "Sheet1!A1",
-    "Sheet1!B1"
+    "Sheet1!A1"
    ],
    "date1904": false,
-   "note": "a circular reference without iteration: the cells on it are 0 and listed",
+   "note": "a formula that refers to its own cell without iteration: the cell is 0 and listed",
    "problems": [],
    "source": "https://support.microsoft.com/en-us/office/remove-or-allow-a-circular-reference-in-excel-8540bd0f-6e97-4483-bcf7-1b49cd50d123",
    "valid": true,
@@ -1215235,12 +1215899,8 @@
      {
       "cells": [
        {
-        "formula": "B1+1",
+        "formula": "A1+1",
         "ref": "A1"
-       },
-       {
-        "formula": "A1*2",
-        "ref": "B1"
        },
        {
         "formula": "A1+10",
@@ -1215401,6 +1216061,131 @@
        },
        {
         "formula": "A2+1",
+        "ref": "B1"
+       }
+      ],
+      "name": "Sheet1"
+     }
+    ]
+   }
+  },
+  {
+   "cells": [
+    {
+     "formula": "A1:A2*2",
+     "ref": "B1",
+     "sheet": "Sheet1",
+     "type": "number",
+     "value": "2"
+    },
+    {
+     "ref": "B2",
+     "sheet": "Sheet1",
+     "type": "number",
+     "value": "4"
+    }
+   ],
+   "date1904": false,
+   "note": "a legacy array formula fills exactly its range, without a spill range",
+   "problems": [],
+   "source": "https://support.microsoft.com/en-us/office/guidelines-and-examples-of-array-formulas-7d94a64e-3ff3-4686-9372-ecfd5caa57c7",
+   "valid": true,
+   "workbook": {
+    "sheets": [
+     {
+      "cells": [
+       {
+        "ref": "A1",
+        "type": "number",
+        "value": "1"
+       },
+       {
+        "ref": "A2",
+        "type": "number",
+        "value": "2"
+       },
+       {
+        "array": "B1:B2",
+        "formula": "A1:A2*2",
+        "ref": "B1"
+       }
+      ],
+      "name": "Sheet1"
+     }
+    ]
+   }
+  },
+  {
+   "cells": [
+    {
+     "formula": "A1*Rate",
+     "ref": "B1",
+     "sheet": "Sheet1",
+     "type": "number",
+     "value": "14"
+    }
+   ],
+   "date1904": false,
+   "note": "a defined name given in the request is used by the formulas",
+   "problems": [],
+   "source": "https://support.microsoft.com/en-us/office/define-and-use-names-in-formulas-4d0f13ac-53b7-422e-afd2-abd7ff379c64",
+   "valid": true,
+   "workbook": {
+    "names": [
+     {
+      "name": "Rate",
+      "value": "0.07"
+     }
+    ],
+    "sheets": [
+     {
+      "cells": [
+       {
+        "ref": "A1",
+        "type": "number",
+        "value": "200"
+       },
+       {
+        "formula": "A1*Rate",
+        "ref": "B1"
+       }
+      ],
+      "name": "Sheet1"
+     }
+    ]
+   }
+  },
+  {
+   "cells": [
+    {
+     "ref": "A1",
+     "sheet": "Sheet1",
+     "type": "number",
+     "value": "1"
+    }
+   ],
+   "date1904": false,
+   "note": "a function that needs a service is listed in unsupported",
+   "problems": [],
+   "source": "reference",
+   "unsupported": [
+    "WEBSERVICE"
+   ],
+   "valid": true,
+   "workbook": {
+    "outputs": [
+     "Sheet1!A1"
+    ],
+    "sheets": [
+     {
+      "cells": [
+       {
+        "ref": "A1",
+        "type": "number",
+        "value": "1"
+       },
+       {
+        "formula": "WEBSERVICE(\"https://example.com/\")",
         "ref": "B1"
        }
       ],

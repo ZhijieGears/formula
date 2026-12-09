@@ -1,0 +1,3 @@
+# What this Gear's own dependencies allocate at init, beyond devkit gearcheck's list: package, the most it may
+# allocate, reason. wazero v1.12.0 runs formulon.wasm for the calculate operation; measured with GODEBUG=inittrace=1, Go 1.27.4.
+github.com/tetratelabs/wazero/internal/wasm 24KiB instruction name maps of the wasm decoder (instruction.go: vector, atomic, tail call names); 17456 B

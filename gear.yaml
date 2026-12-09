@@ -12,7 +12,9 @@ config:
     lazy:
       type: array
       items: {type: string}
-      description: Load units loaded on first use instead of at start-up, as path.Match patterns (gearkit's serve --config FILE).
+      description: >-
+        Load units loaded on first use instead of at start-up, as path.Match patterns (gearkit's serve --config FILE):
+        formulon (the engine of calculate, formulon.wasm compiled).
     limits:
       type: object
       additionalProperties: false
@@ -33,7 +35,15 @@ config:
         them (gearkit Config.Need).
 health: /healthz
 models: []
-data: []
+data:
+  - name: formulon
+    file: formulon.wasm
+    version: "0.19.0"
+    release: https://github.com/ZhijieGears/formula/releases/download/data/formulon/0.19.0/formulon.wasm
+    size: 6150500
+    sha256: 0e8d35855853de17ae267c62fac8a06064134d69a97ce26669a084783de4c4da
+    license: Apache-2.0 AND MIT AND BSD-3-Clause AND Apache-2.0 WITH LLVM-exception
+    attribution: "Formulon v0.19.0 (https://github.com/libraz/formulon, commit e49de9e5fcd9308af6d1f4849fc33f14a6c1db4e, Apache-2.0) with its dependencies miniz 3.1.2 (MIT), pugixml 1.16 (MIT), PCRE2 10.49 (BSD-3-Clause) and double-conversion 3.4.0 (BSD-3-Clause), the C and C++ libraries of wasi-sdk 34 (wasi-libc, libc++, Apache-2.0 WITH LLVM-exception and MIT), data/formulon/fixes.patch and data/formulon/glue.cpp, built for WebAssembly by data/formulon/build.sh"
 provided: []
 services: []
 needs: []

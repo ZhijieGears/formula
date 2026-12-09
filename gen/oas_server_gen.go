@@ -2,8 +2,22 @@
 
 package gen
 
+import (
+	"context"
+)
+
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
+	// Calculate implements calculate operation.
+	//
+	// Recalculate the formulas of workbooks or of given cells and return the values.
+	//
+	// POST /calculate
+	Calculate(ctx context.Context, req *CalculateRequest) (*CalculateOK, error)
+	// NewError creates *ProblemStatusCode from error returned by handler.
+	//
+	// Used for common default response.
+	NewError(ctx context.Context, err error) *ProblemStatusCode
 }
 
 // Server implements http server based on OpenAPI v3 specification and

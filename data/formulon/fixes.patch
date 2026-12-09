@@ -1,0 +1,64 @@
+--- a/src/eval/builtins/datetime.cpp
++++ b/src/eval/builtins/datetime.cpp
+@@ -62,16 +62,11 @@ bool is_valid_date_time_serial(double serial, bool date1904) noexcept {
+ }
+ 
+ double serial_from_date_components(int y, unsigned m, long long d, bool date1904) noexcept {
+-  // Preserve the 1900-system ghost-day spellings (Feb 29, or day 0 of March) before normalising the raw
+-  // components into a civil date. All other dates can be converted from the
+-  // civil day of the first of the month plus the signed day offset, avoiding
+-  // any signed-to-unsigned wrap for valid negative day arguments.
+-  if (!date1904 && y == 1900 && ((m == 2u && d == 29) || (m == 3u && d == 0))) {
+-    return 60.0;
+-  }
+-  const std::int64_t civil_day = date_time::days_from_civil(y, m, 1u) + d - 1;
+-  const date_time::YMD normalised = date_time::civil_from_days(civil_day);
+-  return date_time::serial_from_ymd(normalised.y, normalised.m, normalised.d, date1904);
++  // DATE adds the days past the first to the first of the month (https://support.microsoft.com/en-us/office/date-function-e36c0c8c-4104-49da-ab83-82328b832349)
++  // in Excel's serial numbers, which in the 1900 date system count a 29 February 1900
++  // (https://learn.microsoft.com/en-us/troubleshoot/microsoft-365-apps/excel/wrongly-assumes-1900-is-leap-year):
++  // DATE(1900,1,22222) is 22222 and DATE(1900,3,0) is 60, as Excel saves them.
++  return date_time::serial_from_ymd(y, m, 1u, date1904) + static_cast<double>(d - 1);
+ }
+ 
+ // A date argument keeps the raw serial produced by generic numeric coercion,
+--- a/src/eval/text_format/number_format_scanner.cpp
++++ b/src/eval/text_format/number_format_scanner.cpp
+@@ -286,8 +286,10 @@ std::string normalize_fullwidth_format_syntax(std::string_view fmt, std::string_
+         i = marker_end;
+         continue;
+       }
++      // A lower-case a/p keeps its case, which the letter it writes follows
++      // (https://support.microsoft.com/en-us/office/number-format-codes-5026bbd6-04bc-48cd-bf33-80f18b4eae68).
+       if (match_marker(fmt, i, "A/P", &marker_end)) {
+-        out.append("A/P");
++        out.append(fmt[i] == 'a' ? "a/p" : "A/P");
+         i = marker_end;
+         continue;
+       }
+--- a/src/eval/text_format/number_format_tokenizer.cpp
++++ b/src/eval/text_format/number_format_tokenizer.cpp
+@@ -386,8 +386,11 @@ void tokenize_section(std::string_view fmt, Section& out, const FormatLetters& l
+         i += 5;
+         continue;
+       }
++      // A lower-case a/p writes a or p, A/P writes A or P
++      // (https://support.microsoft.com/en-us/office/number-format-codes-5026bbd6-04bc-48cd-bf33-80f18b4eae68); the
++      // token's width carries it, 1 for lower case. A lower-case am/pm still writes AM or PM, as Excel saves it.
+       if ((invariant_letters || facts.short_meridiem) && match_ci(i, "A/P")) {
+-        push_token(Tok::AP);
++        push_token(Tok::AP, c == 'a' ? 1U : 0U);
+         i += 3;
+         continue;
+       }
+--- a/src/eval/text_format/render_date.cpp
++++ b/src/eval/text_format/render_date.cpp
+@@ -378,6 +378,8 @@ FormatStatus render_date(const Section& section, std::string_view fmt, double se
+       case Tok::AP:
+         if (names.tag_meridiem) {
+           out.append(pm ? names.pm : names.am);
++        } else if (tk.width == 1U) {
++          out.append(pm ? "p" : "a");
+         } else {
+           out.append(pm ? "P" : "A");
+         }

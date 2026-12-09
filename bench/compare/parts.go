@@ -6,6 +6,7 @@ import (
 
 	"github.com/ZhijieGears/devkit/go/bench"
 
+	"github.com/ZhijieGears/formula/bench/adapt/formulonwasm"
 	"github.com/ZhijieGears/formula/bench/cases"
 	"github.com/ZhijieGears/formula/internal/casejson"
 )
@@ -33,7 +34,15 @@ type Part struct {
 	Check      func(got any, k map[string]any) bool
 }
 
-var Parts []Part
+// Parts: 重算 has no candidate passing every case (launchpad docs/platform/gears.md section 2.3); Formulon@wasm, the
+// chosen delivered form, is timed alone for the readings its delivery needs (candidates.yaml).
+var Parts = []Part{
+	{
+		Name:       "重算",
+		Input:      []string{"workbook"},
+		Candidates: []Candidate{{Name: "Formulon@wasm", Footprint: "formulonwasm-calculate", Prepare: formulonwasm.Prepare, Run: formulonwasm.Run}},
+	},
+}
 
 func Find(names []string) ([]Part, error) {
 	if len(names) == 0 {

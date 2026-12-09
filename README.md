@@ -10,16 +10,33 @@
 
 数字怎样写（15 位有效数字）、日期系统（1900 带 1900-02-29 的错，1904）、循环引用与迭代、动态数组与 `#SPILL!`、文件的限额写在契约的 `info.description`。
 
-**自己读 xlsx，不经 office 的 `needs`**：office 的 `readXlsx` 给的是单元格的值与公式文本，重算还要它不给的东西——`calcPr` 的迭代设置、数组公式与动态数组的范围和单元格元数据、表的定义（结构化引用）——写回新值也要拿着整个包改；而且中间结果没有业务含义、也没有要共用的已加载模型或进程（2.2 节用 `needs` 的理由），经契约传一遍 base64 只多一次编码与解析。读包的限额与 office 相同（`gear.yaml` 的 `limits`）。
+Excel 在 Windows 与 Mac 上有少数差别（CHAR 的字符集、文本怎样比大小）：Excel for Mac 存的文件照 Mac 的 Excel 算，别的 Excel 存的照 Windows 的，没有文件的单元格照 Mac 的（理由见“引擎”）；都是英语（美国）。
+
+**不经 office 的 `needs`**：office 的 `readXlsx` 给的是单元格的值与公式文本，重算还要它不给的东西——`calcPr` 的迭代设置、数组公式与动态数组的范围和单元格元数据、表的定义（结构化引用）——写回新值也要拿着整个包改；引擎自己读写 xlsx（下面“引擎”），中间结果没有业务含义、也没有要共用的已加载模型或进程（2.2 节用 `needs` 的理由），经契约传一遍 base64 只多一次编码与解析。交给引擎之前，Go 这一侧照 office 的做法在限额下打开整个包（`pkgcheck.go`：大小、条目数、解压比、部件名、DTD、是不是 Excel 工作簿），限额与 office 相同（`gear.yaml` 的 `limits`）；引擎读不进的是 `malformed`。
+
+## 引擎
+
+公式由 [Formulon](https://github.com/libraz/formulon) v0.19.0（C++17，Apache-2.0）算，编成 WebAssembly 在进程内跑：
+
+- **构建**：`data/formulon/build.sh` 用 wasi-sdk 34 把 Formulon 的引擎（它 `CMakeLists.txt` 的 `FORMULON_CORE_SOURCES`，`-O3 -fno-exceptions -fno-rtti -ffp-contract=off`，照它自己的 WASM 构建）、它钉住的依赖（miniz 3.1.2、pugixml 1.16、PCRE2 10.49、double-conversion 3.4.0）与 `data/formulon/glue.cpp` 编成 `wasm32-wasip1` 的 reactor，不用 CMake、不联网；输入全部按 sha256 钉在 `data/recipes.go`，`go run ./data/build build formulon <目录>` 两次（一次全新、一次增量）得到同一个 sha256。产物 `formulon.wasm` 是原始文件（`gear.yaml` 的 `data`），由 `gears:data-release` 发布。
+- **线程**：Formulon 只在 `__EMSCRIPTEN__` 下关掉线程，但不用补丁：wasi-sdk 的 `wasm32-wasip1` 带 pthread 的单线程桩，线程代码编得过，而只有 `fm_workbook_recalc_parallel` 才开线程，glue 不调它，重算在调用的线程上串行做。
+- **补丁**（`data/formulon/fixes.patch`，只改明显违背 Microsoft 文档的地方，不向上游提）：DATE 在 1900 日期系统里照 Excel 的序数加天数（`DATE(1900,1,22222)` 是 22222，Formulon 按真实日历多算了 1900-02-29）；数字格式里小写的 `a/p` 写 `a`、`p`（Formulon 一律写大写）。
+- **glue**（`data/formulon/glue.cpp`）：经 Formulon 的 C API 读入或新建工作簿，先建好请求里的全部工作表（公式引用还不存在的表会被当成外部工作簿），再设定义名、单元格，`fm_workbook_recalc_full` 全部重算，按行列读出每个非空单元格、溢出范围（一个单元格的数组 Excel 不显示范围，也不报）、循环引用与定义名，要时存回 xlsx；请求与结果是一段二进制，格式写在文件开头。
+- **Excel 的版本与平台**：Formulon 有按平台与语言的 profile；它的 Mac profile 是对着 Excel 本身量的，英语的 Windows profile 是从 Mac 的值推的（它的 `src/excel_profile.h`）。照 Formulon 自己测 Excel 存的工作簿的做法，Excel for Mac 存的文件用 `mac-365-en_US`，别的 Excel 存的用 `win-365-en_US`；没有文件（或不是 Excel 存的）用 `mac-365-en_US`：用例里 Formulon 的 Mac oracle 有 219 个只有 Mac profile 算得对（多是文本怎样比大小），Windows profile 一个也没多对。
+- **时间、随机数与时区**：wazero 默认给模块一个固定在 2022 年的时钟和可重复的随机数，`wasmpool` 改成系统时钟与 `crypto/rand`；WASI 没有时区，按 Formulon 的 `FORMULON_WASM_HOST_UTC_OFFSET` 由 Go 回答本地时区的偏移（`engine.hostUTCOffset`），NOW、TODAY 与原生的一样按本地时间。
+- **加载**：`formulon.wasm` 是加载单位 `formulon`：启动时编译一次（`engine.New`），实例由 `wasmpool`（image Gear 的，加了上面两处）按需创建、最多 `GOMAXPROCS` 个、用完放回；一个实例的线性内存超过 256 MiB 后不放回（WebAssembly 的内存不会缩）。
+- **与原生一致**：同一份源码与 glue 用 g++ 15.2 编成原生程序，对全部用例的请求（12362 个，两个坏文件不进引擎）逐字节比结果，全部相同。
+
+Formulon 算不对、又不是明显违背文档的 37 个用例写在 [issue #1](https://github.com/ZhijieGears/formula/issues/1)，`known_gaps_test.go` 的 `knownGaps` 列出它们；测试要求它们仍然不对（修好了就从列表里删掉），别的用例全过。352 个工作簿 317 个全对，104339 个单元格 103715 个对。
 
 ## 用例
 
 `tests/cases/calculate.json` 由 `go run ./tests/make tests` 生成，期望值都不来自实现：
 
-- **Excel 存过的工作簿**（`tests/sources/excel/`，352 个）：IronCalc 0.9.1 的测试工作簿（`ironcalc/`，MIT OR Apache-2.0）与 Apache POI 5.5.1 的测试工作簿（`poi/`，Apache-2.0），只收 `docProps/app.xml` 写着 Microsoft Excel（含 Mac、Online、Android 版）且不是手动计算的。Excel 存盘前算过全部公式，单元格里缓存的就是 Excel 的结果：生成器把它们（含数组范围里的）连同单元格的类型（`t`，没有值时它不再成立）从送去的文件里去掉，写成期望值，每个用例的 `source` 是那个工作簿在上游的地址。依赖时间、随机、机器、外部服务、加载项、透视表与模拟运算表的函数（`tests/make/excel.go` 的 `excluded`）与引用外部工作簿的公式不测：它们换成存着 Excel 结果的常量，用到它们的公式照测。
-- **Microsoft 函数参考的例子**（`tests/sources/microsoft/`，`extract.py` 从各函数的参考页取出例子表）：只存数据——公式用到的输入单元格、公式、页面印的结果与页面的网址，页面的说明文字（表头、Description 列、结果后面的解释）不存。每张表的输入照页面说的放在从 A1 起的位置，每行公式一个用例，期望值是页面印的结果；页面印的是格式化后的数，所以公式套上 `ROUND` 到印出的位数（百分数多两位）、日期套上 `INT`。读不回一个值的结果（几个值、时间、一段解释）不收；调用页面里别处定义的名字（LAMBDA 的名字、数据类型的方法）的不收；`tests/make/microsoft.go` 的 `skipped` 写明另外三行为什么不收。
-- **Formulon 的 Excel oracle**（`tests/sources/formulon/`，Formulon v0.19.0 的 `tests/oracle/targets/mac-365-en_US/golden`，Apache-2.0，`LICENSE` 与 `NOTICE` 放在旁边）：Formulon 的维护者在 Mac Excel 365（en-US）里把每个公式输进新工作簿的 Z1（或它写的单元格）、先填好 setup 的单元格，读回 Excel 的结果。每个成为一个用例，`outputs` 只要公式的单元格或溢出范围（setup 里的公式只是输入）。没有期望值的、调用 `excluded` 里的函数或 ENCODEURL（Mac 版 Excel 没有它，答 `#NAME?`）的、带合并单元格的（契约的单元格写不出）不收（`tests/make/formulon.go`）。
-- **行为**（`tests/make/semantics.go`）：1900 与 1904 日期系统、循环引用与迭代、溢出与 `#SPILL!`、`outputs`、不能用的文件；出处是 Microsoft 讲这些行为的文章，只由契约定的写 `reference`。
+- **Excel 存过的工作簿**（`tests/sources/excel/`，352 个；`reference.json` 由生成器写，记下每个工作簿是哪个 Excel、哪个版本存的，即参照 Microsoft Excel 的输出）：IronCalc 0.9.1 的测试工作簿（`ironcalc/`，MIT OR Apache-2.0）与 Apache POI 5.5.1 的测试工作簿（`poi/`，Apache-2.0），只收 `docProps/app.xml` 写着 Microsoft Excel（含 Mac、Online、Android 版）且不是手动计算的。Excel 存盘前算过全部公式，单元格里缓存的就是 Excel 的结果：生成器把它们（含数组范围里的）连同单元格的类型（`t`，没有值时它不再成立）从送去的文件里去掉，写成期望值（XML 里的 CR LF 照 XML 1.0 2.11 节读成 LF；数组范围里其余单元格的空 `<f>` 算那个数组的），每个用例的 `source` 是那个工作簿在上游的地址。依赖时间、随机、机器、外部服务、加载项、透视表与模拟运算表的函数（`tests/make/excel.go` 的 `excluded`）与引用外部工作簿的公式不测：它们换成存着 Excel 结果的常量，用到它们的公式照测。
+- **Microsoft 函数参考的例子**（`tests/sources/microsoft/`，`extract.py` 从各函数的参考页取出例子表）：只存数据——公式用到的输入单元格、公式、页面印的结果与页面的网址，页面的说明文字（表头、Description 列、结果后面的解释）不存。每张表的输入照页面说的放在从 A1 起的位置，每行公式一个用例，期望值是页面印的结果；页面印的是格式化后的数，所以公式套上 `ROUND` 到印出的位数（百分数多两位）、日期套上 `INT`。读不回一个值的结果（几个值、时间、一段解释）不收；调用页面里别处定义的名字（LAMBDA 的名字、数据类型的方法）的不收；每个用例的 `outputs` 只要公式的那个单元格；`tests/make/microsoft.go` 的 `skipped` 写明另外十行为什么不收（页面的数字与表不合、Excel 365 会溢出而页面只印第一个值、结果带着输入的货币格式）。
+- **Formulon 的 Excel oracle**（`tests/sources/formulon/`，Formulon v0.19.0 的 `tests/oracle/targets/mac-365-en_US/golden`，Apache-2.0，`LICENSE` 与 `NOTICE` 放在旁边）：Formulon 的维护者在 Mac Excel 365（en-US）里把每个公式输进新工作簿的 Z1（或它写的单元格）、先填好 setup 的单元格，读回 Excel 的结果。每个成为一个用例，`outputs` 只要公式的单元格或溢出范围（setup 里的公式只是输入）。没有期望值的、调用 `excluded` 里的函数或 ENCODEURL（Mac 版 Excel 没有它，答 `#NAME?`）的、带合并单元格的（契约的单元格写不出）不收（`tests/make/formulon.go`）。公式引用自己所在单元格的 4 个，Excel 会报循环引用，golden 只记了值，生成器按 `selfReferring` 补上 `circular`。
+- **行为**（`tests/make/semantics.go`）：1900 与 1904 日期系统、循环引用与迭代、溢出与 `#SPILL!`、旧式数组公式、请求里的定义名、`unsupported`、`outputs`、不能用的文件；`return_file` 由 `TestReturnFileCachesTheValues` 查（存回的包带时间戳，不能按字节比）；出处是 Microsoft 讲这些行为的文章，只由契约定的写 `reference`。
 - **数字怎样比**：结果按 15 位有效数字精确比；结果取决于近似在哪里停下的函数（IRR、RATE、XIRR 照 Microsoft 写明的收敛精度，贝塞尔函数、迭代求解的反分布函数、YIELD 与 ODDFYIELD 照算法的精度），用到它们的公式在期望的单元格上带 `tolerance`（相对容差，`internal/casejson` 的 `Tolerance`），每个函数的容差与理由在 `tests/make/tolerance.go`。
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。改了契约后跑 `go generate ./gen/...`，再 `go mod tidy`：骨架没有操作，`gen/` 不引用 `github.com/go-faster/errors` 与 `github.com/go-faster/jx`，它们在 `go.mod` 里是 `// indirect`；第一个操作生成后 `gen/` 直接引用它们，`go mod tidy` 把它们改成直接依赖，不提交这一步 gearcheck 的整洁检查就失败。
@@ -41,13 +58,15 @@
 
 ## 没做的
 
-- 算，但不拿 Excel 存的值测：NOW、TODAY、RAND、RANDBETWEEN、RANDARRAY（请求的时刻与随机数，每次不同）。
-- 不算（单元格是 `#NAME?`，函数名列在 `unsupported`）：INFO、CELL（读机器、文件路径与列宽）；WEBSERVICE、FILTERXML、STOCKHISTORY、IMAGE、PY、COPILOT、TRANSLATE、DETECTLANGUAGE、RTD（外部服务）；CALL、REGISTER.ID、SQL.REQUEST、EUROCONVERT（加载项）；FIELDVALUE、ENTITY（链接数据类型）；CUBE 系列、GETPIVOTDATA、GROUPBY、PIVOTBY（数据模型与透视表）；PHONETIC；模拟运算表（TABLE）。这份清单就是 `tests/make/excel.go` 的 `excluded`。
+- 不拿 Excel 存的值测（`tests/make/excel.go` 的 `excluded`：结果取决于时刻、随机数、机器、外部服务、加载项、数据模型与透视表、注音或模拟运算表）：它们换成 Excel 的缓存值，用到它们的公式照测。NOW、TODAY、RAND 这类照算（请求的时刻与随机数）。
+- 不算（单元格是错误值，函数名列在 `unsupported`）：Formulon 认得、但要宿主提供的——CELL、INFO（机器与文件）、WEBSERVICE、STOCKHISTORY、IMAGE、PY、COPILOT、TRANSLATE、DETECTLANGUAGE、RTD（外部服务）、CUBE 系列（数据模型）。Formulon 不认得的名字是 `#NAME?`，与 Excel 对不认得的名字一样，不列。
 - 外部工作簿不打开，引用它们的公式是 `#REF!`。
 
 ## 候选与选择
 
-还在比（`candidates.yaml` 的部分“重算”）。第一轮在 352 个 Excel 存过的工作簿上原生跑了能跑的候选，没有一个全过：Formulon（C++）工作簿全对的最多（315/352，单元格 103735/104347），其次 IronCalc（Rust，268/352）、Univer（JavaScript，180/352）、formualizer（Rust，174/352）、Apache POI（Java，127/352）、excelize（Go，93/352）；LibreOffice 只能经 Office 转换服务逐个文件转换。各自差在哪写在每个候选的 `why`。
+选定 Formulon，交付形态 WASM（`candidates.yaml` 的部分“重算”）。第一轮在 352 个 Excel 存过的工作簿上原生跑了能跑的候选，没有一个全过：Formulon（C++）工作簿全对的最多（原生命令行 315/352），其次 IronCalc（Rust，268/352）、Univer（JavaScript，180/352）、formualizer（Rust，174/352）、Apache POI（Java，127/352）、excelize（Go，93/352）；LibreOffice 只能经 Office 转换服务逐个文件转换。各自差在哪写在每个候选的 `why`。
+
+Formulon 编成 WASM、补上两处、按平台选 profile 后，全部用例 12364 个过了 12327 个，没过的 37 个是 issue #1 的已知差距。用例全过的候选一个也没有，不做候选之间的比较；原生 Formulon 与 WASM 的结果逐字节相同，只是同一个候选的另一种交付形态。`bench/` 的部分“重算”只有 Formulon@wasm，在 352 个工作簿上单独量，是交付形态要有的读数。
 
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`；报“可以测了”之前跑 `gearbench -check <部分名>…`。`bench/` 的分工：
 
@@ -60,7 +79,7 @@
 
 ## 版本
 
-Go 1.27.4。
+Go 1.27.4；引擎 Formulon v0.19.0（commit e49de9e），wasi-sdk 34，wazero v1.12.0。
 
 ## 许可证
 

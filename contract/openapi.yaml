@@ -10,6 +10,10 @@ info:
     formulas that come in workbooks; it is not an engine for business-rule expressions (launchpad's rulebook decides
     conditions).
 
+    Excel differs a little between Windows and Mac (CHAR's character set, how text compares): a file saved by Excel
+    for Mac (docProps/app.xml Application) is calculated as Excel for Mac does, a file saved by another Excel as
+    Excel for Windows does, and cells without a file as Excel for Mac does; English (United States) in each case.
+
     Every cell is recalculated: values a file caches for its formula cells are never used, external workbooks are
     not opened (a reference to one is #REF!), and functions that cannot give the same result on every run keep
     their meaning (NOW, TODAY and RAND are calculated at the time of the request).
@@ -19,9 +23,11 @@ info:
     1234.5, 1e+21, 1.5e-8). Dates are numbers (serial dates): in the 1900 date system 1 is 1900-01-01 and 60 is the
     29 February 1900 that never was (kept as Excel keeps it); in the 1904 date system 0 is 1904-01-01.
 
-    Circular references: without iteration a cell on a cycle evaluates to 0 and is listed in circular, as Excel
-    shows a circular-reference warning and 0. With iteration (the request's iteration, or else the file's calcPr)
-    the cycle is recalculated up to max_count times or until no value changes by more than max_change.
+    Circular references: without iteration the cells on a cycle are listed in circular, as Excel shows a
+    circular-reference warning. A formula that refers to its own cell evaluates to 0, as in Excel; the cells of a
+    cycle through several cells are #REF!, since Excel's values for them depend on the order the cells were entered
+    and recalculated. With iteration (the request's iteration, or else the file's calcPr) the cycle is recalculated
+    up to max_count times or until no value changes by more than max_change.
 
     Dynamic arrays: a formula whose result is an array spills it over the cells below and to the right; the
     anchor cell gives the spill range, and the formula is #SPILL! when one of those cells is not empty. Legacy
@@ -184,9 +190,12 @@ components:
           items: {type: string}
         unsupported:
           type: array
-          description: Functions the formulas use that this Gear does not calculate (their cells are #NAME?), by name
+          description: >-
+            Excel functions the formulas use that this Gear does not calculate, by name: those that need what it does
+            not have (a web service, the machine, an add-in, Copilot). Their cells are an error. A name that is no
+            function at all is not listed; its cells are #NAME?, as in Excel
           items: {type: string}
-        file: {type: string, format: byte, description: The recalculated workbook in base64, when return_file}
+        file: {type: string, description: The recalculated workbook in base64 (RFC 4648 section 4), when return_file}
     CellResult:
       type: object
       required: [sheet, ref, type]

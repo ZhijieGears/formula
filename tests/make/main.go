@@ -1,5 +1,6 @@
-// Command make writes tests/cases/calculate.json: go run ./tests/make <dir> writes cases/calculate.json under dir
-// (go run ./tests/make tests from the repository root to update it).
+// Command make writes tests/cases/calculate.json and tests/sources/excel/reference.json: go run ./tests/make <dir>
+// writes cases/calculate.json and sources/excel/reference.json under dir (go run ./tests/make tests from the
+// repository root to update them).
 //
 // It reads tests/sources from the working directory, which is the repository root. No expected value comes from
 // the implementation (launchpad docs/platform/gears.md section 2.4):
@@ -46,6 +47,9 @@ func run(dir string) error {
 	for _, c := range corpus {
 		cases = append(cases, c.json())
 	}
+	if err := write(root, path.Join("sources", "excel", "reference.json"), excelReference(corpus)); err != nil {
+		return err
+	}
 	ms, err := microsoftCases(path.Join("tests", "sources"))
 	if err != nil {
 		return err
@@ -64,23 +68,33 @@ func run(dir string) error {
 		cases = append(cases, c)
 	}
 	for _, c := range cases {
-		nest(c.(m))
+		if k, ok := c.(m); ok {
+			nest(k)
+		}
+	}
+	return write(root, path.Join("cases", "calculate.json"), m{"operation": "calculate", "echo": []string{"cells.formula"}, "cases": cases})
+}
+
+func write(root *os.Root, name string, v any) error {
+	if err := root.MkdirAll(path.Dir(name), 0o750); err != nil {
+		return err
 	}
 	var b bytes.Buffer
 	e := json.NewEncoder(&b)
 	e.SetEscapeHTML(false)
 	e.SetIndent("", " ")
-	if err := e.Encode(m{"operation": "calculate", "echo": []string{"cells.formula"}, "cases": cases}); err != nil {
+	if err := e.Encode(v); err != nil {
 		return err
 	}
-	return root.WriteFile(path.Join("cases", "calculate.json"), b.Bytes(), 0o600)
+	return root.WriteFile(name, b.Bytes(), 0o600)
 }
 
 // inputs are the fields of a request's workbook; a case keeps them under workbook, the batch item gear_test sends.
+// (contract/openapi.yaml)
 var inputs = []string{"file", "sheets", "names", "date1904", "iteration", "outputs", "return_file"}
 
 // nest moves a case's inputs under workbook. date1904 is also a result field: the result's is kept, the input's
-// only when the case gives one (the cases write it as input_date1904).
+// only when the case gives one (the cases write it as input_date1904) (contract/openapi.yaml).
 func nest(c m) {
 	w := m{}
 	for _, k := range inputs {

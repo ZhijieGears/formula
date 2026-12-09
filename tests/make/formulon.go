@@ -49,6 +49,16 @@ type goldenValue struct {
 	Samples map[string]json.RawMessage `json:"samples"`
 }
 
+// selfReferring are the goldens whose formula refers to its own cell, by suite/id, with that cell: Excel reports
+// it as a circular reference (https://support.microsoft.com/en-us/office/remove-or-allow-a-circular-reference-in-excel-8540bd0f-6e97-4483-bcf7-1b49cd50d123),
+// which the golden, a value, does not record.
+var selfReferring = map[string]string{
+	"locale_tokens/formulatext_r1c1_style_ref":                           "Sheet1!A1",
+	"whole_axis_spill/axis_self_ref_derived_col":                         "Sheet1!A1",
+	"whole_axis_spill/axis_self_ref_sum_derived_col":                     "Sheet1!C1",
+	"whole_axis_spill/bounded_rectangle_containing_its_own_formula_cell": "Sheet1!B2",
+}
+
 var reMacMissing = regexp.MustCompile(`(?i)(^|[^A-Za-z0-9_.])(_xlfn\.)?ENCODEURL\s*\(`)
 
 func formulonCases(sources string) ([]m, error) {
@@ -76,7 +86,7 @@ func formulonCases(sources string) ([]m, error) {
 			formula := strings.TrimPrefix(c.Formula, "=")
 			skip := reExcl.MatchString(formula) || reMacMissing.MatchString(formula)
 			// Setup cells may name another sheet (Sheet2!A1, 'R'!A1), added after the last one when first named, as
-			// the oracle's driver does; the formula goes on Sheet1.
+			// the oracle's driver does; the formula goes on Sheet1 (tests/sources/formulon/ENVIRONMENT.md).
 			order := []string{"Sheet1"}
 			cells := map[string][]m{}
 			setup, err := orderedObject(c.Setup)
@@ -103,7 +113,7 @@ func formulonCases(sources string) ([]m, error) {
 					skip = skip || reExcl.MatchString(f) || reMacMissing.MatchString(f)
 					cells[sh] = append(cells[sh], m{"ref": ref, "formula": f})
 				case "blank":
-					// the cell stays empty; its sheet exists all the same
+
 				default:
 					typ, val, err := goldenScalar(v.Kind, v.Value, v.Code)
 					if err != nil {
@@ -142,25 +152,36 @@ func formulonCases(sources string) ([]m, error) {
 				"date1904": g.Environment.Date1904,
 				"cells":    res,
 			}
+			if ref, ok := selfReferring[g.Suite+"/"+c.ID]; ok {
+				k["circular"] = []any{ref}
+				usedSelf[g.Suite+"/"+c.ID] = true
+			}
 			if g.Environment.Date1904 {
 				k["input_date1904"] = true
 			}
 			if g.Environment.Iterative {
 				// Excel's defaults: 100 iterations, a change of at most 0.001.
+				// (https://support.microsoft.com/en-us/office/remove-or-allow-a-circular-reference-in-excel-8540bd0f-6e97-4483-bcf7-1b49cd50d123)
 				k["iteration"] = m{"enabled": true, "max_count": 100, "max_change": "0.001"}
 			}
 			out = append(out, k)
 		}
 	}
+	for k := range selfReferring {
+		if !usedSelf[k] {
+			return nil, fmt.Errorf("selfReferring names no golden: %s", k)
+		}
+	}
 	return out, nil
 }
+
+var usedSelf = map[string]bool{}
 
 type keyValue struct {
 	key   string
 	value json.RawMessage
 }
 
-// orderedObject reads a JSON object's members in the order written.
 func orderedObject(raw json.RawMessage) ([]keyValue, error) {
 	if len(raw) == 0 || string(raw) == "null" {
 		return nil, nil
@@ -179,7 +200,8 @@ func orderedObject(raw json.RawMessage) ([]keyValue, error) {
 		if err := d.Decode(&v); err != nil {
 			return nil, err
 		}
-		out = append(out, keyValue{t.(string), v})
+		key, _ := t.(string)
+		out = append(out, keyValue{key, v})
 	}
 	return out, nil
 }
@@ -194,7 +216,7 @@ func mapKeys[V any](x map[string]V) func(func(string) bool) {
 	}
 }
 
-// goldenScalar is one value of a golden in the contract's form.
+// goldenScalar is one value of a golden in the contract's form (contract/openapi.yaml, CellResult).
 func goldenScalar(kind string, raw json.RawMessage, code string) (string, string, error) {
 	switch kind {
 	case "number":
@@ -222,6 +244,7 @@ func goldenScalar(kind string, raw json.RawMessage, code string) (string, string
 }
 
 // goldenElement is one element of an array result: a number, text, a boolean or {"kind":"error","code":…}.
+// (contract/openapi.yaml, CellResult)
 func goldenElement(raw json.RawMessage) (string, string, error) {
 	var x any
 	if err := json.Unmarshal(raw, &x); err != nil {
@@ -244,6 +267,7 @@ func goldenElement(raw json.RawMessage) (string, string, error) {
 }
 
 // goldenResults are the expected cells and the outputs that ask for exactly them.
+// (contract/openapi.yaml, Workbook.outputs)
 func goldenResults(at, formula string, e *goldenValue) ([]any, []any, error) {
 	r0, c0 := cellRC(at)
 	switch e.Kind {

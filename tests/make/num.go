@@ -24,7 +24,7 @@ func jsNumber(x float64) string {
 	if x < 0 {
 		sign, x = "-", -x
 	}
-	e := strconv.FormatFloat(x, 'e', -1, 64) // d.ddde±xx, the shortest digits that read back as x
+	e := strconv.FormatFloat(x, 'e', -1, 64)
 	mant, exp, _ := strings.Cut(e, "e")
 	digits := strings.Replace(mant, ".", "", 1)
 	k := len(digits)

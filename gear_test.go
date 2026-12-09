@@ -1,7 +1,9 @@
 package formula
 
 import (
+	"archive/zip"
 	"bytes"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -15,6 +17,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"reflect"
+	"regexp"
 	"slices"
 	"strings"
 	"sync"
@@ -208,7 +211,9 @@ func TestCasesOverHTTP(t *testing.T) {
 
 // unitCase names, for every load unit New registers, one case that uses it: the file in tests/cases and the case's
 // note (launchpad docs/platform/performance.md section 2: one case per unit).
-var unitCase = map[string]struct{ file, note string }{}
+var unitCase = map[string]struct{ file, note string }{
+	"formulon": {"calculate.json", "5 July 2011 is 40729 in the 1900 date system"},
+}
 
 // In the lazy mode each unit loads on its first use, and several requests using it first at once are safe
 // (launchpad docs/platform/performance.md section 2); gearcheck -race runs this under the race detector in CI.
@@ -330,7 +335,11 @@ func batchProblems(s *httptest.Server, path string, f caseFile, key, field strin
 	}
 	var out []string
 	for i, c := range cases {
-		if !casejson.Matches(got.Results[i], c, keys, f.Echo) {
+		note, _ := c["note"].(string)
+		switch match := casejson.Matches(got.Results[i], c, keys, f.Echo); {
+		case knownGaps[note] && match:
+			out = append(out, fmt.Sprintf("%s %v: passes now, take it off knownGaps", f.Operation, note))
+		case !knownGaps[note] && !match:
 			out = append(out, fmt.Sprintf("%s %v %v %v:\n got  %v\n want %v", f.Operation, c["note"], item(c, keys), c["params"], got.Results[i], casejson.Expected(c, keys, f.Echo)))
 		}
 	}
@@ -435,7 +444,15 @@ func maxItems(t *testing.T, path, field string) int {
 var rejected = []struct {
 	name, path string
 	body       any
-}{}
+}{
+	{"neither a file nor sheets", "/calculate", map[string]any{"workbooks": []any{map[string]any{"outputs": []any{"Sheet1!A1"}}}}},
+	{"a cell reference that is not one", "/calculate", map[string]any{"workbooks": []any{map[string]any{"sheets": []any{map[string]any{"name": "S", "cells": []any{map[string]any{"ref": "A0", "formula": "1"}}}}}}}},
+	{"a formula and a constant", "/calculate", map[string]any{"workbooks": []any{map[string]any{"sheets": []any{map[string]any{"name": "S", "cells": []any{map[string]any{"ref": "A1", "formula": "1", "type": "number", "value": "1"}}}}}}}},
+	{"a number that is not one", "/calculate", map[string]any{"workbooks": []any{map[string]any{"sheets": []any{map[string]any{"name": "S", "cells": []any{map[string]any{"ref": "A1", "type": "number", "value": "x"}}}}}}}},
+	{"a formula that does not parse", "/calculate", map[string]any{"workbooks": []any{map[string]any{"sheets": []any{map[string]any{"name": "S", "cells": []any{map[string]any{"ref": "A1", "formula": "SUM(1,"}}}}}}}},
+	{"an output without a sheet", "/calculate", map[string]any{"workbooks": []any{map[string]any{"sheets": []any{map[string]any{"name": "S", "cells": []any{map[string]any{"ref": "A1", "formula": "1"}}}}, "outputs": []any{"A1"}}}}},
+	{"an array range that does not start at its cell", "/calculate", map[string]any{"workbooks": []any{map[string]any{"sheets": []any{map[string]any{"name": "S", "cells": []any{map[string]any{"ref": "A1", "formula": "1", "array": "B1:B2"}}}}}}}},
+}
 
 func TestRejectedRequests(t *testing.T) {
 	server := sync.OnceValue(func() *httptest.Server { return serverWith(t, dataDir(t), gearkit.Config{}) })
@@ -446,5 +463,46 @@ func TestRejectedRequests(t *testing.T) {
 		if err != nil || code != http.StatusBadRequest || ct != "application/problem+json" || p["code"] != gearkit.CodeInvalidRequest || p["retryable"] != false {
 			t.Errorf("%s: %d %s %s", c.name, code, ct, body)
 		}
+	}
+}
+
+// return_file gives the workbook with the recalculated values cached in its formula cells (contract/openapi.yaml,
+// Workbook.return_file): a formula cell of the returned package holds its value in its v element (ISO/IEC 29500-1
+// 18.3.1.96).
+func TestReturnFileCachesTheValues(t *testing.T) {
+	s := serverWith(t, dataDir(t), gearkit.Config{})
+	code, _, body, err := post(s.URL+"/calculate", map[string]any{"workbooks": []any{map[string]any{
+		"sheets":      []any{map[string]any{"name": "Data", "cells": []any{map[string]any{"ref": "A1", "type": "number", "value": "21"}, map[string]any{"ref": "B1", "formula": "A1*2"}}}},
+		"return_file": true,
+	}}})
+	var res struct {
+		Results []struct{ File string }
+	}
+	if err != nil || code != http.StatusOK || json.Unmarshal(body, &res) != nil || len(res.Results) != 1 {
+		t.Fatalf("%d %s %v", code, body, err)
+	}
+	b, err := base64.StdEncoding.DecodeString(res.Results[0].File)
+	if err != nil {
+		t.Fatal(err)
+	}
+	zr, err := zip.NewReader(bytes.NewReader(b), int64(len(b)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, f := range zr.File {
+		if !strings.HasPrefix(f.Name, "xl/worksheets/") {
+			continue
+		}
+		rc, err := f.Open()
+		if err != nil {
+			t.Fatal(err)
+		}
+		x, _ := io.ReadAll(rc)
+		_ = rc.Close()
+		found = found || regexp.MustCompile(`<c r="B1"[^>]*><f>A1\*2</f><v>42</v></c>`).Match(x)
+	}
+	if !found {
+		t.Error("the returned workbook does not cache 42 in B1")
 	}
 }

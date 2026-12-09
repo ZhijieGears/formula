@@ -1,6 +1,7 @@
 # extract.py <pages dir> <links.json> <out.json>: the data of the example tables of Microsoft's Excel function
 # reference: inputs, formulas, printed results and the page's address, without the pages' explanatory text.
-# links.json is written to functions.json beside out.json as the list of Excel's functions and their pages.
+# links.json is written to functions.json beside out.json as the list of Excel's functions and their pages
+# (tests/sources/microsoft/examples.json, tests/sources/microsoft/functions.json).
 #
 # links.json maps each function name to its page, as linked from
 # https://support.microsoft.com/en-us/excel/excel-functions-alphabetical; the pages dir holds each page saved as
@@ -109,7 +110,8 @@ for url, names in sorted(byurl.items()):
                         if s.startswith('=') or REF.fullmatch(s.replace('$', '')):
                             todo.append(s)
         if any('INDIRECT(' in e['formula'].upper() for e in examples):
-            # INDIRECT builds references from text ("B"&A5): every input but prose stays.
+            # INDIRECT builds references from text ("B"&A5): every input but prose stays (the INDIRECT page,
+            # https://support.microsoft.com/en-us/excel/functions/indirect-function).
             keep |= {k for k, s in inputs.items() if len(s.split()) < 4}
         cells = {name(c) + str(r): inputs[(r, c)] for r, c in sorted(keep)}
         tables.append({'cells': cells, 'examples': examples})

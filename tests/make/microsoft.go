@@ -34,18 +34,25 @@ type msTable struct {
 	} `json:"examples"`
 }
 
-// skipped are the example rows that cannot be cases, by page and formula, with the reason.
+// skipped are the example rows that cannot be cases, by page and formula, with the reason (tests/sources/microsoft/examples.json).
 var usedSkips = map[string]bool{}
 
 var skipped = map[string]string{
-	"https://support.microsoft.com/en-us/excel/functions/isformula-function 3/0":               "the Formula column holds the cell ISFORMULA looks at and Result is ISFORMULA's answer, not the formula's value",
-	"https://support.microsoft.com/en-us/excel/functions/indirect-function INDIRECT(A4)":       "uses the defined name George, which the page's workbook has and its table does not show",
-	"https://support.microsoft.com/en-us/excel/functions/chisq-inv-function CHISQ.INV(0.93,1)": "the page cuts the value off instead of rounding it: CHISQ.INV(0.93,1) = NORM.S.INV(0.965)^2 = 3.28302028676, shown to 9 decimals as 3.283020287",
+	"https://support.microsoft.com/en-us/excel/functions/count-function COUNT(A5:A6)":                     "A5 and A6 hold TRUE and #DIV/0!, neither of which COUNT counts in a reference (the same page says so), so it is 0, not the page's 1",
+	"https://support.microsoft.com/en-us/excel/functions/arraytotext-function ARRAYTOTEXT(A2:B4,0)":       "the result shows B4 as its currency format writes it (1,123), which the case's cells, values without formats, cannot carry",
+	"https://support.microsoft.com/en-us/excel/functions/arraytotext-function ARRAYTOTEXT(A2:B4,1)":       "the result shows B4 as its currency format writes it (1,123), which the case's cells, values without formats, cannot carry",
+	"https://support.microsoft.com/en-us/excel/functions/averagea-function AVERAGEA(A2:A5,A7)":            "the page's 5.6 counts the empty cell A7, which AVERAGEA ignores as the same page says: (10+7+9+2)/4 is 7",
+	"https://support.microsoft.com/en-us/excel/functions/index-function INDEX({1,2 ; 3,4},0,2)":           "column 2 of the array is two values, which Excel 365 spills (dynamic arrays); the page shows only the first",
+	"https://support.microsoft.com/en-us/excel/functions/mode-mult-function MODE.MULT(A2:A13)":            "MODE.MULT returns every mode, 1, 2 and 3, which Excel 365 spills (dynamic arrays); the page shows only the first",
+	"https://support.microsoft.com/en-us/excel/functions/linest-function SUM(LINEST(B1:B6, A1:A6)*{9,1})": "the ranges include the table's header row (Month, Sales), so in the table as shown the formula is #VALUE!",
+	"https://support.microsoft.com/en-us/excel/functions/isformula-function 3/0":                          "the Formula column holds the cell ISFORMULA looks at and Result is ISFORMULA's answer, not the formula's value",
+	"https://support.microsoft.com/en-us/excel/functions/indirect-function INDIRECT(A4)":                  "uses the defined name George, which the page's workbook has and its table does not show",
+	"https://support.microsoft.com/en-us/excel/functions/chisq-inv-function CHISQ.INV(0.93,1)":            "the page cuts the value off instead of rounding it: CHISQ.INV(0.93,1) = NORM.S.INV(0.965)^2 = 3.28302028676, shown to 9 decimals as 3.283020287",
 }
 
 var (
 	reNumber = regexp.MustCompile(`^(-|\()?(?:\$ ?)?(-)?(\d{1,3}(,\d{3})+|\d+)?(\.\d+)?(E[+-]?\d+)?(%)?\)?$`)
-	reDate   = regexp.MustCompile(`^(\d{1,2})/(\d{1,2})/(\d{4})$`)
+	reDate   = regexp.MustCompile(`^(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})$`)
 	reDate2  = regexp.MustCompile(`^(\d{1,2})-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-(\d{2}|\d{4})$`)
 	reCall   = regexp.MustCompile(`([A-Za-z_][A-Za-z0-9._]*)\(`)
 	reError  = regexp.MustCompile(`^#(NULL!|DIV/0!|VALUE!|REF!|NAME\?|NUM!|N/A|SPILL!|CALC!|GETTING_DATA|FIELD!|BLOCKED!|CONNECT!|UNKNOWN!|BUSY!)$`)
@@ -53,7 +60,7 @@ var (
 	reTime   = regexp.MustCompile(`(?i)^\d{1,2}:\d{2}(:\d{2})?( ?[AP]M)?$`)
 )
 
-// textFunctions return text even when it looks like a number ("$1,234.57", "12").
+// textFunctions return text even when it looks like a number ("$1,234.57", "12") (tests/sources/microsoft/examples.json).
 var textFunctions = map[string]bool{}
 
 func init() {
@@ -93,12 +100,13 @@ func excelNumber(s string) (x float64, decimals int, ok bool) {
 		decimals += 2
 	}
 	if g[6] != "" {
-		decimals = -1 // shown in scientific notation: compared to the digits shown, below
+		decimals = -1
 	}
 	return x, decimals, true
 }
 
 // serial is the 1900-system serial of an en-US date m/d/yyyy (after 28 February 1900, where Excel counts the 29th).
+// (https://learn.microsoft.com/en-us/troubleshoot/microsoft-365-apps/excel/wrongly-assumes-1900-is-leap-year)
 func serial(s string) (int, bool) {
 	var mo, d, y int
 	if g := reDate.FindStringSubmatch(s); g != nil {
@@ -109,14 +117,15 @@ func serial(s string) (int, bool) {
 		d, _ = strconv.Atoi(g[1])
 		mo = strings.Index("JanFebMarAprMayJunJulAugSepOctNovDec", g[2])/3 + 1
 		y, _ = strconv.Atoi(g[3])
-		if y < 100 {
-			y += 2000 // Excel's en-US two-digit years: 00-29 are 2000-2029, 30-99 are 1930-1999
-			if y >= 2030 {
-				y -= 100
-			}
-		}
 	} else {
 		return 0, false
+	}
+	if y < 100 {
+		// Two-digit years: 00-29 are 2000-2029, 30-99 are 1930-1999 (https://learn.microsoft.com/en-us/office/troubleshoot/excel/two-digit-year-numbers).
+		y += 2000
+		if y >= 2030 {
+			y -= 100
+		}
 	}
 	t := time.Date(y, time.Month(mo), d, 0, 0, 0, 0, time.UTC)
 	if t.Month() != time.Month(mo) || y < 1900 {
@@ -124,12 +133,12 @@ func serial(s string) (int, bool) {
 	}
 	n := int(t.Sub(time.Date(1899, 12, 30, 0, 0, 0, 0, time.UTC)).Hours() / 24)
 	if n <= 60 {
-		n-- // before 1 March 1900 Excel's count is one day behind the calendar
+		n--
 	}
 	return n, n >= 1
 }
 
-// input is what Excel holds after the text is typed into a cell.
+// input is what Excel holds after the text is typed into a cell (tests/sources/microsoft/examples.json).
 func input(ref, s string) m {
 	s = strings.TrimSpace(s)
 	switch {
@@ -155,11 +164,11 @@ func formulaText(s string) string {
 }
 
 // expected turns a printed result into the formula to send and the result to expect; ok is false when the
-// printed result cannot be read back as one value.
+// printed result cannot be read back as one value (tests/sources/microsoft/examples.json).
 func expected(formula, result string) (string, m, bool) {
 	r := strings.TrimSpace(result)
 	if v, rest, ok := strings.Cut(r, " "); ok && len(strings.Fields(rest)) >= 3 && strings.ContainsAny(rest, "abcdefghijklmnopqrstuvwxyz") {
-		// A value followed by an explanation ("91 In criteria_range1 the cells ..."): the value.
+		// A value followed by an explanation ("91 In criteria_range1 the cells ..."): the value (tests/sources/microsoft/examples.json).
 		if _, _, num := excelNumber(v); num || reError.MatchString(v) || strings.EqualFold(v, "TRUE") || strings.EqualFold(v, "FALSE") {
 			r = v
 		}
@@ -194,7 +203,7 @@ func expected(formula, result string) (string, m, bool) {
 		return fmt.Sprintf("INT(%s)", formula), m{"type": "number", "value": strconv.Itoa(n)}, true
 	}
 	if strings.ContainsAny(r, "\n") || len(strings.Fields(r)) >= 4 {
-		return "", nil, false // several values or an explanation, not one text result
+		return "", nil, false
 	}
 	return formula, m{"type": "string", "value": r}, true
 }
@@ -208,6 +217,7 @@ func exponent(x float64) int {
 
 // callsOnlyFunctions tells whether every name the formula calls is one of Excel's functions and none is excluded:
 // examples that call names defined elsewhere in their workbook (LAMBDA names, data types' methods) cannot be cases.
+// (tests/sources/microsoft/functions.json)
 func callsOnlyFunctions(formula string, functions map[string]string) bool {
 	for _, g := range reCall.FindAllStringSubmatch(formula, -1) {
 		name := strings.ToUpper(strings.TrimPrefix(strings.TrimPrefix(strings.ToLower(g[1]), "_xlfn."), "_xlws."))
@@ -284,6 +294,7 @@ func tableCases(p msPage, t msTable, functions map[string]string) []m {
 			"note":     fmt.Sprintf("%s example =%s, shown as %s", strings.Join(p.Functions, ", "), formula0, f.Result),
 			"source":   p.URL,
 			"sheets":   []any{m{"name": "Sheet1", "cells": cellsAny}},
+			"outputs":  []any{"Sheet1!" + ref},
 			"valid":    true,
 			"problems": []any{},
 			"date1904": false,
@@ -293,11 +304,11 @@ func tableCases(p msPage, t msTable, functions map[string]string) []m {
 	return out
 }
 
-// sortedCells orders cells row by row, as they were pasted.
 func sortedCells(cells []m) []m {
 	out := append([]m{}, cells...)
 	key := func(c m) [2]int {
-		r, col := cellRC(c["ref"].(string))
+		ref, _ := c["ref"].(string)
+		r, col := cellRC(ref)
 		return [2]int{r, col}
 	}
 	for i := 1; i < len(out); i++ {

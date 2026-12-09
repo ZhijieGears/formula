@@ -125,8 +125,10 @@ func TestForBuildTakesTheExpectedValuesWithoutAnOptionalPart(t *testing.T) {
 }
 
 func TestToleranceComparesNumbersOfItsObjectWithin(t *testing.T) {
-	want := map[string]any{"tolerance": json.Number("1e-7"), "type": "number", "value": "0.1",
-		"inner": map[string]any{"x": json.Number("1")}, "n": json.Number("100")}
+	want := map[string]any{
+		"tolerance": json.Number("1e-7"), "type": "number", "value": "0.1",
+		"inner": map[string]any{"x": json.Number("1")}, "n": json.Number("100"),
+	}
 	for _, c := range []struct {
 		name string
 		got  string

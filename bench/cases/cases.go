@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/ZhijieGears/formula/internal/casejson"
 )
@@ -14,7 +15,13 @@ type Source struct {
 	Generate func() []map[string]any
 }
 
-var Sources = map[string]Source{}
+// Sources: 重算 runs the 352 workbooks Excel saved, the work the Gear is for (tests/sources/excel/reference.json).
+var Sources = map[string]Source{
+	"重算": {File: "calculate.json", Select: func(c map[string]any) bool {
+		note, _ := c["note"].(string)
+		return strings.HasSuffix(note, "Excel's cached values")
+	}},
+}
 
 func Of(part string) (Source, error) {
 	s, ok := Sources[part]

@@ -10,7 +10,7 @@ import (
 // Excel result depends on where an approximation stops: those get a relative tolerance (casejson.Tolerance on the
 // expected cell; the largest when a formula calls several). Functions Excel computes by a fixed algorithm another
 // implementation can reproduce digit for digit (ERF, GAMMALN, NORM.DIST and the other forward distributions, the
-// trigonometric functions with Excel's argument reduction) compare exactly.
+// trigonometric functions with Excel's argument reduction) compare exactly (tests/cases/calculate.json).
 var tolerances = []struct {
 	functions []string
 	tolerance string
@@ -25,9 +25,11 @@ var tolerances = []struct {
 	{[]string{"BESSELI", "BESSELJ", "BESSELK", "BESSELY"}, "1e-8", "Excel computes the Bessel functions with " +
 		"polynomial and asymptotic approximations and publishes neither them nor their precision; the classic ones " +
 		"(Abramowitz and Stegun 9.4, 9.8) are accurate to about 1e-8"},
-	{[]string{"BETA.INV", "BETAINV", "CHISQ.INV", "CHISQ.INV.RT", "CHIINV", "F.INV", "F.INV.RT", "FINV", "GAMMA.INV",
+	{[]string{
+		"BETA.INV", "BETAINV", "CHISQ.INV", "CHISQ.INV.RT", "CHIINV", "F.INV", "F.INV.RT", "FINV", "GAMMA.INV",
 		"GAMMAINV", "LOGNORM.INV", "LOGINV", "NORM.INV", "NORMINV", "NORM.S.INV", "NORMSINV", "T.INV", "T.INV.2T", "TINV",
-		"YIELD", "ODDFYIELD"}, "1e-9", "Microsoft's pages say the inverses seek the x whose distribution is the " +
+		"YIELD", "ODDFYIELD",
+	}, "1e-9", "Microsoft's pages say the inverses seek the x whose distribution is the " +
 		"probability (their precision depends on the distribution's) and YIELD and ODDFYIELD change the yield by Newton's " +
 		"method through 100 iterations, with no precision given: where the search stops moves the last digits; 1e-9 " +
 		"keeps nine significant digits"},
@@ -46,7 +48,7 @@ func init() {
 	}
 }
 
-// tolerance is the relative tolerance for a number the formula gives, or "" to compare exactly.
+// tolerance is the relative tolerance for a number the formula gives, or "" to compare exactly (tests/cases/calculate.json).
 func tolerance(formula string) string {
 	best := ""
 	for _, g := range reCalled.FindAllStringSubmatch(stripStrings(formula), -1) {
@@ -65,7 +67,6 @@ func larger(a, b string) bool {
 	return x > y
 }
 
-// stripStrings blanks the string literals of a formula, so a function name inside text is not a call.
 func stripStrings(f string) string {
 	var b strings.Builder
 	in := false
@@ -84,7 +85,7 @@ func stripStrings(f string) string {
 	return b.String()
 }
 
-// withTolerance sets the tolerance on an expected number cell whose value comes from formula.
+// withTolerance sets the tolerance on an expected number cell whose value comes from formula (tests/cases/calculate.json).
 func withTolerance(cell m, formula string) m {
 	if cell["type"] == "number" {
 		if t := tolerance(formula); t != "" {

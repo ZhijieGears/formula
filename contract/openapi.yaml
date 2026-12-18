@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: formula
-  version: 0.1.0
+  version: 0.2.0
   description: |
     Recalculates spreadsheet formulas the way Microsoft Excel does: the formulas of an Excel workbook (xlsx, xlsm,
     xltx, xltm; ISO/IEC 29500, ECMA-376), cells given in the request, or a workbook with cells of the request put

@@ -1,6 +1,6 @@
 // Package engine runs formulon.wasm, Formulon v0.19.0 built for WebAssembly by data/formulon/build.sh with the glue
-// of data/formulon/glue.cpp, through wasmpool. The glue's comment defines the binary request and result read and
-// written here.
+// of data/formulon/glue.cpp, through gearkit's wasmpool. The glue's comment defines the binary request and result
+// read and written here.
 package engine
 
 import (
@@ -11,9 +11,8 @@ import (
 	"math"
 	"time"
 
+	"github.com/ZhijieGears/gearkit/go/wasmpool"
 	"github.com/tetratelabs/wazero"
-
-	"github.com/ZhijieGears/formula/wasmpool"
 )
 
 // Kinds of a request cell, as data/formulon/glue.cpp reads them.
@@ -121,7 +120,7 @@ func New(wasm []byte, instances int) (*Engine, error) {
 		return nil, err
 	}
 	e := &Engine{pool: p, functions: map[string]uint8{}}
-	err = p.With(context.Background(), nil, func(in *wasmpool.Instance) error {
+	if err := p.With(context.Background(), nil, func(in *wasmpool.Instance) error {
 		b, err := call(context.Background(), in, "fx_functions")
 		if err != nil {
 			return err
@@ -132,13 +131,15 @@ func New(wasm []byte, instances int) (*Engine, error) {
 			name := r.str()
 			e.functions[name] = r.u8()
 		}
-		if r.err != nil {
-			return r.err
-		}
-		return nil
-	})
-	return e, err
+		return r.err
+	}); err != nil {
+		_ = p.Close(context.Background())
+		return nil, err
+	}
+	return e, nil
 }
+
+func (e *Engine) Close(ctx context.Context) error { return e.pool.Close(ctx) }
 
 // Unsupported tells whether name (upper case, without the _xlfn. prefix) is an Excel function Formulon knows but
 // does not calculate: one bound to a host environment it does not have, or a stub (Formulon v0.19.0
@@ -186,6 +187,8 @@ func call(ctx context.Context, in *wasmpool.Instance, fn string, args ...uint64)
 	return out, nil
 }
 
+// Calc stops when ctx ends, also inside Formulon, and returns ctx's error: gearkit go/v0.8.0 wasmpool runs the
+// module with wazero v1.12.0 RuntimeConfig.WithCloseOnContextDone and drops the instance closed that way.
 func (e *Engine) Calc(ctx context.Context, q *Request) (*Result, error) {
 	req := encode(q)
 	var res *Result

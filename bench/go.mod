@@ -1,13 +1,13 @@
 module github.com/ZhijieGears/formula/bench
 
-go 1.27.4
+go 1.27.5
 
 replace github.com/ZhijieGears/formula => ../
 
 require (
 	github.com/ZhijieGears/devkit/go v0.16.2
 	github.com/ZhijieGears/formula v0.0.0
-	github.com/ZhijieGears/gearkit/go v0.6.0
+	github.com/ZhijieGears/gearkit/go v0.8.0
 )
 
 require (
@@ -33,8 +33,8 @@ require (
 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
 	go.uber.org/zap v1.28.0 // indirect
-	golang.org/x/exp v0.0.0-20230725093048-515e97ebf090 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/exp v0.0.0-20261109185158-a52e3aef5920 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect

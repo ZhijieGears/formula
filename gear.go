@@ -25,7 +25,7 @@ type Gear struct {
 }
 
 // calc is the engine, or why it is missing: a raw file not installed fails the requests that need it, not the start
-// (gearkit v0.6.0 datapack.ErrMissing).
+// (gearkit v0.8.0 datapack.ErrMissing).
 type calc struct {
 	e       *engine.Engine
 	missing error

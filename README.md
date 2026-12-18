@@ -23,8 +23,8 @@ Excel 在 Windows 与 Mac 上有少数差别（CHAR 的字符集、文本怎样�
 - **补丁**（`data/formulon/fixes.patch`，只改明显违背 Microsoft 文档的地方，不向上游提）：DATE 在 1900 日期系统里照 Excel 的序数加天数（`DATE(1900,1,22222)` 是 22222，Formulon 按真实日历多算了 1900-02-29）；数字格式里小写的 `a/p` 写 `a`、`p`（Formulon 一律写大写）。
 - **glue**（`data/formulon/glue.cpp`）：经 Formulon 的 C API 读入或新建工作簿，先建好请求里的全部工作表（公式引用还不存在的表会被当成外部工作簿），再设定义名、单元格，`fm_workbook_recalc_full` 全部重算，按行列读出每个非空单元格、溢出范围（一个单元格的数组 Excel 不显示范围，也不报）、循环引用与定义名，要时存回 xlsx；请求与结果是一段二进制，格式写在文件开头。
 - **Excel 的版本与平台**：Formulon 有按平台与语言的 profile；它的 Mac profile 是对着 Excel 本身量的，英语的 Windows profile 是从 Mac 的值推的（它的 `src/excel_profile.h`）。照 Formulon 自己测 Excel 存的工作簿的做法，Excel for Mac 存的文件用 `mac-365-en_US`，别的 Excel 存的用 `win-365-en_US`；没有文件（或不是 Excel 存的）用 `mac-365-en_US`：用例里 Formulon 的 Mac oracle 有 219 个只有 Mac profile 算得对（多是文本怎样比大小），Windows profile 一个也没多对。
-- **时间、随机数与时区**：wazero 默认给模块一个固定在 2022 年的时钟和可重复的随机数，`wasmpool` 改成系统时钟与 `crypto/rand`；WASI 没有时区，按 Formulon 的 `FORMULON_WASM_HOST_UTC_OFFSET` 由 Go 回答本地时区的偏移（`engine.hostUTCOffset`），NOW、TODAY 与原生的一样按本地时间。
-- **加载**：`formulon.wasm` 是加载单位 `formulon`：启动时编译一次（`engine.New`），实例由 `wasmpool`（image Gear 的，加了上面两处）按需创建、最多 `GOMAXPROCS` 个、用完放回；一个实例的线性内存超过 256 MiB 后不放回（WebAssembly 的内存不会缩）。
+- **时间、随机数与时区**：wazero 默认给模块一个固定在 2022 年的时钟和可重复的随机数，gearkit 的 `wasmpool`（`System`）改成系统时钟与 `crypto/rand`；WASI 没有时区，按 Formulon 的 `FORMULON_WASM_HOST_UTC_OFFSET` 由 Go 回答本地时区的偏移（`engine.hostUTCOffset`），NOW、TODAY 与原生的一样按本地时间。
+- **加载**：`formulon.wasm` 是加载单位 `formulon`：启动时编译一次（`engine.New`），经 gearkit 的 `wasmpool`：进程里共用一个编译缓存，部署设了 `GEAR_WASM_CACHE` 时编出的机器码存进那个目录，重启后直接读（约 2 s 到约 80 ms，见 gearkit 的 README）；实例按需创建、最多 `GOMAXPROCS` 个、用完放回；一个实例的线性内存超过 256 MiB 后不放回（WebAssembly 的内存不会缩）。请求的 `Gear-Timeout` 用完时 Formulon 在重算中途停下、回超时，那个实例关掉，下一次用新的（`engine` 的 `TestCalcStopsWithItsContext`）。
 - **与原生一致**：同一份源码与 glue 用 g++ 15.2 编成原生程序，对全部用例的请求（12362 个，两个坏文件不进引擎）逐字节比结果，全部相同。
 
 Formulon 算不对、又不是明显违背文档的 37 个用例写在 [issue #1](https://github.com/ZhijieGears/formula/issues/1)，`known_gaps_test.go` 的 `knownGaps` 列出它们；测试要求它们仍然不对（修好了就从列表里删掉），别的用例全过。352 个工作簿 317 个全对，104339 个单元格 103715 个对。
@@ -78,7 +78,7 @@ Formulon 算不对、又不是明显违背文档的 37 个用例写在 [issue #1
 - 选定 Formulon，交付形态 WASM。第一轮在 352 个 Excel 存过的工作簿上原生跑了能跑的候选，没有一个全过：Formulon（C++）工作簿全对的最多（原生命令行 315/352），其次 IronCalc（Rust，268/352）、Univer（JavaScript，180/352）、formualizer（Rust，174/352）、Apache POI（Java，127/352）、excelize（Go，93/352）；LibreOffice 只能经 Office 转换服务逐个文件转换。各自差在哪写在每个候选的 `why`。
 - Formulon 编成 WASM、补上两处、按平台选 profile 后，全部用例 12364 个过了 12327 个，没过的 37 个是 issue #1 的已知差距（`knownGaps`）。用例全过的候选一个也没有，不做候选之间的比较；原生 Formulon 与 WASM 的结果逐字节相同，只是同一个候选的另一种交付形态。
 - 重算的读数（Formulon@wasm 单独量，是交付形态要有的读数，不与别的候选比）：在 352 个工作簿上每个工作簿平均 91.9 ms 与 89.1 ms（两轮），CPU 时间与它相当（单线程）；每个工作簿在 Go 这一侧分配约 0.95 MB；常驻内存比基线多 149 MB，是 wazero 编出的机器码与实例的线性内存（一个实例的内存超过 256 MiB 后不放回）。服务的需求是一个请求里重算用户交来的工作簿再交回结果：一个工作簿平均九十毫秒左右，在一次交互请求里可以接受；同时算的请求越多，实例越多（最多 `GOMAXPROCS` 个），每个实例按它算过的最大的工作簿占内存。
-- 加载：`formulon` 单位启动时编译 6 MB 的 `formulon.wasm`，约 1.92 s（CPU 1.99 s），Go 的堆多 10.7 MB；它是唯一的单位，全部一起加载也是 1.92 s（`candidates.yaml` 的 `load`）。启动时不需要重算的项目在配置里写 `{"lazy": ["formulon"]}`，这 1.9 s 推到第一次 calculate。省掉编译本身要用 wazero 的编译缓存（`wazero.NewCompilationCacheWithDir`），还没有哪个 Gear 用过这种写法（printcmd 的 `labelize.wasm` 与 barcode 的 `zxing.wasm` 也只靠懒加载），所以现在不做；要做时几个用 wazero 的 Gear 一起定缓存放在哪、怎样失效。
+- 加载：`formulon` 单位启动时编译 6 MB 的 `formulon.wasm`，约 1.92 s（CPU 1.99 s），Go 的堆多 10.7 MB；它是唯一的单位，全部一起加载也是 1.92 s（`candidates.yaml` 的 `load`）。启动时不需要重算的项目在配置里写 `{"lazy": ["formulon"]}`，这 1.9 s 推到第一次 calculate；部署设了 `GEAR_WASM_CACHE` 时重启不再编译（上面“加载”）。
 
 波动：两轮之间重算相差约 3%；加载的五次读数在 1.91–2.01 s 之间（量加载的那一轮别的程序占用约 0.45 个核）。
 
@@ -88,7 +88,7 @@ Formulon 算不对、又不是明显违背文档的 37 个用例写在 [issue #1
 
 ## 版本
 
-Go 1.27.4；引擎 Formulon v0.19.0（commit e49de9e），wasi-sdk 34，wazero v1.12.0。
+Go 1.27.5；引擎 Formulon v0.19.0（commit e49de9e），wasi-sdk 34，wazero v1.12.0。
 
 ## 许可证
 

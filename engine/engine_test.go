@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"testing"
 	"time"
 
@@ -51,28 +52,25 @@ func TestPoolIsGearkits(t *testing.T) {
 	}
 }
 
-// TestCalcStopsWithItsContext runs a workbook that takes seconds (ten MAKEARRAY of a million LAMBDA calls, about
-// 0.7 s each) under a deadline already past and under one of 100 ms: Formulon stops with the context's error
-// within the budget, and the next call works on a new instance.
-func TestCalcStopsWithItsContext(t *testing.T) {
+// TestCalcReturnsWhenItsContextEnds runs a workbook that takes about 2 s (three MAKEARRAY of a million LAMBDA calls,
+// about 0.7 s each) under a deadline already past and under one of 100 ms on a pool of one instance: Calc returns
+// the context's error within the budget, and the next call waits for the slot and works on a new instance.
+func TestCalcReturnsWhenItsContextEnds(t *testing.T) {
 	e := newEngine(t)
-	long := make([]string, 10)
-	for i := range long {
-		long[i] = "=SUM(MAKEARRAY(1000,1000,LAMBDA(r,c,r*c)))"
-	}
+	long := formulas(slices.Repeat([]string{"=SUM(MAKEARRAY(1000,1000,LAMBDA(r,c,r*c)))"}, 3)...)
 	for _, d := range []time.Duration{-time.Second, 100 * time.Millisecond} {
 		ctx, cancel := context.WithTimeout(context.Background(), d)
 		start := time.Now()
-		_, err := e.Calc(ctx, formulas(long...))
+		res, err := e.Calc(ctx, long)
 		took := time.Since(start)
 		cancel()
-		if !errors.Is(err, context.DeadlineExceeded) {
-			t.Errorf("deadline %v: got %v, want context.DeadlineExceeded", d, err)
+		if !errors.Is(err, context.DeadlineExceeded) || res != nil {
+			t.Errorf("deadline %v: got %v, %v; want context.DeadlineExceeded and no result", d, res, err)
 		}
-		if took > max(d, 0)+time.Second {
+		if took > max(d, 0)+200*time.Millisecond {
 			t.Errorf("deadline %v: returned after %v", d, took)
 		}
-		res, err := e.Calc(context.Background(), formulas("=1+2"))
+		res, err = e.Calc(context.Background(), formulas("=1+2"))
 		if err != nil {
 			t.Fatalf("after deadline %v: %v", d, err)
 		}

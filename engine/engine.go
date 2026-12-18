@@ -187,8 +187,9 @@ func call(ctx context.Context, in *wasmpool.Instance, fn string, args ...uint64)
 	return out, nil
 }
 
-// Calc stops when ctx ends, also inside Formulon, and returns ctx's error: gearkit go/v0.8.0 wasmpool runs the
-// module with wazero v1.12.0 RuntimeConfig.WithCloseOnContextDone and drops the instance closed that way.
+// Calc returns ctx's error as soon as ctx ends; Formulon then finishes in the background, so res is read only when
+// With returned after the call (https://github.com/ZhijieGears/gearkit/blob/go/v0.9.0/README.md, section
+// WebAssembly).
 func (e *Engine) Calc(ctx context.Context, q *Request) (*Result, error) {
 	req := encode(q)
 	var res *Result
@@ -211,10 +212,10 @@ func (e *Engine) Calc(ctx context.Context, q *Request) (*Result, error) {
 			}
 			return nil
 		})
-	if errors.Is(err, errDrop) {
-		err = nil
+	if err != nil && !errors.Is(err, errDrop) {
+		return nil, err
 	}
-	return res, err
+	return res, nil
 }
 
 func encode(q *Request) []byte {

@@ -7,7 +7,7 @@ replace github.com/ZhijieGears/formula => ../
 require (
 	github.com/ZhijieGears/devkit/go v0.16.2
 	github.com/ZhijieGears/formula v0.0.0
-	github.com/ZhijieGears/gearkit/go v0.8.0
+	github.com/ZhijieGears/gearkit/go v0.9.0
 )
 
 require (
